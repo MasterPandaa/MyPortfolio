@@ -5,7 +5,7 @@ export interface HomepageData {
   subtitle: Bilingual;
   description: Bilingual;
   gpa: string;
-  focus: string;
+  location: Bilingual;
   available: Bilingual;
   skillGroups: {
     iconName: string;
@@ -22,11 +22,14 @@ export const homepageData: HomepageData = {
     en: "AI Agent Engineer · QA Enthusiast · Full-Stack Developer",
   },
   description: {
-    id: "Lulusan S1 Teknologi Informasi (IPK 3,83/4,00) dengan pengalaman mengembangkan solusi AI Agent serta aplikasi web maupun mobile yang telah diimplementasikan dan diuji di sektor kesehatan dan pendidikan. Terbiasa mengintegrasikan teknologi AI ke dalam alur kerja pengembangan untuk mempercepat analisis, pemrograman, dokumentasi, pembuatan aset visual, serta eksplorasi berbagai pendekatan solusi.",
-    en: "Information Technology graduate (GPA 3.83/4.00) with experience developing AI Agent solutions as well as web and mobile applications implemented and tested across healthcare and education sectors. Accustomed to integrating AI technology into the development workflow to accelerate analysis, programming, documentation, visual asset creation, and solution exploration.",
+    id: "Lulusan S1 Teknologi Informasi yang membangun dan menguji sistem AI Agent, aplikasi web, dan mobile untuk sektor kesehatan serta pendidikan. Saya mengintegrasikan AI ke dalam alur pengembangan untuk mempercepat analisis, implementasi kode, dokumentasi, dan eksplorasi solusi.",
+    en: "IT graduate who builds and tests AI Agent systems, web platforms, and mobile apps for healthcare and education. I embed AI into my engineering workflow to speed up analysis, coding, documentation, and solution discovery.",
   },
   gpa: "3.83 / 4.00",
-  focus: "AI Agent · QA · Web",
+  location: {
+    id: "Yogyakarta, Indonesia",
+    en: "Yogyakarta, Indonesia",
+  },
   available: {
     id: "Tersedia untuk kolaborasi",
     en: "Available for collaboration",
@@ -48,7 +51,7 @@ export const homepageData: HomepageData = {
       iconName: "Layout",
       id: "Web & Mobile Development",
       en: "Web & Mobile Development",
-      items: ["Laravel", "CodeIgniter", "Django", "Flask", "React.js", "Flutter", "Python", "Git", "Docker"],
+      items: ["Laravel", "CodeIgniter", "Django", "Flask", "React.js", "Flutter", "Python", "Git"],
     },
     {
       iconName: "Server",
@@ -60,13 +63,21 @@ export const homepageData: HomepageData = {
       iconName: "Database",
       id: "Data Engineering & ML",
       en: "Data Engineering & ML",
-      items: ["Data Engineering", "Machine Learning", "Big Data", "Apache Spark", "Apache Kafka", "ETL Pipeline", "Web Scraping"],
+      items: [
+        "Data Engineering",
+        "Machine Learning",
+        "Big Data",
+        "Apache Spark",
+        "Apache Kafka",
+        "ETL Pipeline",
+        "Web Scraping",
+      ],
     },
     {
       iconName: "Palette",
-      id: "Creative & Design Tools",
+      id: "Desain & Kreatif",
       en: "Creative & Design Tools",
-      items: ["Canva", "Capcut", "Adobe Photoshop", "Adobe Premiere Pro", "Figma"],
+      items: ["Canva", "CapCut", "Adobe Photoshop", "Adobe Premiere Pro", "Figma"],
     },
   ],
 };

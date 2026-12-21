@@ -1,4 +1,5 @@
-import { MapPin } from "lucide-react";
+import type React from "react";
+import { MapPin } from "@phosphor-icons/react";
 import {
   WhatsappIcon,
   GmailIcon,
@@ -9,20 +10,14 @@ import {
 } from "@/components/icons/social-icons";
 
 export type ContactId =
-  | "whatsapp"
-  | "email"
-  | "github"
-  | "linkedin"
-  | "kaggle"
-  | "instagram"
-  | "location";
+  "whatsapp" | "email" | "github" | "linkedin" | "kaggle" | "instagram" | "location";
 
 export interface ContactItem {
   id: ContactId;
   label: string;
   handle: string;
   href: string;
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   gradient: string;
   copyable?: boolean;
   copyValue?: string;

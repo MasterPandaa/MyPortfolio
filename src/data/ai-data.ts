@@ -19,10 +19,7 @@ export interface AiItem {
   repoUrl?: string;
 }
 
-export const categoryMeta: Record<
-  AiCategory,
-  { id: string; en: string; gradient: string }
-> = {
+export const categoryMeta: Record<AiCategory, { id: string; en: string; gradient: string }> = {
   model: {
     id: "Model",
     en: "Model",
@@ -152,7 +149,7 @@ export const aiItems: AiItem[] = [
     id: 5,
     slug: "prediksi-tokopedia-ridge",
     category: "model",
-    title: "Rekomendasi Penjualan Tokopedia — Ridge Regression",
+    title: "Prediksi Penjualan Tokopedia — Ridge Regression",
     subtitle: {
       id: "Prediksi potensi penjualan produk e-commerce",
       en: "Sales potential prediction for e-commerce products",
@@ -196,8 +193,8 @@ export const aiItems: AiItem[] = [
       en: "Product catalog collection scraped from Tokopedia",
     },
     description: {
-      id: "Dataset produk lintas kategori dengan harga, rating, jumlah ulasan, dan lokasi toko — cocok untuk analisis pasar dan model rekomendasi.",
-      en: "Cross-category product dataset with price, rating, review count, and store location — suitable for market analysis and recommendation models.",
+      id: "Dataset produk lintas kategori dengan harga, rating, jumlah ulasan, dan lokasi toko, cocok untuk analisis pasar dan model rekomendasi.",
+      en: "Cross-category product dataset with price, rating, review count, and store location, suitable for market analysis and recommendation models.",
     },
     keywords: ["E-commerce", "Tokopedia", "Products", "Scraping"],
     status: "online",
@@ -222,7 +219,7 @@ export const aiItems: AiItem[] = [
     domain: "Social · Disaster",
     volume: "~18,000 rows · CSV",
   },
-  ...([
+  ...[
     ["Grab", "grab"],
     ["Maxim", "maxim"],
     ["Gojek", "gojek"],
@@ -245,14 +242,14 @@ export const aiItems: AiItem[] = [
       en: `User reviews of ${name} app from Google Playstore`,
     },
     description: {
-      id: `Dataset ulasan berbahasa Indonesia untuk aplikasi ${name} lengkap dengan rating, tanggal, dan versi aplikasi — siap dipakai untuk analisis sentimen.`,
-      en: `Indonesian review dataset for ${name} app complete with ratings, dates, and app versions — ready for sentiment analysis.`,
+      id: `Dataset ulasan berbahasa Indonesia untuk aplikasi ${name} lengkap dengan rating, tanggal, dan versi aplikasi, siap pakai untuk analisis sentimen.`,
+      en: `Indonesian review dataset for the ${name} app complete with ratings, dates, and app versions, ready for sentiment analysis.`,
     },
     keywords: ["Playstore", "Reviews", "Sentiment", name],
     status: "online" as AiStatus,
     domain: "NLP · Reviews",
     volume: "~20,000 rows · CSV",
-  }))),
+  })),
   {
     id: 21,
     slug: "ds-traveloka-hotel-jogja",
@@ -281,8 +278,8 @@ export const aiItems: AiItem[] = [
       en: "Film catalog + synthetic cinema ticket transactions",
     },
     description: {
-      id: "Kombinasi referensi film dari TMDB dan transaksi tiket sintetis yang menyerupai pola pembelian nyata — cocok untuk uji sistem rekomendasi.",
-      en: "Combination of TMDB film references and synthetic ticket transactions resembling real purchase patterns — suitable for recommendation system testing.",
+      id: "Kombinasi referensi film dari TMDB dan transaksi tiket sintetis yang menyerupai pola pembelian nyata, cocok untuk menguji sistem rekomendasi.",
+      en: "Combination of TMDB film references and synthetic ticket transactions resembling real purchase patterns, suitable for testing recommendation systems.",
     },
     keywords: ["Cinema", "TMDB", "Synthetic", "Transactions"],
     status: "online",
@@ -301,8 +298,8 @@ export const aiItems: AiItem[] = [
       en: "Tokopedia product catalog scraper based on Playwright",
     },
     description: {
-      id: "Scraper otomatis untuk mengambil data produk Tokopedia lintas kategori dengan penanganan lazy-load dan anti-bot ringan.",
-      en: "Automated scraper to extract Tokopedia product data across categories with lazy-load handling and light anti-bot bypass.",
+      id: "Scraper otomatis untuk mengambil data produk Tokopedia lintas kategori dengan penanganan lazy-load dan mekanisme anti-bot ringan.",
+      en: "Automated scraper to extract Tokopedia product data across categories with lazy-load and basic anti-bot handling.",
     },
     keywords: ["Scraper", "Playwright", "Tokopedia", "E-commerce"],
     status: "online",
@@ -338,7 +335,7 @@ export const aiItems: AiItem[] = [
     },
     description: {
       id: "Tool batch untuk mengambil ulasan berbahasa Indonesia dari banyak aplikasi Playstore sekaligus dengan pagination otomatis.",
-      en: "Batch tool to fetch Indonesian-language reviews from many Playstore apps at once with automatic pagination.",
+      en: "Batch tool to fetch Indonesian-language reviews across multiple Playstore apps at once with automatic pagination.",
     },
     keywords: ["Scraper", "Playstore", "Reviews", "Batch"],
     status: "online",
@@ -356,7 +353,7 @@ export const aiItems: AiItem[] = [
     },
     description: {
       id: "Tool untuk mengambil metadata film (genre, cast, rating, sinopsis) dari TMDB API secara bulk untuk kebutuhan dataset rekomendasi.",
-      en: "Tool to bulk-fetch movie metadata (genres, cast, ratings, synopsis) from TMDB API for recommendation dataset needs.",
+      en: "Tool to bulk-fetch movie metadata (genres, cast, ratings, synopsis) from the TMDB API to build recommendation datasets.",
     },
     keywords: ["Scraper", "TMDB", "API", "Movies"],
     status: "online",

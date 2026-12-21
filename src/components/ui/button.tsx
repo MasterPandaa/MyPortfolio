@@ -9,12 +9,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        default: "glass-accent border text-accent-foreground active:scale-[0.98]",
+        destructive:
+          "border border-destructive/80 bg-destructive/90 text-destructive-foreground shadow-sm backdrop-blur-md hover:bg-destructive",
+        outline: "glass-control border text-foreground hover:text-accent active:scale-[0.98]",
+        secondary:
+          "glass-control border text-secondary-foreground hover:text-foreground active:scale-[0.98]",
+        ghost: "hover:bg-secondary/75 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
@@ -46,4 +47,5 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants };

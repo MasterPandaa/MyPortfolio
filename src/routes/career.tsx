@@ -1,18 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  Briefcase,
+  MapPin,
+  CalendarBlank,
+  Buildings,
+  Sparkle,
+  GraduationCap,
+  Target,
+  type Icon,
+} from "@phosphor-icons/react";
 import { useLanguage, t as tr, type Language } from "@/contexts/language-context";
-import { Briefcase, MapPin, Calendar, Building2, Sparkle, GraduationCap, Target } from "lucide-react";
-import { type Experience, type Bilingual, experiences } from "@/data/experiences";
+import { type Bilingual, experiences } from "@/data/experiences";
 
 export const Route = createFileRoute("/career")({
   head: () => ({
     meta: [
-      { title: "Karir & Magang — Muhammad Luthfi Abdillah" },
+      { title: "Karier & Magang — Muhammad Luthfi Abdillah" },
       {
         name: "description",
         content:
-          "Timeline pengalaman kerja, magang, dan freelance Muhammad Luthfi Abdillah — Full-Stack Developer di sektor kesehatan dan pendidikan.",
+          "Timeline pengalaman kerja, magang, dan freelance Muhammad Luthfi Abdillah sebagai Full-Stack Developer di sektor kesehatan dan pendidikan.",
       },
-      { property: "og:title", content: "Karir & Magang — Muhammad Luthfi Abdillah" },
+      { property: "og:title", content: "Karier & Magang — Muhammad Luthfi Abdillah" },
       {
         property: "og:description",
         content:
@@ -30,61 +39,68 @@ function pick(b: Bilingual, lang: Language) {
 
 function CareerPage() {
   const { language } = useLanguage();
-  const experiences = Route.useLoaderData();
+  const data = Route.useLoaderData();
 
   return (
-    <div className="mx-auto max-w-5xl py-10 md:py-16">
-      <header className="mb-10 md:mb-14">
+    <div className="mx-auto max-w-5xl py-6 sm:py-10 md:py-14">
+      <header className="mb-8 sm:mb-10 md:mb-14">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-          {tr("Karir Kerja & Magang", "Career & Internship", language)}
+          {tr("Karier & Magang", "Career & Internships", language)}
         </p>
-        <h1 className="mt-2 text-4xl font-bold text-foreground md:text-5xl">
+        <h1 className="mt-2 text-balance font-display text-fluid-title font-bold text-foreground">
           {tr("Perjalanan Profesional", "Professional Journey", language)}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm text-muted-foreground md:text-base">
+        <p className="mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
           {tr(
-            "Ringkasan pengalaman kerja, magang, dan freelance lintas sektor kesehatan dan pendidikan.",
-            "A summary of work, internship, and freelance experiences across healthcare and education sectors.",
+            "Pengalaman kerja, magang, dan freelance lintas sektor kesehatan dan pendidikan.",
+            "Work, internship, and freelance experience across healthcare and education.",
             language,
           )}
         </p>
       </header>
 
-      <ol className="relative space-y-8 border-l border-border/70 pl-6 md:pl-10">
-        {experiences.map((exp, idx) => (
-          <li key={idx} className="relative">
-            <span className="absolute -left-[33px] top-6 flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent bg-background md:-left-[49px]">
-              <Briefcase className="h-3 w-3 text-accent" />
+      <ol className="relative space-y-6 sm:space-y-8 border-l border-border/80 pl-5 sm:pl-7 md:pl-10">
+        {data.map((exp, idx) => (
+          <li key={exp.id ?? idx} className="relative">
+            <span
+              aria-hidden="true"
+              className="glass-control absolute -left-[29px] sm:-left-[37px] md:-left-[49px] top-5 sm:top-6 flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full border-2 border-accent"
+            >
+              <Briefcase className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent" weight="duotone" />
             </span>
 
-            <article className="rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:shadow-md md:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-bold text-foreground md:text-xl">
+            <article className="glass-card-interactive rounded-2xl border p-4 sm:p-6 md:p-8 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-0.5">
+              <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+                <div className="min-w-0">
+                  <h2 className="font-display text-base sm:text-lg md:text-xl font-bold leading-snug text-foreground">
                     {pick(exp.role, language)}
                   </h2>
-                  <p className="mt-1 flex items-center gap-2 text-sm font-medium text-accent">
-                    <Building2 className="h-4 w-4" />
-                    {exp.company}
+                  <p className="mt-1 flex items-center gap-2 text-xs sm:text-sm font-medium text-accent">
+                    <Buildings className="h-4 w-4 shrink-0" weight="duotone" aria-hidden="true" />
+                    <span>{exp.company}</span>
                   </p>
                 </div>
-                <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent">
+                <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-accent">
                   {pick(exp.status, language)}
                 </span>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1">
-                  <Calendar className="h-3.5 w-3.5" />
+              <div className="mt-3.5 sm:mt-4 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1 tabular-nums">
+                  <CalendarBlank
+                    className="h-3.5 w-3.5 shrink-0"
+                    weight="duotone"
+                    aria-hidden="true"
+                  />
                   {pick(exp.period, language)} · {pick(exp.duration, language)}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1">
-                  <MapPin className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" weight="duotone" aria-hidden="true" />
                   {exp.location} · {pick(exp.workType, language)}
                 </span>
               </div>
 
-              <div className="mt-6 grid gap-5 md:grid-cols-3">
+              <div className="mt-5 sm:mt-6 grid gap-5 md:grid-cols-3">
                 <Section
                   icon={Target}
                   title={tr("Tugas", "Tasks", language)}
@@ -92,7 +108,7 @@ function CareerPage() {
                 />
                 <Section
                   icon={GraduationCap}
-                  title={tr("Yang Dipelajari", "Learnings", language)}
+                  title={tr("Yang Dipelajari", "Key Learnings", language)}
                   items={exp.learnings.map((b) => pick(b, language))}
                 />
                 <Section
@@ -109,20 +125,15 @@ function CareerPage() {
   );
 }
 
-function Section({
-  icon: Icon,
-  title,
-  items,
-}: {
-  icon: typeof Target;
-  title: string;
-  items: string[];
-}) {
+function Section({ icon: Icon, title, items }: { icon: Icon; title: string; items: string[] }) {
   return (
     <div>
       <div className="flex items-center gap-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent">
-          <Icon className="h-3.5 w-3.5" />
+        <span
+          aria-hidden="true"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent"
+        >
+          <Icon className="h-4 w-4" weight="duotone" />
         </span>
         <h3 className="text-[11px] font-semibold uppercase tracking-widest text-foreground">
           {title}
@@ -130,8 +141,11 @@ function Section({
       </div>
       <ul className="mt-3 space-y-2">
         {items.map((it, i) => (
-          <li key={i} className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
-            <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-accent" />
+          <li
+            key={i}
+            className="flex gap-2 text-xs sm:text-[13px] leading-relaxed text-muted-foreground"
+          >
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             <span>{it}</span>
           </li>
         ))}

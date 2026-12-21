@@ -21,13 +21,12 @@ export const Route = createFileRoute("/projects")({
       { title: "Proyek — Muhammad Luthfi Abdillah" },
       {
         name: "description",
-        content:
-          "Portofolio 20 proyek lintas Web, Mobile, UI/UX, dan Animasi karya Muhammad Luthfi Abdillah.",
+        content: `Portofolio ${projects.length} proyek lintas Web, Mobile, UI/UX, Aplikasi, dan Ekstensi Browser karya Muhammad Luthfi Abdillah.`,
       },
       { property: "og:title", content: "Proyek — Muhammad Luthfi Abdillah" },
       {
         property: "og:description",
-        content: "20 proyek: Web, Mobile, UI/UX, Animasi.",
+        content: `${projects.length} proyek: Web, Mobile, UI/UX, Aplikasi, Ekstensi.`,
       },
     ],
   }),
@@ -45,7 +44,6 @@ const TYPE_OPTIONS: { value: ProjectType; id: string; en: string }[] = [
   { value: "academic", id: "Akademik", en: "Academic" },
 ];
 
-// Extract year utility function
 function parseYear(period: string): number {
   const match = period.match(/\d{4}/g);
   if (!match) return 0;
@@ -66,7 +64,7 @@ function matchesSearch(p: Project, q: string): boolean {
 }
 
 function ProjectsPage() {
-  const projects = Route.useLoaderData();
+  const loadedProjects = Route.useLoaderData();
   const { language } = useLanguage();
   const [filter, setFilter] = useState<FilterValue>("all");
   const [selected, setSelected] = useState<Project | null>(null);
@@ -79,37 +77,35 @@ function ProjectsPage() {
   const [techFilter, setTechFilter] = useState<string[]>([]);
 
   const ALL_TECH = useMemo(() => {
-    return [...new Set(projects.flatMap((p) => p.techStack))].sort();
-  }, [projects]);
+    return [...new Set(loadedProjects.flatMap((p) => p.techStack))].sort();
+  }, [loadedProjects]);
 
   const activeFilterCount = typeFilter.length + techFilter.length + (sort !== "newest" ? 1 : 0);
 
   const counts = useMemo<Record<FilterValue, number>>(
     () => ({
-      all: projects.length,
-      web: projects.filter((p) => p.category === "web").length,
-      mobile: projects.filter((p) => p.category === "mobile").length,
-      uiux: projects.filter((p) => p.category === "uiux").length,
-      app: projects.filter((p) => p.category === "app").length,
+      all: loadedProjects.length,
+      web: loadedProjects.filter((p) => p.category === "web").length,
+      mobile: loadedProjects.filter((p) => p.category === "mobile").length,
+      uiux: loadedProjects.filter((p) => p.category === "uiux").length,
+      app: loadedProjects.filter((p) => p.category === "app").length,
+      extension: loadedProjects.filter((p) => p.category === "extension").length,
     }),
-    [projects],
+    [loadedProjects],
   );
 
   const filtered = useMemo(() => {
-    let list = filter === "all" ? [...projects] : projects.filter((p) => p.category === filter);
-    // search
+    let list =
+      filter === "all" ? [...loadedProjects] : loadedProjects.filter((p) => p.category === filter);
     if (search.trim()) list = list.filter((p) => matchesSearch(p, search.trim()));
-    // type filter
     if (typeFilter.length > 0) list = list.filter((p) => typeFilter.includes(p.type));
-    // tech filter
     if (techFilter.length > 0)
       list = list.filter((p) => techFilter.some((t) => p.techStack.includes(t)));
-    // sort
     if (sort === "az") list.sort((a, b) => a.title.localeCompare(b.title));
     else if (sort === "oldest") list.sort((a, b) => parseYear(a.period) - parseYear(b.period));
     else list.sort((a, b) => parseYear(b.period) - parseYear(a.period));
     return list;
-  }, [filter, search, typeFilter, techFilter, sort]);
+  }, [loadedProjects, filter, search, typeFilter, techFilter, sort]);
 
   function resetFilters() {
     setSort("newest");
@@ -126,29 +122,29 @@ function ProjectsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <div className="mx-auto max-w-6xl py-6 sm:py-10 md:py-14">
       {/* Hero */}
-      <header className="mb-8 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+      <header className="mb-6 sm:mb-8 text-center">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent">
           {tr("Portofolio", "Portfolio", language)}
         </p>
-        <h1 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h1 className="mt-2 sm:mt-3 text-balance font-display text-fluid-title font-bold tracking-tight text-foreground">
           {tr("Proyek", "Projects", language)}
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+        <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
           {tr(
-            "Kumpulan karya lintas Web, Mobile, UI/UX, dan Animasi — dari magang, freelance, kompetisi, hingga proyek personal.",
-            "A collection of work across Web, Mobile, UI/UX, and Animation — from internships, freelance, competitions, and personal projects.",
+            "Kumpulan karya lintas Web, Mobile, UI/UX, Aplikasi, dan Ekstensi Browser, mulai dari magang, freelance, kompetisi, hingga proyek personal.",
+            "Selected work across Web, Mobile, UI/UX, Desktop Apps, and Browser Extensions from internships, freelance, competitions, and personal builds.",
             language,
           )}
         </p>
       </header>
 
       {/* Stat cards */}
-      <ProjectStats projects={projects} />
+      <ProjectStats projects={loadedProjects} />
 
       {/* Category tabs */}
-      <div className="mt-8 mb-3">
+      <div className="mt-6 sm:mt-8 mb-4">
         <CategoryFilter value={filter} onChange={setFilter} counts={counts} />
       </div>
 
@@ -158,31 +154,35 @@ function ProjectsPage() {
           value={search}
           onChange={setSearch}
           language={language}
-          placeholder={{ id: "Cari proyek, tech stack, partner...", en: "Search project, tech stack, partner..." }}
+          placeholder={{
+            id: "Cari proyek, tech stack, atau mitra...",
+            en: "Search projects, tech stack, or partners...",
+          }}
         />
         <FilterTrigger
           onClick={() => setSidebarOpen(true)}
           activeCount={activeFilterCount}
           language={language}
+          expanded={sidebarOpen}
         />
       </div>
 
       {/* Result count */}
       {(search || activeFilterCount > 0) && (
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="mb-4 text-sm tabular-nums text-muted-foreground">
           {tr(`${filtered.length} proyek ditemukan`, `${filtered.length} projects found`, language)}
         </p>
       )}
 
       {/* Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {filtered.map((p) => (
             <ProjectCard key={p.id} project={p} onClick={() => setSelected(p)} />
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border py-16 text-center text-muted-foreground">
+        <div className="glass-card rounded-2xl border border-dashed py-14 text-center text-sm text-muted-foreground">
           {tr("Tidak ada proyek yang cocok.", "No matching projects found.", language)}
         </div>
       )}
@@ -201,6 +201,7 @@ function ProjectsPage() {
           <SortRadioGroup
             selected={sort}
             onSelect={(v) => setSort(v as SortOption)}
+            ariaLabel={tr("Opsi pengurutan", "Sort options", language)}
             options={[
               { value: "newest", label: tr("Terbaru", "Newest first", language) },
               { value: "oldest", label: tr("Terlama", "Oldest first", language) },

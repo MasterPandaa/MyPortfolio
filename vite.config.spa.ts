@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -15,8 +14,12 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
-      // Ganti root route SSR dengan versi SPA yang tidak memerlukan server
-      "./routes/__root": path.resolve(__dirname, "src/routes/__root.spa"),
+      // Ganti root route SSR dengan versi SPA yang tidak memerlukan server (di luar src/routes agar tidak ikut ter-scan)
+      "./routes/__root": path.resolve(__dirname, "src/root.spa"),
+      [path.resolve(__dirname, "src/routes/__root.tsx")]: path.resolve(
+        __dirname,
+        "src/root.spa.tsx",
+      ),
       // Mock start.ts agar tidak error saat di-import dari routeTree.gen.ts
       [path.resolve(__dirname, "src/start.ts")]: path.resolve(__dirname, "src/start.spa.ts"),
     },
@@ -30,17 +33,18 @@ export default defineConfig({
     ],
   },
   optimizeDeps: {
-    include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime"],
+    include: [
+      "react",
+      "react-dom",
+      "react-dom/client",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+    ],
     ignoreOutdatedRequests: true,
   },
   build: {
     outDir: "dist",
     emptyOutDir: true,
   },
-  plugins: [
-    tailwindcss(),
-    tsconfigPaths({ projects: ["./tsconfig.json"] }),
-    react(),
-  ],
+  plugins: [tailwindcss(), tsconfigPaths({ projects: ["./tsconfig.json"] }), react()],
 });
-

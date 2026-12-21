@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an enhancement or improvement for MyPortfolio
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Opportunity
+      description: What would you like to improve or add?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected behavior or UX.
+    validations:
+      required: true

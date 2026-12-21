@@ -1,4 +1,4 @@
-import { Maximize2 } from "lucide-react";
+import { ArrowsOutSimple } from "@phosphor-icons/react";
 import type { ActivityItem } from "@/data/activities";
 import { useLanguage, t as tr } from "@/contexts/language-context";
 import { cn } from "@/lib/utils";
@@ -25,9 +25,10 @@ export function ActivityCard({ item, onClick }: Props) {
       type="button"
       onClick={onClick}
       className={cn(
-        "group relative mb-3 block w-full overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm",
-        "break-inside-avoid transition-all duration-300",
-        "hover:-translate-y-0.5 hover:border-accent hover:shadow-lg",
+        "glass-card-interactive group relative mb-3 block w-full overflow-hidden rounded-2xl border",
+        "break-inside-avoid transition-[transform,border-color,box-shadow] duration-200",
+        "hover:-translate-y-0.5",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       )}
     >
       <div className={cn("w-full overflow-hidden", ratioClass[item.ratio])}>
@@ -39,19 +40,19 @@ export function ActivityCard({ item, onClick }: Props) {
         />
       </div>
 
-      {/* Hover overlay */}
+      {/* Caption & keyword overlay — readable in both light & dark mode and on touch screens */}
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 flex flex-col justify-end p-3",
-          "bg-gradient-to-t from-black/70 via-black/20 to-transparent",
-          "opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+          "pointer-events-none absolute inset-0 flex flex-col justify-end p-2.5 sm:p-3",
+          "bg-gradient-to-t from-black/75 via-black/20 to-transparent",
+          "opacity-100 sm:opacity-0 sm:transition-opacity sm:duration-200 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100",
         )}
       >
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1">
           {item.keywords.slice(0, 3).map((k) => (
             <span
               key={k}
-              className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-sm backdrop-blur"
+              className="rounded-full border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white shadow-sm backdrop-blur-md"
             >
               {k}
             </span>
@@ -59,15 +60,16 @@ export function ActivityCard({ item, onClick }: Props) {
         </div>
       </div>
 
-      {/* Zoom icon */}
+      {/* Zoom indicator */}
       <div
+        aria-hidden="true"
         className={cn(
           "absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full",
-          "bg-white/90 text-foreground shadow-sm backdrop-blur",
-          "opacity-0 transition-all duration-300 group-hover:opacity-100",
+          "border border-white/20 bg-black/60 text-white shadow-sm backdrop-blur-md",
+          "opacity-90 sm:opacity-0 sm:transition-opacity sm:duration-200 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100",
         )}
       >
-        <Maximize2 className="h-4 w-4" />
+        <ArrowsOutSimple className="h-4 w-4" weight="bold" />
       </div>
     </button>
   );

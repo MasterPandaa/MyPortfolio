@@ -1,22 +1,35 @@
-import { Code2, Smartphone, Palette, AppWindow } from "lucide-react";
-import { projects as staticProjects, categoryMeta, type Project, type ProjectCategory } from "@/data/projects";
+import {
+  Code,
+  DeviceMobile,
+  Palette,
+  AppWindow,
+  PuzzlePiece,
+  type Icon,
+} from "@phosphor-icons/react";
+import {
+  projects as staticProjects,
+  categoryMeta,
+  type Project,
+  type ProjectCategory,
+} from "@/data/projects";
 import { useLanguage, t as tr } from "@/contexts/language-context";
 import { cn } from "@/lib/utils";
 
 const items: {
   cat: ProjectCategory;
-  icon: typeof Code2;
+  icon: Icon;
 }[] = [
-  { cat: "web", icon: Code2 },
-  { cat: "mobile", icon: Smartphone },
+  { cat: "web", icon: Code },
+  { cat: "mobile", icon: DeviceMobile },
   { cat: "uiux", icon: Palette },
   { cat: "app", icon: AppWindow },
+  { cat: "extension", icon: PuzzlePiece },
 ];
 
 export function ProjectStats({ projects = staticProjects }: { projects?: Project[] }) {
   const { language } = useLanguage();
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 sm:gap-3 md:gap-4">
       {items.map(({ cat, icon: Icon }) => {
         const count = projects.filter((p) => p.category === cat).length;
         const meta = categoryMeta[cat];
@@ -24,23 +37,24 @@ export function ProjectStats({ projects = staticProjects }: { projects?: Project
           <div
             key={cat}
             className={cn(
-              "group relative overflow-hidden rounded-2xl border border-border/60",
-              "bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md",
+              "glass-card-interactive group relative overflow-hidden rounded-2xl border p-3.5 sm:p-4",
+              "last:col-span-2 sm:last:col-span-1",
+              "transition-[transform,background-color,box-shadow,border-color] duration-200 hover:-translate-y-0.5",
             )}
           >
             <div
+              aria-hidden="true"
               className={cn(
-                "absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl",
-                "bg-gradient-to-br",
+                "pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl bg-gradient-to-br",
                 meta.gradient,
               )}
             />
-            <div className="relative flex items-start justify-between">
-              <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <div className="relative flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="truncate text-[11px] sm:text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   {tr(meta.id, meta.en, language)}
                 </div>
-                <div className="mt-2 font-display text-4xl font-bold leading-none text-foreground">
+                <div className="mt-1.5 sm:mt-2 font-display text-fluid-stat font-bold tabular-nums text-foreground">
                   {count}
                 </div>
                 <div className="mt-1 text-[11px] text-muted-foreground">
@@ -48,13 +62,13 @@ export function ProjectStats({ projects = staticProjects }: { projects?: Project
                 </div>
               </div>
               <div
+                aria-hidden="true"
                 className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-xl",
-                  "bg-gradient-to-br text-white shadow-sm",
+                  "flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm",
                   meta.gradient,
                 )}
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-5 w-5" weight="duotone" />
               </div>
             </div>
           </div>

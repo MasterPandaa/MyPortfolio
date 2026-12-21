@@ -38,7 +38,7 @@ export const activityItems: ActivityItem[] = [
     ratio: "16/9",
     keywords: ["PKM", "Speaker", "Ngadisuryan"],
     alt: {
-      id: "Menjadi speaker PKM Pra Ngadisuryan",
+      id: "Pembicara kegiatan PKM Pra Ngadisuryan",
       en: "Speaker at PKM Pra Ngadisuryan",
     },
   },
@@ -92,9 +92,9 @@ export const activityItems: ActivityItem[] = [
   },
 ];
 
-export function getPopularKeywords(limit = 6): string[] {
+export function getPopularKeywords(items: ActivityItem[] = activityItems, limit = 6): string[] {
   const freq = new Map<string, number>();
-  for (const item of activityItems) {
+  for (const item of items) {
     for (const k of item.keywords) freq.set(k, (freq.get(k) ?? 0) + 1);
   }
   return [...freq.entries()]

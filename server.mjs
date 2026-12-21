@@ -27,10 +27,7 @@ const MIME = {
 };
 
 // Absolute paths to search for static files
-const STATIC_DIRS = [
-  join(__dirname, "dist", "client"),
-  join(__dirname, "public"),
-];
+const STATIC_DIRS = [join(__dirname, "dist", "client"), join(__dirname, "public")];
 
 async function tryServeStatic(pathname, res) {
   for (const dir of STATIC_DIRS) {
@@ -74,13 +71,19 @@ const server = createServer(async (req, res) => {
     if (served) return;
 
     // Construct full request URL and forward headers to TanStack Start SSR handler
-    const hostHeader = req.headers["x-forwarded-host"] || req.headers["host"] || `localhost:${port}`;
+    const hostHeader =
+      req.headers["x-forwarded-host"] || req.headers["host"] || `localhost:${port}`;
     const protoHeader = req.headers["x-forwarded-proto"] || "http";
     const fullUrl = `${protoHeader}://${hostHeader}${req.url}`;
 
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
-      if (v !== undefined && !["content-length", "connection", "keep-alive", "transfer-encoding"].includes(k.toLowerCase())) {
+      if (
+        v !== undefined &&
+        !["content-length", "connection", "keep-alive", "transfer-encoding"].includes(
+          k.toLowerCase(),
+        )
+      ) {
         if (Array.isArray(v)) {
           v.forEach((val) => headers.append(k, val));
         } else {

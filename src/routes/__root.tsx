@@ -1,39 +1,32 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { QueryClient } from "@tanstack/react-query";
+import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportError } from "../lib/error-reporting";
-import { LanguageProvider } from "../contexts/language-context";
-import { ThemeProvider } from "../contexts/theme-context";
-import { BubbleSidebar } from "../components/bubble-sidebar";
-import { MobileNav } from "../components/mobile-nav";
-import { GridBackground } from "../components/grid-background";
+import { AppShell } from "../components/app-shell";
 import { NotFoundComponent, ErrorComponent } from "../components/route-error-boundary";
+import { THEME_INIT_SCRIPT } from "../lib/theme";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Portfolio IT Professional" },
+      { name: "color-scheme", content: "light dark" },
+      { title: "Muhammad Luthfi Abdillah — AI Agent, QA & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portfolio profesional IT — pengalaman kerja, web project, AI & ML, sertifikat, jurnal, aktivitas, dan kontak.",
+          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data Engineering, serta Full-Stack Web & Mobile Developer.",
       },
-      { property: "og:title", content: "Portfolio IT Professional" },
+      {
+        property: "og:title",
+        content: "Muhammad Luthfi Abdillah — AI Agent, QA & Full-Stack Developer",
+      },
       {
         property: "og:description",
         content:
-          "Portfolio profesional IT — pengalaman kerja, web project, AI & ML, sertifikat, jurnal, aktivitas, dan kontak.",
+          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data Engineering, serta Full-Stack Developer.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -55,9 +48,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
         {children}
@@ -69,21 +63,5 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <LanguageProvider>
-          <div className="min-h-screen bg-transparent text-foreground relative z-0">
-            <GridBackground />
-            <BubbleSidebar />
-            <MobileNav />
-            <main className="px-3 pt-4 pb-20 md:pl-28 md:pr-8 md:py-6">
-              <Outlet />
-            </main>
-          </div>
-        </LanguageProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
-  );
+  return <AppShell queryClient={queryClient} />;
 }

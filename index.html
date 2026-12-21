@@ -3,15 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Luthfi Abdillah — Data Engineer &amp; Full-Stack Developer</title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("portfolio-theme");
+          var d =
+            s === "dark"
+              ? true
+              : s === "light"
+                ? false
+                : (window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches) ||
+                  new Date().getHours() >= 18 ||
+                  new Date().getHours() < 6;
+          document.documentElement.classList.toggle("dark", d);
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.content = d ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+    <title>Muhammad Luthfi Abdillah — AI Agent, QA &amp; Full-Stack Developer</title>
     <meta
       name="description"
-      content="Portfolio Muhammad Luthfi Abdillah — Data Engineer, Data Scientist, dan Full-Stack Developer. Pipeline ETL, Machine Learning, dan aplikasi web/mobile skala produksi."
+      content="Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data Engineering, serta Full-Stack Web & Mobile Developer."
     />
-    <meta property="og:title" content="Muhammad Luthfi Abdillah — Data Engineer &amp; Full-Stack Developer" />
+    <meta
+      property="og:title"
+      content="Muhammad Luthfi Abdillah — AI Agent, QA &amp; Full-Stack Developer"
+    />
     <meta
       property="og:description"
-      content="Portfolio Muhammad Luthfi Abdillah — Data Engineer, Data Scientist, dan Full-Stack Developer."
+      content="Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data Engineering, serta Full-Stack Developer."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />

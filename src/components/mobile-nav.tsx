@@ -1,242 +1,395 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
-import {
-  Home,
-  Briefcase,
-  Code2,
-  BrainCircuit,
-  Trophy,
-  Camera,
-  Mail,
-  Sun,
-  Moon,
-  Languages,
-  ChevronUp,
-} from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Sun, MoonStars, Translate, SquaresFour, X, ArrowUpRight } from "@phosphor-icons/react";
+import profileUrl from "@/assets/profile-avatar.png?url";
+import { navItems, isRouteActive } from "@/data/navigation";
 import { useLanguage, t as tr } from "@/contexts/language-context";
 import { useTheme } from "@/contexts/theme-context";
 import { cn } from "@/lib/utils";
 
-type MenuItem = {
-  to: string;
-  icon: typeof Home;
-  id: string;
-  en: string;
-};
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-const menuItems: MenuItem[] = [
-  { to: "/", icon: Home, id: "Beranda", en: "Home" },
-  { to: "/career", icon: Briefcase, id: "Karir", en: "Career" },
-  { to: "/projects", icon: Code2, id: "Proyek", en: "Projects" },
-  { to: "/ai-data", icon: BrainCircuit, id: "AI & Data", en: "AI & Data" },
-  { to: "/achievements", icon: Trophy, id: "Pencapaian", en: "Achievements" },
-  { to: "/activities", icon: Camera, id: "Aktivitas", en: "Activities" },
-  { to: "/contact", icon: Mail, id: "Kontak", en: "Contact" },
-];
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showHint, setShowHint] = useState(false);
+  const drawerId = useId();
+  const titleId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const firstNavRef = useRef<HTMLAnchorElement>(null);
   const { language, toggle: toggleLang } = useLanguage();
-  const { theme, toggle: toggleTheme } = useTheme();
+  const { theme, mode, toggle: toggleTheme } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  // Deteksi ketika layar tidak bergerak / idle selama 2 detik untuk menampilkan label "Klik Disini"
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-
-    const resetTimer = () => {
-      setShowHint(false);
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        setShowHint(true);
-      }, 2000); // 2 detik idle
-    };
-
-    // Timer awal saat komponen di-mount
-    timer = setTimeout(() => {
-      setShowHint(true);
-    }, 2000);
-
-    window.addEventListener("scroll", resetTimer, { passive: true });
-    window.addEventListener("touchstart", resetTimer, { passive: true });
-    window.addEventListener("touchmove", resetTimer, { passive: true });
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", resetTimer);
-      window.removeEventListener("touchstart", resetTimer);
-      window.removeEventListener("touchmove", resetTimer);
-    };
-  }, []);
-
-  // Cari index item menu yang sedang aktif
-  const activeIndex = useMemo(() => {
-    const idx = menuItems.findIndex((item) =>
-      item.to === "/" ? pathname === "/" : pathname.startsWith(item.to),
-    );
-    return idx !== -1 ? idx : 0;
+  const matchedIndex = useMemo(() => {
+    return navItems.findIndex((item) => isRouteActive(item.to, pathname));
   }, [pathname]);
 
-  const activeItem = menuItems[activeIndex];
-  const ActiveIcon = activeItem.icon;
-  const activeLabel = tr(activeItem.id, activeItem.en, language);
+  const activeLabel =
+    matchedIndex !== -1
+      ? tr(navItems[matchedIndex].id, navItems[matchedIndex].en, language)
+      : tr("Beranda", "Home", language);
 
-  // Kalkulasi posisi radial arc (7 item menyebar dari sudut -78° s.d. +78°, radius 150px)
-  const radialPositions = useMemo(() => {
-    const total = menuItems.length;
-    const radius = 150; // Radius busur (px)
-    const startAngle = -78;
-    const endAngle = 78;
-    const step = (endAngle - startAngle) / (total - 1);
+  // Close drawer when route changes
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
-    return menuItems.map((_, i) => {
-      const angle = startAngle + i * step;
-      const rad = (angle * Math.PI) / 180;
-      const x = Math.round(radius * Math.sin(rad));
-      const y = Math.round(-radius * Math.cos(rad));
-      return { x, y };
-    });
+  // Close drawer automatically when resizing to desktop breakpoint
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const handleMediaChange = (e: MediaQueryListEvent | MediaQueryList) => {
+      if (e.matches) setIsOpen(false);
+    };
+    handleMediaChange(mq);
+    mq.addEventListener("change", handleMediaChange);
+    return () => mq.removeEventListener("change", handleMediaChange);
   }, []);
 
-  const isHintVisible = showHint && !isOpen;
+  // Initial focus, Tab focus trap, Escape dismissal, and scroll lock while open
+  useEffect(() => {
+    if (!isOpen || typeof document === "undefined") return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.requestAnimationFrame(() => {
+      firstNavRef.current?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab" && sheetRef.current) {
+        const focusables = Array.from(
+          sheetRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey) {
+          if (!active || active === first || !sheetRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !sheetRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const langActionLabel = tr(
+    "ID — Ganti bahasa ke Inggris",
+    "EN — Switch language to Indonesian",
+    language,
+  );
+  const themeActionLabel =
+    theme === "light"
+      ? mode === "auto"
+        ? tr("Tema Auto (Terang) — ubah ke gelap", "Auto Theme (Light) — switch to dark", language)
+        : tr("Tema Terang — ubah ke gelap", "Light Theme — switch to dark", language)
+      : mode === "auto"
+        ? tr("Tema Auto (Gelap) — ubah ke terang", "Auto Theme (Dark) — switch to light", language)
+        : tr("Tema Gelap — ubah ke terang", "Dark Theme — switch to light", language);
+
+  const [homeItem, ...gridItems] = navItems;
+  const HomeIcon = homeItem.icon;
+  const isHomeActive = matchedIndex === 0;
 
   return (
     <>
-      {/* Backdrop saat menu radial terbuka */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-background/60 backdrop-blur-xs transition-opacity duration-300 md:hidden"
-          onClick={() => setIsOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Mobile Navigation Container */}
-      <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex flex-col items-center md:hidden">
-        {/* Container Ikon Radial & Toggle Buttons */}
-        <div className="relative flex items-center justify-center">
-
-          {/* 7 Ikon Menu Lingkaran Glassmorphism (Tanpa Text Label) */}
-          {menuItems.map((item, i) => {
-            const isActive = i === activeIndex;
-            const Icon = item.icon;
-            const label = tr(item.id, item.en, language);
-            const pos = radialPositions[i];
-
-            return (
-              <div
-                key={item.to}
-                className="absolute transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex items-center justify-center"
-                style={{
-                  transform: isOpen
-                    ? `translate(${pos.x}px, ${pos.y}px) scale(1)`
-                    : "translate(0px, 0px) scale(0.2)",
-                  opacity: isOpen ? 1 : 0,
-                  pointerEvents: isOpen ? "auto" : "none",
-                  transitionDelay: isOpen
-                    ? `${i * 35}ms`
-                    : `${(menuItems.length - 1 - i) * 25}ms`,
-                }}
-              >
-                {/* Lingkaran Tombol Menu (Glassmorphism 56px / h-14 w-14) */}
-                <Link
-                  to={item.to}
-                  onClick={() => setIsOpen(false)}
-                  aria-label={label}
-                  title={label}
-                  className={cn(
-                    "flex h-14 w-14 items-center justify-center rounded-full shadow-xl transition-all duration-300 active:scale-95",
-                    isActive
-                      ? "bg-accent/20 dark:bg-accent/25 text-accent ring-4 ring-accent/30 shadow-accent/40 scale-110 border border-accent"
-                      : "border border-white/40 dark:border-white/15 bg-white/25 dark:bg-black/35 text-foreground/90 backdrop-blur-xl backdrop-saturate-150 hover:bg-white/40 dark:hover:bg-white/15 hover:text-accent hover:border-accent/60",
-                  )}
-                >
-                  <Icon className="h-6 w-6" />
-                </Link>
-              </div>
-            );
-          })}
-
-          {/* Quick Toggle Controls (Bahasa & Tema) berbentuk LINGKARAN Glassmorphism */}
-          <div
-            className="absolute transition-all duration-300 ease-out flex items-center gap-3.5 z-30"
-            style={{
-              transform: isOpen
-                ? "translate(0px, -66px) scale(1)"
-                : "translate(0px, 0px) scale(0.4)",
-              opacity: isOpen ? 1 : 0,
-              pointerEvents: isOpen ? "auto" : "none",
-              transitionDelay: isOpen ? "220ms" : "0ms",
-            }}
+      {/* Floating Glass Island Mobile Header */}
+      <header className="pointer-events-none fixed inset-x-0 top-[calc(0.625rem+env(safe-area-inset-top))] z-50 px-3 sm:px-5 md:hidden">
+        <div className="glass-nav pointer-events-auto mx-auto flex h-14 max-w-lg items-center justify-between gap-2 rounded-full border px-2 pr-2">
+          {/* Left: Profile avatar + compact brand & active route indicator */}
+          <Link
+            to="/"
+            onClick={() => setIsOpen(false)}
+            aria-label={tr(
+              "Beranda — Profil Muhammad Luthfi Abdillah",
+              "Home — Muhammad Luthfi Abdillah profile",
+              language,
+            )}
+            className={cn(
+              "group flex min-w-0 items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-2.5 transition-colors",
+              focusRing,
+            )}
           >
-            {/* Tombol Lingkaran Bahasa */}
-            <button
-              type="button"
-              onClick={toggleLang}
-              aria-label={tr("Ganti bahasa", "Toggle language", language)}
-              title={tr("Ganti bahasa", "Toggle language", language)}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 dark:border-white/15 bg-white/25 dark:bg-black/35 text-foreground shadow-lg backdrop-blur-xl backdrop-saturate-150 transition-all duration-200 hover:bg-white/40 dark:hover:bg-white/15 hover:text-accent active:scale-95 text-xs font-extrabold"
-            >
-              <Languages className="h-5 w-5" />
-            </button>
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-accent/60 bg-white shadow-xs transition-transform duration-200 group-hover:scale-105">
+              <img
+                src={profileUrl}
+                alt="Muhammad Luthfi Abdillah"
+                className="h-full w-full rounded-full object-cover"
+              />
+            </span>
+            <div className="min-w-0 leading-tight">
+              <p className="truncate font-display text-[13px] font-semibold tracking-tight text-foreground">
+                M. Luthfi
+              </p>
+              <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] font-medium text-accent">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                <span className="truncate">{activeLabel}</span>
+              </p>
+            </div>
+          </Link>
 
-            {/* Tombol Lingkaran Tema */}
+          {/* Right: Clean, uncrowded tactile controls */}
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={tr("Ganti tema", "Toggle theme", language)}
-              title={tr("Ganti tema", "Toggle theme", language)}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 dark:border-white/15 bg-white/25 dark:bg-black/35 text-foreground shadow-lg backdrop-blur-xl backdrop-saturate-150 transition-all duration-200 hover:bg-white/40 dark:hover:bg-white/15 hover:text-accent active:scale-95"
+              aria-label={themeActionLabel}
+              title={themeActionLabel}
+              className={cn(
+                "glass-control relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-foreground",
+                "transition-[color,background-color,border-color,transform] duration-200 hover:text-accent active:scale-[0.95]",
+                focusRing,
+              )}
             >
               {theme === "light" ? (
-                <Sun className="h-5 w-5" />
+                <Sun className="h-[18px] w-[18px]" weight="duotone" aria-hidden="true" />
               ) : (
-                <Moon className="h-5 w-5" />
+                <MoonStars className="h-[18px] w-[18px]" weight="duotone" aria-hidden="true" />
               )}
+              {mode === "auto" && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-accent"
+                />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={langActionLabel}
+              title={langActionLabel}
+              className={cn(
+                "glass-control inline-flex h-10 shrink-0 items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold tracking-wide text-foreground",
+                "transition-[color,background-color,border-color,transform] duration-200 hover:text-accent active:scale-[0.95]",
+                focusRing,
+              )}
+            >
+              <Translate
+                className="h-3.5 w-3.5 shrink-0 text-accent"
+                weight="duotone"
+                aria-hidden="true"
+              />
+              <span>{language.toUpperCase()}</span>
+            </button>
+
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-expanded={isOpen}
+              aria-controls={drawerId}
+              aria-haspopup="dialog"
+              aria-label={
+                isOpen
+                  ? tr("Tutup menu navigasi", "Close navigation menu", language)
+                  : tr("Buka menu navigasi", "Open navigation menu", language)
+              }
+              className={cn(
+                "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border",
+                "transition-[color,background-color,border-color,box-shadow,transform] duration-200 active:scale-[0.94]",
+                focusRing,
+                isOpen
+                  ? "glass-accent text-accent-foreground"
+                  : "glass-control text-foreground hover:text-accent",
+              )}
+            >
+              <span className="relative flex h-5 w-5 items-center justify-center">
+                <SquaresFour
+                  weight="duotone"
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute h-[19px] w-[19px] transition-[opacity,transform] duration-200",
+                    isOpen ? "scale-75 rotate-45 opacity-0" : "scale-100 rotate-0 opacity-100",
+                  )}
+                />
+                <X
+                  weight="bold"
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute h-[18px] w-[18px] transition-[opacity,transform] duration-200",
+                    isOpen ? "scale-100 rotate-0 opacity-100" : "scale-75 -rotate-45 opacity-0",
+                  )}
+                />
+              </span>
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Outer Wrapper untuk Tombol Utama Menu & Label Hint "Klik Disini" */}
-        <div className="relative flex flex-col items-center">
-          {/* Label Hint "Klik Disini" (Glassmorphism Transparan, Teks Biru, Animasi Bernafas/Pulse) */}
-          <div
-            className={cn(
-              "absolute -top-7.5 whitespace-nowrap rounded-full border border-white/40 dark:border-white/15 bg-white/25 dark:bg-black/35 px-3.5 py-0.5 text-[11px] font-extrabold text-accent shadow-xl backdrop-blur-xl transition-opacity duration-300 pointer-events-none z-40 tracking-wide",
-              isHintVisible ? "opacity-100 animate-pulse" : "opacity-0",
-            )}
-          >
-            {tr("Klik Disini", "Click Here", language)}
+      {/* Smooth Backdrop Overlay */}
+      <div
+        aria-hidden="true"
+        data-open={isOpen}
+        onClick={() => {
+          setIsOpen(false);
+          triggerRef.current?.focus();
+        }}
+        className="sheet-backdrop fixed inset-0 z-40 bg-navy-deep/40 backdrop-blur-sm md:hidden"
+      />
+
+      {/* Luxury Floating Glass Command Navigation Sheet */}
+      <div
+        ref={sheetRef}
+        id={drawerId}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        data-open={isOpen}
+        className={cn(
+          "mobile-sheet-panel glass-panel fixed left-1/2 top-[calc(4.65rem+env(safe-area-inset-top))] z-50 md:hidden",
+          "w-[calc(100%-1.5rem)] max-w-md max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] overflow-y-auto",
+          "rounded-[28px] border p-3.5",
+        )}
+      >
+        <h2 id={titleId} className="sr-only">
+          {tr("Menu Navigasi Utama", "Primary Navigation Menu", language)}
+        </h2>
+
+        {/* Compact Identity Header inside Popup */}
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-[18px] border border-border/70 bg-background/55 dark:bg-background/35 px-3 py-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img
+              src={profileUrl}
+              alt=""
+              aria-hidden="true"
+              className="h-9 w-9 shrink-0 rounded-full border border-accent/50 object-cover"
+            />
+            <div className="min-w-0 leading-tight">
+              <p className="truncate font-display text-xs font-semibold text-foreground">
+                Muhammad Luthfi Abdillah
+              </p>
+              <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                AI Agent · QA · Full-Stack
+              </p>
+            </div>
           </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            {tr("Tersedia", "Available", language)}
+          </span>
+        </div>
 
-          {/* Tombol Utama Menu (Pill Button di Bawah - Glassmorphism) */}
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpen(!isOpen);
-              setShowHint(false);
-            }}
-            aria-expanded={isOpen}
-            aria-label={tr("Menu Navigasi", "Navigation Menu", language)}
+        {/* Navigation Links: Featured Home + Balanced 2x3 Symmetrical Grid */}
+        <nav
+          aria-label={tr("Navigasi utama", "Primary navigation", language)}
+          className="space-y-2"
+        >
+          <Link
+            ref={firstNavRef}
+            to={homeItem.to}
+            onClick={() => setIsOpen(false)}
+            aria-current={isHomeActive ? "page" : undefined}
             className={cn(
-              "relative z-50 flex items-center justify-center gap-3 rounded-full border border-white/35 dark:border-white/15 bg-white/25 dark:bg-black/35 px-7 py-3.5 shadow-2xl backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 active:scale-95",
-              isOpen
-                ? "bg-accent/20 dark:bg-accent/25 text-accent border-accent ring-4 ring-accent/30 shadow-accent/30"
-                : "text-foreground hover:border-accent/60 hover:bg-white/35 dark:hover:bg-black/45",
+              "group flex min-h-[52px] items-center justify-between gap-3 rounded-[18px] border px-3 py-2.5",
+              "transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98]",
+              focusRing,
+              isHomeActive
+                ? "border-accent/60 bg-accent/14 text-accent shadow-xs"
+                : "border-border/65 bg-background/50 dark:bg-background/35 text-foreground hover:border-accent/40 hover:bg-secondary/75",
             )}
           >
-            <ActiveIcon
-              className="h-5 w-5 text-accent transition-colors duration-200"
-            />
-            <span className="text-sm font-bold tracking-wide">{activeLabel}</span>
-            <ChevronUp
+            <span className="flex min-w-0 items-center gap-3">
+              <span
+                className={cn(
+                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
+                  isHomeActive
+                    ? "bg-accent text-accent-foreground shadow-xs"
+                    : "bg-accent/12 text-accent",
+                )}
+              >
+                <HomeIcon className="h-[18px] w-[18px]" weight="duotone" aria-hidden="true" />
+              </span>
+              <span className="truncate font-display text-sm font-semibold">
+                {tr(homeItem.id, homeItem.en, language)}
+              </span>
+            </span>
+            <ArrowUpRight
               className={cn(
-                "h-5 w-5 transition-transform duration-300",
-                isOpen ? "rotate-180 text-accent" : "text-muted-foreground",
+                "h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                isHomeActive ? "text-accent" : "text-muted-foreground",
               )}
+              weight="bold"
+              aria-hidden="true"
             />
-          </button>
+          </Link>
+
+          <div className="grid grid-cols-2 gap-2">
+            {gridItems.map((item, idx) => {
+              const isActive = idx + 1 === matchedIndex;
+              const Icon = item.icon;
+              const label = tr(item.id, item.en, language);
+
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "group flex min-h-[54px] items-center gap-2.5 rounded-[18px] border px-2.5 py-2",
+                    "transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97]",
+                    focusRing,
+                    isActive
+                      ? "border-accent/60 bg-accent/14 text-accent shadow-xs"
+                      : "border-border/65 bg-background/50 dark:bg-background/35 text-foreground hover:border-accent/40 hover:bg-secondary/75",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
+                      isActive
+                        ? "bg-accent text-accent-foreground shadow-xs"
+                        : "bg-accent/12 text-accent group-hover:bg-accent/18",
+                    )}
+                  >
+                    <Icon className="h-[18px] w-[18px]" weight="duotone" aria-hidden="true" />
+                  </span>
+                  <span className="truncate text-[13px] font-semibold">{label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Footer Quick Preferences Strip */}
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/60 pt-2.5 px-1 text-[11px] text-muted-foreground">
+          <span>
+            {theme === "light"
+              ? tr("Mode Terang", "Light Mode", language)
+              : tr("Mode Gelap", "Dark Mode", language)}
+            {mode === "auto" ? " · Auto" : ""}
+          </span>
+          <span className="font-medium text-foreground/75">
+            {language === "id" ? "Bahasa Indonesia" : "English"}
+          </span>
         </div>
       </div>
     </>

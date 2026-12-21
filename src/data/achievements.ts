@@ -67,8 +67,8 @@ export const achievementItems: AchievementItem[] = [
     category: "certification",
     title: "Sertifikat Kompetensi BNSP",
     subtitle: {
-      id: "Badan Nasional Sertifikasi Profesi",
-      en: "National Professional Certification Board",
+      id: "Sertifikasi kompetensi pengembangan perangkat lunak & data",
+      en: "Competency certification in software development & data analysis",
     },
     description: {
       id: "Sertifikasi kompetensi resmi dari BNSP sebagai pengakuan atas keahlian teknis di bidang pengembangan perangkat lunak dan analisis data.",
@@ -84,11 +84,11 @@ export const achievementItems: AchievementItem[] = [
     category: "certification",
     title: "Sertifikat HKI (Hak Kekayaan Intelektual)",
     subtitle: {
-      id: "Direktorat Jenderal Kekayaan Intelektual — Kemenkumham",
-      en: "Directorate General of Intellectual Property — Ministry of Law",
+      id: "Direktorat Jenderal Kekayaan Intelektual, Kemenkumham RI",
+      en: "Directorate General of Intellectual Property, Ministry of Law and Human Rights",
     },
     description: {
-      id: "Pengakuan hak kekayaan intelektual atas karya cipta di bidang perangkat lunak yang telah tercatat secara resmi.",
+      id: "Pengakuan hak kekayaan intelektual atas karya cipta perangkat lunak yang telah tercatat resmi di DJKI.",
       en: "Intellectual property rights recognition for original software works officially registered with DJKI.",
     },
     keywords: ["HKI", "Hak Cipta", "IP"],
@@ -107,8 +107,8 @@ export const achievementItems: AchievementItem[] = [
       en: "University-level achievement award",
     },
     description: {
-      id: "Penghargaan sebagai mahasiswa berprestasi atas kontribusi akademik, riset, dan aktivitas non-akademik selama tahun 2024.",
-      en: "Outstanding student award recognizing academic, research, and non-academic contributions throughout 2024.",
+      id: "Penghargaan tingkat universitas atas capaian akademik, riset, dan kontribusi non-akademik sepanjang 2024.",
+      en: "University-level outstanding student award recognizing academic, research, and non-academic achievements throughout 2024.",
     },
     keywords: ["Mawapres", "Prestasi Akademik"],
     year: 2024,
@@ -120,8 +120,8 @@ export const achievementItems: AchievementItem[] = [
     category: "award",
     title: "Semi-Finalis Proxocoris 2025",
     subtitle: {
-      id: "Kompetisi teknologi nasional",
-      en: "National technology competition",
+      id: "Kompetisi teknologi internasional",
+      en: "International technology competition",
     },
     description: {
       id: "Berhasil menembus babak semi-final ajang Proxocoris 2025 dengan solusi berbasis teknologi yang menyelesaikan permasalahan nyata.",
@@ -137,11 +137,10 @@ export const achievementItems: AchievementItem[] = [
     id: 5,
     slug: "sast-llm-code-quality",
     category: "publication",
-    title:
-      "SAST Implementation for Evaluating LLM-Generated Code Quality using Prompt Engineering",
+    title: "SAST Implementation for Evaluating LLM-Generated Code Quality using Prompt Engineering",
     subtitle: {
-      id: "Jurnal ilmiah — Riset",
-      en: "Scientific journal — Research",
+      id: "Evaluasi kualitas dan keamanan kode LLM melalui SAST",
+      en: "Evaluating LLM-generated code quality and security via SAST",
     },
     description: {
       id: "Penelitian tentang penerapan Static Application Security Testing (SAST) untuk mengevaluasi kualitas dan keamanan kode yang dihasilkan Large Language Model (LLM) melalui teknik prompt engineering.",
@@ -156,11 +155,10 @@ export const achievementItems: AchievementItem[] = [
     id: 6,
     slug: "si-cuti-asri-medical-center",
     category: "publication",
-    title:
-      "Perancangan Sistem Informasi Cuti Berbasis Web pada Rumah Sakit Asri Medical Center",
+    title: "Perancangan Sistem Informasi Cuti Berbasis Web pada Rumah Sakit Asri Medical Center",
     subtitle: {
-      id: "Jurnal ilmiah — Riset",
-      en: "Scientific journal — Research",
+      id: "Digitalisasi pengajuan dan persetujuan cuti rumah sakit",
+      en: "Digitizing hospital employee leave request and approval workflows",
     },
     description: {
       id: "Perancangan dan implementasi sistem informasi manajemen cuti karyawan berbasis web untuk Rumah Sakit Asri Medical Center guna mempercepat proses pengajuan dan persetujuan cuti.",
@@ -177,12 +175,12 @@ export const achievementItems: AchievementItem[] = [
     category: "publication",
     title: "PKM Pra Ngadisuryan",
     subtitle: {
-      id: "Jurnal pengabdian masyarakat",
-      en: "Community service journal",
+      id: "Pemberdayaan warga dan literasi digital kawasan Pra Ngadisuryan",
+      en: "Community empowerment and digital literacy in Pra Ngadisuryan",
     },
     description: {
-      id: "Publikasi hasil kegiatan Program Kreativitas Mahasiswa (PKM) pengabdian masyarakat di kawasan Pra Ngadisuryan dengan fokus pada pemberdayaan warga dan literasi digital.",
-      en: "Publication of a Student Creativity Program (PKM) community service project in the Pra Ngadisuryan area focusing on community empowerment and digital literacy.",
+      id: "Publikasi Program Kreativitas Mahasiswa (PKM) mengenai pemberdayaan warga dan literasi digital di kawasan Pra Ngadisuryan.",
+      en: "Publication of a Student Creativity Program (PKM) community service initiative in Pra Ngadisuryan focused on community empowerment and digital literacy.",
     },
     keywords: ["PKM", "Pengabdian", "Pra Ngadisuryan"],
     year: 2025,
@@ -195,12 +193,12 @@ export const achievementItems: AchievementItem[] = [
     category: "publication",
     title: "KKN Dabag 2",
     subtitle: {
-      id: "Jurnal pengabdian masyarakat",
-      en: "Community service journal",
+      id: "Edukasi dan implementasi teknologi tepat guna di wilayah Dabag 2",
+      en: "Community education and appropriate technology deployment in Dabag 2",
     },
     description: {
-      id: "Publikasi hasil kegiatan Kuliah Kerja Nyata (KKN) di wilayah Dabag 2 yang mencakup program pemberdayaan masyarakat, edukasi, dan implementasi teknologi tepat guna.",
-      en: "Publication of a Community Service (KKN) program in Dabag 2, covering community empowerment, education, and appropriate technology deployment.",
+      id: "Publikasi hasil Kuliah Kerja Nyata (KKN) di wilayah Dabag 2 yang berfokus pada edukasi warga dan penerapan teknologi tepat guna.",
+      en: "Publication of a Community Service (KKN) program in Dabag 2 focusing on community education and appropriate technology deployment.",
     },
     keywords: ["KKN", "Pengabdian", "Dabag"],
     year: 2025,

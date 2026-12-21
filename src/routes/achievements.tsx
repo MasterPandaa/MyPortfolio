@@ -9,6 +9,7 @@ import {
 import { AchievementStats } from "@/components/achievement-stats";
 import { AchievementListItem } from "@/components/achievement-list-item";
 import { AchievementDetailDialog } from "@/components/achievement-detail-dialog";
+import { PillTabs } from "@/components/pill-tabs";
 import { SearchBar } from "@/components/search-bar";
 import {
   FilterSidebar,
@@ -17,7 +18,6 @@ import {
   FilterChipGroup,
   SortRadioGroup,
 } from "@/components/filter-sidebar";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/achievements")({
   head: () => ({
@@ -63,7 +63,7 @@ function matchesSearch(i: AchievementItem, q: string): boolean {
 }
 
 function AchievementsPage() {
-  const achievementItems = Route.useLoaderData();
+  const loadedItems = Route.useLoaderData();
   const { language } = useLanguage();
   const [tab, setTab] = useState<TabValue>("all");
   const [selected, setSelected] = useState<AchievementItem | null>(null);
@@ -75,32 +75,28 @@ function AchievementsPage() {
   const [yearFilter, setYearFilter] = useState<number[]>([]);
   const [issuerFilter, setIssuerFilter] = useState<string[]>([]);
 
-  const activeFilterCount =
-    yearFilter.length + issuerFilter.length + (sort !== "newest" ? 1 : 0);
+  const activeFilterCount = yearFilter.length + issuerFilter.length + (sort !== "newest" ? 1 : 0);
 
   const ALL_YEARS = useMemo(() => {
-    return [...new Set(achievementItems.map((i) => i.year))].sort((a, b) => b - a);
-  }, [achievementItems]);
+    return [...new Set(loadedItems.map((i) => i.year))].sort((a, b) => b - a);
+  }, [loadedItems]);
 
   const ALL_ISSUERS = useMemo(() => {
-    return [...new Set(achievementItems.map((i) => i.issuer).filter(Boolean) as string[])].sort();
-  }, [achievementItems]);
+    return [...new Set(loadedItems.map((i) => i.issuer).filter(Boolean) as string[])].sort();
+  }, [loadedItems]);
 
   const counts = useMemo<Record<TabValue, number>>(
     () => ({
-      all: achievementItems.length,
-      certification: achievementItems.filter((i) => i.category === "certification").length,
-      award: achievementItems.filter((i) => i.category === "award").length,
-      publication: achievementItems.filter((i) => i.category === "publication").length,
+      all: loadedItems.length,
+      certification: loadedItems.filter((i) => i.category === "certification").length,
+      award: loadedItems.filter((i) => i.category === "award").length,
+      publication: loadedItems.filter((i) => i.category === "publication").length,
     }),
-    [achievementItems],
+    [loadedItems],
   );
 
   const current = useMemo(() => {
-    let list =
-      tab === "all"
-        ? [...achievementItems]
-        : achievementItems.filter((i) => i.category === tab);
+    let list = tab === "all" ? [...loadedItems] : loadedItems.filter((i) => i.category === tab);
     if (search.trim()) list = list.filter((i) => matchesSearch(i, search.trim()));
     if (yearFilter.length > 0) list = list.filter((i) => yearFilter.includes(i.year));
     if (issuerFilter.length > 0)
@@ -109,7 +105,7 @@ function AchievementsPage() {
     else if (sort === "oldest") list.sort((a, b) => a.year - b.year);
     else list.sort((a, b) => b.year - a.year);
     return list;
-  }, [tab, search, yearFilter, issuerFilter, sort]);
+  }, [loadedItems, tab, search, yearFilter, issuerFilter, sort]);
 
   function resetFilters() {
     setSort("newest");
@@ -126,61 +122,43 @@ function AchievementsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <div className="mx-auto max-w-6xl py-6 sm:py-10 md:py-14">
       {/* Hero */}
-      <header className="mb-8 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+      <header className="mb-6 sm:mb-8 text-center">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent">
           {tr("Pencapaian", "Achievements", language)}
         </p>
-        <h1 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h1 className="mt-2 sm:mt-3 text-balance font-display text-fluid-title font-bold tracking-tight text-foreground">
           {tr(
             "Sertifikasi, Penghargaan, dan Publikasi",
             "Certifications, Awards, and Publications",
             language,
           )}
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+        <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
           {tr(
-            "Validasi keahlian teknis, prestasi kompetitif, dan karya ilmiah — dari sertifikasi profesi hingga pengabdian masyarakat.",
-            "Technical expertise validation, competitive achievements, and scientific works — from professional certifications to community service.",
+            "Sertifikasi resmi, prestasi kompetisi, serta publikasi riset dan pengabdian masyarakat.",
+            "Official certifications, competition awards, research papers, and community service publications.",
             language,
           )}
         </p>
       </header>
 
       {/* Stat cards */}
-      <AchievementStats items={achievementItems} />
+      <AchievementStats items={loadedItems} />
 
       {/* Pill tabs */}
-      <div className="mt-8 mb-3">
-        <div className="sticky top-3 z-20 flex flex-wrap gap-2 rounded-full border border-border/60 bg-card/80 p-1.5 backdrop-blur-md shadow-sm w-fit mx-auto">
-          {tabOptions.map((opt) => {
-            const active = tab === opt.value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => setTab(opt.value)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
-                  active
-                    ? "bg-accent text-accent-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary",
-                )}
-              >
-                <span>{tr(opt.id, opt.en, language)}</span>
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 text-xs font-semibold",
-                    active ? "bg-accent-foreground/20" : "bg-secondary text-muted-foreground",
-                  )}
-                >
-                  {counts[opt.value]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="mt-6 sm:mt-8 mb-4">
+        <PillTabs
+          ariaLabel={tr("Filter kategori pencapaian", "Filter achievement categories", language)}
+          value={tab}
+          onChange={setTab}
+          options={tabOptions.map((opt) => ({
+            value: opt.value,
+            label: tr(opt.id, opt.en, language),
+            count: counts[opt.value],
+          }))}
+        />
       </div>
 
       {/* Search + Filter toolbar */}
@@ -189,18 +167,22 @@ function AchievementsPage() {
           value={search}
           onChange={setSearch}
           language={language}
-          placeholder={{ id: "Cari sertifikat, penghargaan, publikasi...", en: "Search certificate, award, publication..." }}
+          placeholder={{
+            id: "Cari sertifikat, penghargaan, atau publikasi...",
+            en: "Search certificates, awards, or publications...",
+          }}
         />
         <FilterTrigger
           onClick={() => setSidebarOpen(true)}
           activeCount={activeFilterCount}
           language={language}
+          expanded={sidebarOpen}
         />
       </div>
 
       {/* Result count */}
       {(search || activeFilterCount > 0) && (
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="mb-4 text-sm tabular-nums text-muted-foreground">
           {tr(`${current.length} item ditemukan`, `${current.length} items found`, language)}
         </p>
       )}
@@ -213,7 +195,7 @@ function AchievementsPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border py-16 text-center text-muted-foreground">
+        <div className="glass-card rounded-2xl border border-dashed py-14 text-center text-sm text-muted-foreground">
           {tr("Tidak ada item yang cocok.", "No matching items found.", language)}
         </div>
       )}
@@ -232,6 +214,7 @@ function AchievementsPage() {
           <SortRadioGroup
             selected={sort}
             onSelect={(v) => setSort(v as SortOption)}
+            ariaLabel={tr("Opsi pengurutan", "Sort options", language)}
             options={[
               { value: "newest", label: tr("Terbaru", "Newest first", language) },
               { value: "oldest", label: tr("Terlama", "Oldest first", language) },

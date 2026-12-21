@@ -1,82 +1,94 @@
-# 🚀 Portfolio 2026 — Muhammad Luthfi Abdillah
+<div align="center">
 
-![Portfolio Banner](https://img.shields.io/badge/Status-Active-brightgreen)
-![Tech Stack](https://img.shields.io/badge/Stack-React_19_%7C_TanStack_Start_%7C_Tailwind_v4-blue)
-![License](https://img.shields.io/badge/License-MIT-orange)
+# MyPortfolio — Muhammad Luthfi Abdillah
 
-Selamat datang di repositori resmi **Portfolio 2026 — Muhammad Luthfi Abdillah**. Aplikasi web modern ini dirancang untuk menampilkan portofolio profesional lintas bidang **AI Agent & LLM**, **Data Engineering & Data Science**, **Software Quality Assurance**, dan **Full-Stack Web Development**.
+**Bilingual (ID/EN) developer portfolio showcasing AI Agent engineering, Software QA, Data Engineering, and Full-Stack builds.**
 
----
+[![CI](https://github.com/MasterPandaa/MyPortfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/MasterPandaa/MyPortfolio/actions/workflows/ci.yml)
+[![Deploy](https://github.com/MasterPandaa/MyPortfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/MasterPandaa/MyPortfolio/actions/workflows/deploy.yml)
+[![Live Demo](https://img.shields.io/badge/Live-GitHub%20Pages-0ea5e9?logo=githubpages&logoColor=white)](https://masterpandaa.github.io/MyPortfolio/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
 
-## 🌟 Tentang Portofolio
-
-Aplikasi ini dibangun dengan fokus pada performa tinggi, visual interaktif berestetika tinggi (*dark/light theme*, *glassmorphism*, *micro-animations*), serta arsitektur yang fleksibel untuk *Server-Side Rendering (SSR)* dan *Static Single Page Application (SPA)*.
-
-### 📌 Ringkasan Profil
-- 👤 **Nama**: Muhammad Luthfi Abdillah
-- 🎓 **Fokus**: AI Agent (LLM & n8n Automation), Software Quality Assurance (QA), Data Engineering & Science, dan Full-Stack Web Development.
-- 🎯 **Tujuan**: Menghadirkan solusi teknologi cerdas, sistem otomatisasi berbasis AI, data pipeline yang andal, serta aplikasi web & mobile berstandar produksi.
+</div>
 
 ---
 
-## ✨ Fitur Utama
+## Overview
 
-- 🌐 **Dual Language Support**: Pengalihan bahasa secara *real-time* (Bahasa Indonesia & English).
-- 🌓 **Theme Switcher**: Fitur mode Gelap (Dark) dan Terang (Light) yang presisi.
-- 📊 **Showcase Proyek Lengkap**: Portofolio proyek Web, Mobile, UI/UX, dan AI/Data lengkap dengan modal detail interaktif, statistik, dan pengelompokan kategori.
-- 🤖 **Aktivitas & Riset AI/Data**: Visualisasi pencapaian model machine learning, artikel ilmiah/jurnal, dan otomasi AI Agent.
-- 📱 **Desain ResponsiF & Ergonomis**: Navigasi sidebar mengambang (*bubble sidebar*) di desktop dan *bottom navigation* di perangkat seluler.
-- 📬 **Formulir Kontak Interaktif**: Integrasi pengiriman pesan langsung dan tautan sosial media resmi.
+Most developer portfolios are either static single-language templates or heavy bundles that break on mobile. **MyPortfolio** ships a fast, accessible, bilingual (Indonesian & English) React 19 application with dual-target builds (TanStack Start SSR + static SPA for GitHub Pages), adaptive Light/Dark glassmorphism theming, and an interactive canvas water simulation background.
 
----
+### Key Capabilities
 
-## 🛠️ Tech Stack & Alat
-
-- **Core**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
-- **Routing & Framework**: [TanStack Router](https://tanstack.com/router) & [TanStack Start](https://tanstack.com/start)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/), Lucide Icons
-- **State Management & Query**: [TanStack Query](https://tanstack.com/query)
-- **Build Tooling**: [Vite 8](https://vitejs.dev/)
+| Area | Implementation |
+| --- | --- |
+| **Bilingual Runtime (ID / EN)** | Instant client-side language toggle persisted in `localStorage` with `<html lang>` sync across all 7 routes. |
+| **Adaptive Theming** | Auto time/system-aware Light & Dark theme switcher with pre-paint script in `index.html` to avoid flash of unstyled content. |
+| **Interactive Catalogs** | Filterable, searchable showcases for **23 Projects** (Web, Mobile, UI/UX, Desktop Apps, Browser Extensions), **26 AI & Data items** (Models, Datasets, Scrapers), **8 Achievements**, and **Activity Gallery**. |
+| **Accessible Navigation** | Desktop floating bubble sidebar + mobile floating glass island header with focus-trapped command drawer and keyboard-navigable `PillTabs`. |
+| **Direct Contact Flow** | Zod-validated contact form backed by FormSubmit with automatic `mailto:` fallback and one-click clipboard copy cards. |
 
 ---
 
-## 🚀 Memulai (Installation & Local Setup)
+## Quickstart (< 60s)
 
-### Prasyarat
-- Node.js versi 18+ atau lebih baru
-- npm / yarn / pnpm
+**Prerequisites:** Node.js `>= 20` and `npm`.
 
-### Langkah Setup
+```bash
+# 1. Clone and install dependencies
+git clone https://github.com/MasterPandaa/MyPortfolio.git
+cd MyPortfolio
+npm install
 
-1. **Clone repositori**:
-   ```bash
-   git clone https://github.com/MasterPandaa/MyPortfolio.git
-   cd MyPortfolio
-   ```
+# 2. Start local dev server
+npm run dev
 
-2. **Install dependensi**:
-   ```bash
-   npm install
-   ```
+# 3. Verify TypeScript, ESLint, and static SPA production build
+npx tsc --noEmit && npm run lint && npm run build:spa
+# => 0 TypeScript errors, 0 ESLint errors, dist/ ready for GitHub Pages
+```
 
-3. **Jalankan Mode Mode Pengembangan (Development)**:
-   ```bash
-   npm run dev
-   ```
-   Aplikasi akan berjalan di `http://localhost:8080` (atau port yang dikonfigurasi).
+### Available Scripts
 
-4. **Build untuk Produksi (Static SPA / GitHub Pages)**:
-   ```bash
-   npm run build:spa
-   ```
-
-5. **Preview Build Production**:
-   ```bash
-   npm run preview:spa
-   ```
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Run Vite development server with hot module replacement. |
+| `npm run build` | Build full TanStack Start SSR bundle. |
+| `npm run build:spa` | Build static SPA bundle (`vite.config.spa.ts`) for GitHub Pages. |
+| `npm run preview:spa` | Preview the static SPA production build locally. |
+| `npm run lint` | Run ESLint + Prettier checks across the workspace. |
+| `npm run format` | Format all supported files with Prettier. |
 
 ---
 
-## 📄 Lisensi
+## Codebase at a Glance
 
-Hak Cipta © 2026 [Muhammad Luthfi Abdillah](https://github.com/MasterPandaa). Dilisensikan di bawah lisensi MIT.
+```text
+src/
+├── routes/              # 7 file-based TanStack Router pages (index, career, projects, ai-data, achievements, activities, contact)
+├── data/                # Strongly-typed bilingual content stores (homepage, experiences, projects, ai-data, achievements, activities, contacts, navigation)
+├── components/          # Modular cards, detail dialogs, filter sidebar, pill tabs, contact form, bubble sidebar, mobile nav, water canvas
+├── contexts/            # LanguageProvider (id/en) & ThemeProvider (auto/light/dark)
+└── lib/                 # Theme initialization script, water ripple physics, error reporting, Tailwind class utilities
+```
+
+### Tech Stack
+
+- **UI & Framework**: React 19, TypeScript 5.8, TanStack Start / Router / Query
+- **Styling & Icons**: Tailwind CSS v4, Phosphor Icons (`@phosphor-icons/react`), Radix UI Dialog, Sonner
+- **Validation & Tooling**: Zod, Vite 8, ESLint 9, Prettier 3
+
+---
+
+## Scope & Notes
+
+- **Static Hosting**: Production deployment targets GitHub Pages via `.github/workflows/deploy.yml` (`npm run build:spa`), while SSR entrypoints (`vite.config.ts`, `server.mjs`) remain available for Node deployments.
+- **Contact Form**: Uses FormSubmit AJAX endpoint on the client with a `mailto:` fallback if network requests are blocked.
+- **Activities Gallery**: Currently uses placeholder imagery (`picsum.photos`) pending final curated photos.
+
+---
+
+## Contributing & License
+
+Contributions, feedback, and issue reports are warmly welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for guidelines.
+
+Copyright © 2026 [Muhammad Luthfi Abdillah](https://github.com/MasterPandaa). Released under the [MIT License](LICENSE).

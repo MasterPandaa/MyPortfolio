@@ -1,10 +1,10 @@
-export type ProjectCategory = "web" | "mobile" | "uiux" | "app";
-export type ProjectType =
-  | "internship"
-  | "freelance"
-  | "personal"
-  | "competition"
-  | "academic";
+export type ProjectCategory = "web" | "mobile" | "uiux" | "app" | "extension";
+export type ProjectType = "internship" | "freelance" | "personal" | "competition" | "academic";
+
+export interface ProjectScreenshot {
+  src: string;
+  caption: { id: string; en: string };
+}
 
 export interface Project {
   id: number;
@@ -23,9 +23,16 @@ export interface Project {
   lessons: { id: string; en: string };
   techStack: string[];
   features: { id: string[]; en: string[] };
+  image?: string;
+  screenshots?: ProjectScreenshot[];
   demoUrl?: string;
   repoUrl?: string;
 }
+
+const baseUrl = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const projectAsset = (path: string) => `${baseUrl}${path.replace(/^\/+/, "")}`;
 
 export const projects: Project[] = [
   {
@@ -48,12 +55,12 @@ export const projects: Project[] = [
       en: "ASSRI was built as a capstone project during an internship at PT Global Data Inspirasi. The system simulates remote medical consultation between simulated patients and medical students, complete with scheduling and consultation history modules. An n8n-based AI agent is integrated as the first-touch health chatbot, performing initial screening before routing to the scheduling flow.",
     },
     challenges: {
-      id: "Tantangan utama adalah merancang alur percakapan chatbot yang menangkap keluhan pasien secara terstruktur tanpa terasa kaku, dan menyinkronkan hasil screening AI ke sistem penjadwalan Laravel secara real-time. Solusinya, flow n8n bertahap (multi-step conversational) yang terhubung ke Laravel via webhook API.",
-      en: "The main challenge was designing a chatbot conversation flow that captured patient complaints in a structured way without feeling robotic, and synchronizing screening results with the Laravel scheduling system in real time. The solution: a staged conversational n8n flow connected to Laravel via webhook API.",
+      id: "Tantangan utamanya adalah merancang alur percakapan chatbot yang menangkap keluhan pasien secara terstruktur tanpa terasa kaku, sekaligus menyinkronkan hasil skrining AI ke sistem penjadwalan Laravel secara real-time. Solusinya adalah alur n8n bertahap yang terhubung ke Laravel melalui webhook API.",
+      en: "The main challenge was designing a chatbot flow that captured patient complaints in a structured way without feeling robotic, while syncing AI screening results with Laravel scheduling in real time. I solved this with a staged conversational n8n flow connected to Laravel via webhook API.",
     },
     lessons: {
-      id: "Proyek ini mengajarkan pentingnya merancang AI agent yang human-centered, bukan sekadar otomatisasi teknis, terutama untuk konteks kesehatan yang sensitif.",
-      en: "This project taught the importance of designing human-centered AI agents rather than purely technical automation, especially in sensitive healthcare contexts.",
+      id: "Merancang AI agent untuk layanan kesehatan menuntut pendekatan yang berpusat pada pengguna, bukan sekadar otomatisasi teknis.",
+      en: "Designing AI agents for healthcare requires a human-centered approach, not just technical automation.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Blade", "Bootstrap", "n8n", "REST API", "Webhook"],
     features: {
@@ -86,19 +93,19 @@ export const projects: Project[] = [
     status: { id: "Online (Internal)", en: "Online (Internal)" },
     shortDesc: {
       id: "Sistem informasi manajemen untuk digitalisasi proses medical check-up pegawai rumah sakit.",
-      en: "A management information system digitalizing hospital staff medical check-up processes.",
+      en: "A management information system digitizing hospital staff medical check-up workflows.",
     },
     overview: {
-      id: "Sistem MCU dikembangkan sebagai salah satu dari tiga sistem operasional yang didigitalisasi di RS AMC Muhammadiyah Yogyakarta. Sistem ini mencatat riwayat MCU pegawai, menyimpan hasil pemeriksaan secara terstruktur, dan memudahkan bagian HR/kesehatan kerja memantau status kesehatan pegawai.",
-      en: "The MCU system was one of three operational systems digitalized at RS AMC Muhammadiyah Yogyakarta. It records employee MCU history, stores examination results in a structured format, and helps HR/occupational health monitor staff health status.",
+      id: "Sistem MCU merupakan satu dari tiga sistem operasional yang didigitalisasi di RS AMC Muhammadiyah Yogyakarta. Sistem ini mencatat riwayat MCU pegawai, menyimpan hasil pemeriksaan secara terstruktur, dan memudahkan tim HR serta kesehatan kerja memantau kondisi pegawai.",
+      en: "The MCU system was one of three operational systems digitized at RS AMC Muhammadiyah Yogyakarta. It records employee MCU history, stores examination results in a structured format, and helps HR and occupational health teams monitor staff health.",
     },
     challenges: {
-      id: "Tantangan terbesar adalah memetakan alur kerja MCU yang manual ke struktur data digital yang tetap sesuai standar dokumentasi rumah sakit. Tim mewawancarai staf terkait untuk memahami format asli, lalu merancang skema database yang merepresentasikan seluruh field penting.",
+      id: "Tantangan terbesarnya adalah memetakan alur kerja MCU manual ke struktur data digital yang tetap memenuhi standar dokumentasi rumah sakit. Tim mewawancarai staf terkait untuk memahami format asli, lalu merancang skema database yang mencakup seluruh data penting.",
       en: "The biggest challenge was mapping the manual MCU workflow into a digital data structure that complied with hospital documentation standards. The team interviewed staff to understand the original format, then designed a schema capturing all essential fields.",
     },
     lessons: {
-      id: "Proyek ini memberikan pengalaman langsung dalam digitalisasi proses administrasi institusi kesehatan nyata, termasuk validasi data dan kepatuhan terhadap alur kerja yang sudah berjalan.",
-      en: "This project provided hands-on experience digitalizing administrative processes in a real healthcare institution, including data validation and respecting existing workflows.",
+      id: "Digitalisasi proses administrasi kesehatan menuntut validasi data yang ketat tanpa mengganggu alur kerja staf yang sudah berjalan.",
+      en: "Digitizing healthcare administration requires strict data validation while respecting existing staff workflows.",
     },
     techStack: ["CodeIgniter", "PHP", "MySQL", "Bootstrap", "jQuery"],
     features: {
@@ -130,20 +137,20 @@ export const projects: Project[] = [
     period: "Okt 2024 – Jan 2025",
     status: { id: "Online (Internal)", en: "Online (Internal)" },
     shortDesc: {
-      id: "Sistem pengajuan dan pengelolaan cuti pegawai digital, mencapai 100% keberhasilan pada black-box testing.",
-      en: "A digital leave request and management system, achieving 100% success rate in black-box functionality testing.",
+      id: "Sistem pengajuan dan pengelolaan cuti pegawai digital dengan tingkat keberhasilan 100% pada black-box testing.",
+      en: "A digital leave request and management system achieving a 100% pass rate in black-box testing.",
     },
     overview: {
-      id: "SIM Cuti Pegawai memungkinkan pegawai mengajukan cuti online dengan alur approval berjenjang (atasan langsung hingga HR), menggantikan proses manual berbasis formulir fisik.",
-      en: "The Employee Leave System allows staff to submit leave requests online with tiered approval (direct supervisor up to HR), replacing the previous manual paper-based process.",
+      id: "SIM Cuti Pegawai memungkinkan pegawai mengajukan cuti secara online dengan alur persetujuan berjenjang dari atasan langsung hingga HR, menggantikan formulir fisik yang sebelumnya manual.",
+      en: "The Employee Leave System lets staff submit leave requests online with tiered approval from direct supervisors to HR, replacing manual paper forms.",
     },
     challenges: {
-      id: "Merancang alur approval berjenjang yang fleksibel mengikuti struktur organisasi rumah sakit yang kompleks. Tim menyelesaikannya dengan state machine sederhana dan notifikasi otomatis di setiap perubahan status.",
-      en: "Designing a flexible tiered approval flow matching the hospital's complex organizational structure. Solved with a simple state machine and automatic notifications on status changes.",
+      id: "Merancang alur persetujuan berjenjang yang fleksibel mengikuti struktur organisasi rumah sakit yang kompleks. Tim menyelesaikannya dengan state machine sederhana dan notifikasi otomatis di setiap perubahan status.",
+      en: "Designing a flexible tiered approval flow matching the hospital's complex organizational structure. We solved this with a simple state machine and automatic notifications on every status change.",
     },
     lessons: {
-      id: "Proyek ini memperkuat pemahaman tentang workflow approval berjenjang serta pentingnya pengujian fungsional menyeluruh sebelum sistem digunakan pada lingkungan produksi.",
-      en: "This project reinforced understanding of tiered approval workflows and the importance of thorough functional testing before production deployment.",
+      id: "Membangun alur approval berjenjang menegaskan pentingnya pengujian fungsional menyeluruh sebelum sistem dirilis ke lingkungan produksi.",
+      en: "Building tiered approval workflows underscored the importance of thorough functional testing before production release.",
     },
     techStack: ["CodeIgniter", "PHP", "MySQL", "Bootstrap", "jQuery"],
     features: {
@@ -152,14 +159,14 @@ export const projects: Project[] = [
         "Alur approval berjenjang (atasan → HR)",
         "Notifikasi status pengajuan cuti",
         "Riwayat & rekap cuti pegawai per periode",
-        "100% pass rate pada black-box functionality testing",
+        "100% pass rate pada pengujian fungsional (black-box)",
       ],
       en: [
         "Online leave request by employees",
         "Tiered approval flow (supervisor → HR)",
         "Leave status notifications",
         "Leave history & recap per period",
-        "100% pass rate on black-box functionality testing",
+        "100% pass rate on black-box functional testing",
       ],
     },
   },
@@ -187,8 +194,8 @@ export const projects: Project[] = [
       en: "Ensuring photo capture and location validation ran quickly without overburdening varied employee devices. The team optimized capture size and applied a reasonable GPS radius tolerance.",
     },
     lessons: {
-      id: "Pengalaman praktis mengimplementasikan validasi biometrik dan geolocation pada aplikasi web, serta pentingnya menyeimbangkan keamanan sistem dan kenyamanan pengguna.",
-      en: "Practical experience implementing biometric and geolocation validation, and the importance of balancing security with end-user convenience.",
+      id: "Mengimplementasikan validasi biometrik dan geolokasi menuntut keseimbangan antara keamanan sistem dan kemudahan pengguna.",
+      en: "Implementing biometric and geolocation checks requires balancing system security with end-user convenience.",
     },
     techStack: ["CodeIgniter", "PHP", "MySQL", "Bootstrap", "Geolocation API", "Face Capture"],
     features: {
@@ -269,16 +276,16 @@ export const projects: Project[] = [
       en: "A ready-to-use SaaS admissions portal for various educational institutions.",
     },
     overview: {
-      id: "SPMB dirancang sebagai solusi SaaS reusable untuk sekolah/institusi pendidikan. Setiap institusi mengelola periode pendaftaran, jalur seleksi, dan publikasi via CMS terpusat; laporan pendaftaran dapat diekspor otomatis.",
-      en: "SPMB was designed as a reusable SaaS solution for schools/educational institutions. Each institution manages registration periods, selection tracks, and publishing via a centralized CMS; reports can be exported automatically.",
+      id: "SPMB dirancang sebagai platform SaaS siap pakai untuk sekolah dan institusi pendidikan. Setiap institusi dapat mengelola periode pendaftaran, jalur seleksi, dan publikasi lewat CMS terpusat, lengkap dengan ekspor laporan otomatis.",
+      en: "SPMB is a reusable SaaS platform for schools and educational institutions. Each institution manages registration periods, selection tracks, and publishing via a centralized CMS, with automated report exports.",
     },
     challenges: {
-      id: "Merancang arsitektur multi-tenant sederhana agar satu basis kode melayani beberapa institusi dengan konfigurasi berbeda. Solusinya: skema database dengan konsep tenant/institution_id dan panel konfigurasi dinamis.",
-      en: "Designing a simple multi-tenant architecture so a single codebase could serve multiple institutions with different configurations. Solution: a tenant/institution_id database concept and a dynamic admin configuration panel.",
+      id: "Merancang arsitektur multi-tenant sederhana agar satu basis kode dapat melayani banyak institusi dengan konfigurasi berbeda. Solusinya adalah skema database berbasis tenant/institution_id serta panel konfigurasi dinamis.",
+      en: "Designing a simple multi-tenant architecture so one codebase could serve multiple institutions with distinct configurations. Solved with a tenant/institution_id schema and a dynamic admin configuration panel.",
     },
     lessons: {
-      id: "Pengalaman merancang produk SaaS scalable untuk multi-klien, dan pentingnya fleksibilitas konfigurasi.",
-      en: "Experience designing a scalable multi-client SaaS product, and the importance of configuration flexibility.",
+      id: "Membangun produk SaaS multi-klien menuntut arsitektur yang skalabel dan konfigurasi yang fleksibel.",
+      en: "Building a multi-client SaaS product requires a scalable architecture and flexible configuration.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery", "DomPDF"],
     features: {
@@ -318,12 +325,12 @@ export const projects: Project[] = [
       en: "The website provides a digital identity for SDIT Luqman Al Hakim, showing profile, news, admissions, and gallery. The CMS is designed with a simple interface so non-technical staff can update content regularly.",
     },
     challenges: {
-      id: "Merancang antarmuka CMS yang benar-benar intuitif bagi staf nonteknis. Tim menyederhanakan form input, menyediakan preview langsung, dan sesi pelatihan singkat.",
-      en: "Designing a CMS interface truly intuitive for non-technical staff. The team simplified input forms, added live previews, and ran a brief training session.",
+      id: "Merancang antarmuka CMS yang benar-benar intuitif bagi staf nonteknis. Saya menyederhanakan formulir input, menyediakan pratinjau langsung, dan mengadakan sesi pelatihan singkat.",
+      en: "Designing a CMS interface truly intuitive for non-technical staff. I simplified input forms, added live previews, and ran a brief onboarding session.",
     },
     lessons: {
-      id: "Pentingnya empati pengguna dalam desain antarmuka non-teknis dan nilai onboarding pasca-deployment.",
-      en: "The importance of user empathy in non-technical interface design and the value of post-deployment onboarding.",
+      id: "Empati terhadap pengguna nonteknis dan pendampingan pascarilis sama pentingnya dengan kelengkapan fitur teknis.",
+      en: "Empathy for non-technical users and post-launch onboarding matter just as much as technical features.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "TinyMCE"],
     features: {
@@ -355,20 +362,20 @@ export const projects: Project[] = [
     period: "2024/2025",
     status: { id: "Archived", en: "Archived" },
     shortDesc: {
-      id: "Platform health-tourism menghubungkan wisatawan dengan layanan kesehatan di Yogyakarta.",
+      id: "Platform health-tourism yang menghubungkan wisatawan dengan layanan kesehatan di Yogyakarta.",
       en: "A health-tourism platform connecting travelers with healthcare services in Yogyakarta.",
     },
     overview: {
-      id: "JogjaCare mengeksplorasi konsep health-tourism, di mana wisatawan dapat menemukan dan memesan layanan kesehatan (klinik, MCU wisata, konsultasi) yang terintegrasi dengan informasi destinasi wisata.",
-      en: "JogjaCare explores the health-tourism concept, letting tourists discover and book healthcare services (clinics, tourist MCUs, consultations) integrated with tourist destination information.",
+      id: "JogjaCare mengeksplorasi konsep health-tourism, di mana wisatawan dapat mencari dan memesan layanan kesehatan (klinik, MCU wisata, konsultasi) yang terintegrasi dengan informasi destinasi wisata.",
+      en: "JogjaCare explores the health-tourism concept, letting tourists discover and book healthcare services (clinics, tourist MCUs, consultations) alongside destination information.",
     },
     challenges: {
-      id: "Menyatukan dua domain berbeda—layanan kesehatan dan pariwisata—dalam satu pengalaman pengguna yang koheren. Tim merancang arsitektur informasi yang memisahkan namun menghubungkan kedua domain.",
-      en: "Merging two different domains—healthcare and tourism—into one coherent user experience. The team designed an information architecture that separated yet connected both.",
+      id: "Menyatukan dua domain berbeda, yaitu layanan kesehatan dan pariwisata, dalam satu pengalaman pengguna yang koheren. Tim merancang arsitektur informasi yang memisahkan namun tetap menghubungkan keduanya.",
+      en: "Merging two distinct domains, healthcare and tourism, into one coherent user experience. The team designed an information architecture that kept them distinct yet seamlessly connected.",
     },
     lessons: {
-      id: "Berpikir lintas-domain dan kerja tim lintas disiplin, sekaligus memperkuat riset kebutuhan pengguna.",
-      en: "Cross-domain thinking and cross-disciplinary teamwork, along with strengthening user needs research.",
+      id: "Menggabungkan dua domain berbeda menuntut arsitektur informasi yang jelas serta riset kebutuhan pengguna yang matang.",
+      en: "Bridging two distinct domains requires clear information architecture and thorough user research.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "Google Maps API"],
     features: {
@@ -400,20 +407,20 @@ export const projects: Project[] = [
     period: "2024/2025",
     status: { id: "Archived", en: "Archived" },
     shortDesc: {
-      id: "Tools web scraping untuk mengambil data produk dari Tokopedia guna analisis data.",
-      en: "A web scraping tool for extracting Tokopedia product data for analytical purposes.",
+      id: "Alat web scraping untuk mengumpulkan data produk Tokopedia guna keperluan analisis.",
+      en: "A web scraping tool for extracting Tokopedia product data for analysis.",
     },
     overview: {
-      id: "Proyek ini mengumpulkan data produk (nama, harga, rating, jumlah terjual) dari Tokopedia secara otomatis. Antarmuka React.js digunakan untuk memantau progres scraping dan menampilkan hasil terstruktur.",
-      en: "The project auto-collects product data (name, price, rating, units sold) from Tokopedia. A React.js interface monitors scraping progress and displays structured results.",
+      id: "Proyek ini mengumpulkan data produk (nama, harga, rating, jumlah terjual) dari Tokopedia secara otomatis. Antarmuka React.js digunakan untuk memantau progres scraping dan menampilkan hasilnya secara terstruktur.",
+      en: "This project automatically collects product data (name, price, rating, units sold) from Tokopedia, using a React.js interface to monitor scraping progress and display structured results.",
     },
     challenges: {
-      id: "Menangani rendering JavaScript dinamis Tokopedia dan mekanisme anti-scraping. Tim menggunakan headless browser dengan delay/rate-limiting yang wajar.",
-      en: "Handling Tokopedia's JavaScript-based dynamic rendering and anti-scraping mechanisms. The team used a headless browser with reasonable delays/rate-limiting.",
+      id: "Menangani rendering JavaScript dinamis dan mekanisme anti-scraping pada halaman Tokopedia. Saya menggunakan headless browser dengan jeda permintaan (rate-limiting) yang wajar.",
+      en: "Handling Tokopedia's dynamic JavaScript rendering and anti-scraping checks. I used a headless browser with reasonable request delays and rate-limiting.",
     },
     lessons: {
-      id: "Teknik web scraping modern untuk halaman dinamis, serta etika & batasan teknis dalam scraping.",
-      en: "Modern web scraping techniques for dynamic pages, and the ethics & technical limits of scraping.",
+      id: "Memahami teknik web scraping modern untuk halaman dinamis, sekaligus batasan teknis dan etika pengumpulan data.",
+      en: "Learned modern dynamic-page scraping techniques alongside technical limits and data collection ethics.",
     },
     techStack: ["React.js", "Node.js", "Playwright", "MongoDB", "Express.js"],
     features: {
@@ -449,16 +456,16 @@ export const projects: Project[] = [
       en: "An interactive dashboard predicting Tokopedia sales trends using Ridge Regression.",
     },
     overview: {
-      id: "Dashboard memvisualisasikan prediksi penjualan berdasarkan data historis Tokopedia, menggunakan Ridge Regression untuk mendeteksi produk berpotensi tinggi. Antarmuka Flask menampilkan grafik interaktif.",
-      en: "The dashboard visualizes sales predictions from historical Tokopedia data using Ridge Regression to detect high-potential products, with interactive charts via a Flask interface.",
+      id: "Dashboard ini memvisualisasikan prediksi penjualan dari data historis Tokopedia dan memakai Ridge Regression untuk mendeteksi produk berpotensi tinggi melalui grafik interaktif Flask.",
+      en: "This dashboard visualizes sales forecasts from historical Tokopedia data using Ridge Regression to spot high-potential products through interactive Flask charts.",
     },
     challenges: {
-      id: "Menangani data historis yang tidak konsisten (missing value, outlier). Tim melakukan data cleaning ekstensif dan tuning regularisasi Ridge Regression.",
-      en: "Handling inconsistent historical data (missing values, outliers). The team performed extensive cleaning and tuned Ridge Regression regularization.",
+      id: "Menangani data historis yang tidak konsisten (missing value dan outlier). Saya melakukan data cleaning ekstensif serta tuning regularisasi Ridge Regression.",
+      en: "Handling inconsistent historical data (missing values and outliers). I performed extensive data cleaning and tuned Ridge Regression regularization.",
     },
     lessons: {
-      id: "Pentingnya data preprocessing dan pemilihan model regresi yang tepat untuk data e-commerce noisy.",
-      en: "The importance of data preprocessing and choosing the right regression model for noisy e-commerce data.",
+      id: "Kualitas pra-pemrosesan data dan pemilihan model regresi sangat menentukan akurasi pada data e-commerce yang penuh noise.",
+      en: "Thorough preprocessing and selecting the right regression model heavily impact accuracy on noisy e-commerce data.",
     },
     techStack: ["Python", "Flask", "scikit-learn", "Pandas", "Plotly", "Ridge Regression"],
     features: {
@@ -494,16 +501,16 @@ export const projects: Project[] = [
       en: "A real-time stock analytics dashboard powered by Yahoo Finance.",
     },
     overview: {
-      id: "Dashboard personal untuk mendalami visualisasi data finansial. Data harga saham diambil dari Yahoo Finance API dan ditampilkan sebagai candlestick chart serta indikator teknikal sederhana via React.js.",
-      en: "A personal project deepening financial data visualization skills. Stock prices are pulled from Yahoo Finance API and shown as candlestick charts with simple technical indicators via React.js.",
+      id: "Dashboard personal yang menarik data harga saham dari Yahoo Finance API dan menampilkannya sebagai candlestick chart lengkap dengan indikator teknikal di React.js.",
+      en: "A personal dashboard pulling stock prices from the Yahoo Finance API and rendering candlestick charts with technical indicators in React.js.",
     },
     challenges: {
-      id: "Update data real-time tanpa membebani performa antarmuka saat menampilkan banyak titik data historis. Tim menerapkan pagination fetching dan memoization chart.",
-      en: "Real-time updates without hurting UI performance when displaying many historical points. The team applied paginated fetching and chart memoization.",
+      id: "Menjaga pembaruan data real-time tetap ringan saat menampilkan banyak titik data historis. Saya menerapkan pagination fetching dan memoization grafik.",
+      en: "Keeping real-time updates smooth when rendering large historical datasets. I applied paginated fetching and chart memoization.",
     },
     lessons: {
-      id: "Bekerja dengan data time-series & visualisasi finansial, serta optimasi performa React untuk volume data besar.",
-      en: "Working with time-series data & financial visualization, plus React performance optimization for large data volumes.",
+      id: "Mengolah data time-series dan visualisasi finansial sekaligus mengoptimalkan performa React untuk volume data besar.",
+      en: "Working with time-series data and financial visualization while optimizing React performance for large datasets.",
     },
     techStack: ["React.js", "Recharts", "Yahoo Finance API", "Node.js", "Express.js"],
     features: {
@@ -531,7 +538,10 @@ export const projects: Project[] = [
     subcategories: ["Healthcare", "Medical", "Machine Learning"],
     type: "academic",
     partner: "-",
-    role: { id: "Full-Stack Developer & Data Scientist", en: "Full-Stack Developer & Data Scientist" },
+    role: {
+      id: "Full-Stack Developer & Data Scientist",
+      en: "Full-Stack Developer & Data Scientist",
+    },
     period: "2024/2025",
     status: { id: "Archived", en: "Archived" },
     shortDesc: {
@@ -539,18 +549,25 @@ export const projects: Project[] = [
       en: "A Django system predicting preeclampsia-eclampsia risk in pregnant women using Logistic Regression.",
     },
     overview: {
-      id: "Sistem membantu tenaga medis mendeteksi dini risiko preeklamsia-eklamsia berdasarkan data klinis (tekanan darah, riwayat kehamilan, hasil lab). Input via form Django, diproses model Logistic Regression, menghasilkan skor risiko.",
-      en: "The system helps medical staff detect preeclampsia-eclampsia risk from clinical data (blood pressure, pregnancy history, lab results). Django form inputs are processed by a Logistic Regression model to produce a risk score.",
+      id: "Membantu tenaga medis mendeteksi dini risiko preeklamsia dan eklamsia berdasarkan data klinis seperti tekanan darah, riwayat kehamilan, dan hasil lab. Data input melalui form Django diproses model Logistic Regression untuk menghasilkan skor risiko.",
+      en: "Helps medical staff screen for preeclampsia-eclampsia risk using clinical data such as blood pressure, pregnancy history, and lab results. Django form inputs run through a Logistic Regression model to generate a risk score.",
     },
     challenges: {
-      id: "Dataset medis terbatas dan imbalanced (kasus jauh lebih sedikit). Tim menerapkan resampling dan memilih metrik precision-recall dibanding akurasi.",
-      en: "Limited, imbalanced medical dataset. The team applied resampling and chose precision-recall metrics over accuracy.",
+      id: "Dataset medis terbatas dan tidak seimbang (jumlah kasus positif jauh lebih sedikit). Saya menerapkan resampling dan memprioritaskan metrik precision-recall ketimbang akurasi semata.",
+      en: "Limited, imbalanced medical dataset. I applied resampling and prioritized precision-recall metrics over raw accuracy.",
     },
     lessons: {
-      id: "Tantangan ML di domain medis: data imbalanced dan pentingnya interpretabilitas model untuk keputusan klinis.",
-      en: "ML challenges in the medical domain: imbalanced data and the importance of model interpretability for clinical decisions.",
+      id: "Dalam domain medis, menangani data yang tidak seimbang dan menjaga interpretabilitas model sama pentingnya dengan akurasi prediksi.",
+      en: "In medical ML, handling imbalanced datasets and keeping models interpretable are just as critical as predictive accuracy.",
     },
-    techStack: ["Django", "Python", "scikit-learn", "Logistic Regression", "PostgreSQL", "Bootstrap"],
+    techStack: [
+      "Django",
+      "Python",
+      "scikit-learn",
+      "Logistic Regression",
+      "PostgreSQL",
+      "Bootstrap",
+    ],
     features: {
       id: [
         "Input data klinis pasien",
@@ -584,16 +601,16 @@ export const projects: Project[] = [
       en: "Playstore review sentiment analysis dashboard: Gojek (Random Forest) & Spotify (Bi-LSTM) case studies.",
     },
     overview: {
-      id: "Dashboard menganalisis ribuan ulasan Gojek dan Spotify, mengklasifikasikan sentimen positif/negatif/netral. Dua model diuji: Random Forest untuk klasifikasi teks tradisional, dan Bi-LSTM untuk menangkap konteks sekuensial.",
-      en: "The dashboard analyzes thousands of Gojek and Spotify reviews, classifying positive/negative/neutral sentiment. Two models are tested: Random Forest and Bi-LSTM.",
+      id: "Dashboard ini menganalisis ribuan ulasan Gojek dan Spotify serta mengklasifikasikan sentimen positif, negatif, dan netral. Dua model diuji: Random Forest untuk klasifikasi teks klasik dan Bi-LSTM untuk menangkap konteks sekuensial.",
+      en: "This dashboard analyzes thousands of Gojek and Spotify reviews, classifying positive, negative, and neutral sentiment across two models: Random Forest for classical text classification and Bi-LSTM for sequential context.",
     },
     challenges: {
-      id: "Membersihkan teks ulasan penuh singkatan, typo, dan bahasa gaul. Tim membangun pipeline preprocessing khusus (normalisasi, stemming Bahasa Indonesia).",
-      en: "Cleaning review text full of abbreviations, typos, and slang. The team built a custom preprocessing pipeline (normalization, Indonesian stemming).",
+      id: "Membersihkan teks ulasan yang penuh singkatan, typo, dan bahasa gaul. Saya membangun pipeline preprocessing khusus mencakup normalisasi kata dan stemming Bahasa Indonesia.",
+      en: "Cleaning review text packed with abbreviations, typos, and slang. I built a custom preprocessing pipeline for text normalization and Indonesian stemming.",
     },
     lessons: {
-      id: "Membandingkan performa model klasik vs deep learning pada NLP, serta pentingnya preprocessing teks informal.",
-      en: "Comparing classical vs deep learning models on NLP, and the importance of informal text preprocessing.",
+      id: "Membandingkan performa model klasik dan deep learning pada NLP serta melihat betapa krusialnya preprocessing teks informal.",
+      en: "Comparing classical and deep learning models in NLP underscored how crucial preprocessing is for informal text.",
     },
     techStack: ["Python", "scikit-learn", "TensorFlow/Keras", "Streamlit", "Pandas", "Sastrawi"],
     features: {
@@ -605,9 +622,9 @@ export const projects: Project[] = [
         "Filter ulasan berdasarkan rating & tanggal",
       ],
       en: [
-        "Review sentiment classification",
+        "Review sentiment classification (positive/negative/neutral)",
         "Random Forest vs Bi-LSTM comparison",
-        "Per-app sentiment distribution visualization",
+        "Per-app sentiment distribution charts",
         "Word cloud per sentiment category",
         "Filter by rating & date",
       ],
@@ -629,16 +646,16 @@ export const projects: Project[] = [
       en: "A movie recommendation system using Graph Neural Networks to capture complex user-movie relationships.",
     },
     overview: {
-      id: "Dashboard membangun graf hubungan pengguna-film-genre untuk menghasilkan rekomendasi lebih relevan dibanding collaborative filtering. GNN mempelajari embedding tiap node, lalu merekomendasikan berdasarkan kedekatan embedding.",
-      en: "The dashboard builds a user-movie-genre graph for more relevant recommendations than collaborative filtering. The GNN learns node embeddings and recommends based on embedding proximity.",
+      id: "Dashboard ini membangun graf hubungan pengguna, film, dan genre untuk menghasilkan rekomendasi yang lebih relevan dibanding collaborative filtering standar. GNN mempelajari embedding setiap node lalu merekomendasikan film berdasarkan kedekatan embedding.",
+      en: "This dashboard builds a user-movie-genre graph for more relevant recommendations than standard collaborative filtering. The GNN learns node embeddings and recommends titles by embedding proximity.",
     },
     challenges: {
-      id: "Struktur graf tetap efisien meski node besar. Tim menerapkan subgraph sampling saat training untuk menjaga efisiensi komputasi.",
-      en: "Keeping the graph computationally efficient with many nodes. The team applied subgraph sampling during training.",
+      id: "Menjaga komputasi graf tetap efisien meski jumlah node terus bertambah. Saya menerapkan subgraph sampling saat training untuk menekan beban komputasi.",
+      en: "Keeping graph computation efficient as node counts grow. I applied subgraph sampling during training to keep compute manageable.",
     },
     lessons: {
-      id: "Menerapkan GNN untuk sistem rekomendasi, pendekatan yang lebih jarang, serta optimasi komputasi graf.",
-      en: "Applying GNNs to a recommender, a less-common approach, and graph computation optimization.",
+      id: "Mengeksplorasi pendekatan GNN untuk sistem rekomendasi sekaligus mengoptimalkan komputasi graf.",
+      en: "Applied GNNs to build a recommender system while optimizing graph computation.",
     },
     techStack: ["Python", "PyTorch Geometric", "GNN", "Streamlit", "Pandas"],
     features: {
@@ -665,25 +682,25 @@ export const projects: Project[] = [
     category: "web",
     subcategories: ["Business", "E-commerce"],
     type: "freelance",
-    partner: "TBD",
+    partner: "Freelance Client",
     role: { id: "Freelance Full-Stack Developer", en: "Freelance Full-Stack Developer" },
-    period: "TBD",
+    period: "Jun 2024",
     status: { id: "Online", en: "Online" },
     shortDesc: {
-      id: "Platform marketplace jual-beli produk bunga, menghubungkan florist dengan pembeli online.",
-      en: "A marketplace for buying and selling flower products, connecting florists with buyers online.",
+      id: "Platform marketplace jual-beli bunga yang menghubungkan florist dengan pembeli secara online.",
+      en: "An online flower marketplace connecting local florists with buyers.",
     },
     overview: {
-      id: "Flowerhub adalah marketplace niche untuk produk bunga—dari rangkaian bunga segar hingga karangan bunga acara. Menyediakan katalog produk, keranjang belanja, dan pembayaran online.",
-      en: "Flowerhub is a niche marketplace for flower products, from fresh arrangements to event bouquets. Provides catalog, cart, and online payments.",
+      id: "Flowerhub adalah marketplace khusus produk bunga, mulai dari rangkaian segar hingga karangan bunga acara, lengkap dengan katalog, keranjang belanja, dan pembayaran online.",
+      en: "Flowerhub is a dedicated marketplace for flower products, from fresh arrangements to event bouquets, complete with catalog browsing, shopping cart, and online payments.",
     },
     challenges: {
-      id: "Merancang katalog produk fleksibel untuk berbagai jenis rangkaian (custom order) sekaligus sederhana bagi florist kecil. Solusinya: struktur produk dengan varian dan opsi kustomisasi.",
-      en: "Designing a catalog flexible for various arrangement types (custom orders) yet simple for small florists. Solution: product variants and customization options.",
+      id: "Menyeimbangkan fleksibilitas katalog untuk pesanan kustom dengan kemudahan pengelolaan bagi florist kecil. Solusinya adalah struktur produk dengan varian dan opsi kustomisasi.",
+      en: "Balancing catalog flexibility for custom orders with simplicity for small florists. I solved this with product variants and built-in customization options.",
     },
     lessons: {
-      id: "Merancang e-commerce niche dengan kustomisasi produk, dan menjaga kesederhanaan UX bagi pelaku usaha kecil.",
-      en: "Designing niche e-commerce with customization, and keeping UX simple for small business owners.",
+      id: "Merancang e-commerce niche dengan kustomisasi produk sambil menjaga alur UX tetap sederhana bagi pelaku usaha kecil.",
+      en: "Designing niche e-commerce with product customization while keeping UX straightforward for small business owners.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "Midtrans"],
     features: {
@@ -710,25 +727,25 @@ export const projects: Project[] = [
     category: "web",
     subcategories: ["Business", "E-commerce"],
     type: "freelance",
-    partner: "TBD",
+    partner: "Freelance Client",
     role: { id: "Freelance Full-Stack Developer", en: "Freelance Full-Stack Developer" },
-    period: "TBD",
+    period: "Jun 2024",
     status: { id: "Online", en: "Online" },
     shortDesc: {
-      id: "Marketplace parfum menghubungkan penjual dan pembeli dalam satu platform terpusat.",
+      id: "Marketplace parfum yang menghubungkan penjual dan pembeli dalam satu platform terpusat.",
       en: "A perfume marketplace connecting sellers and buyers on a centralized platform.",
     },
     overview: {
-      id: "BAIT adalah marketplace khusus parfum, menampilkan katalog dengan detail varian aroma, ukuran botol, dan pencarian per kategori aroma, dilengkapi manajemen pesanan dan pembayaran.",
-      en: "BAIT is a perfume marketplace with catalog details for fragrance variants, bottle sizes, category-based search, plus order management and payments.",
+      id: "BAIT adalah marketplace khusus parfum yang menyajikan katalog detail varian aroma, ukuran botol, pencarian per kategori, serta manajemen pesanan dan pembayaran.",
+      en: "BAIT is a dedicated perfume marketplace featuring fragrance variants, bottle sizes, category-based search, plus order management and payments.",
     },
     challenges: {
-      id: "Kategorisasi produk parfum yang informatif (aroma, konsentrasi, ukuran) agar pembeli menemukan produk sesuai preferensi. Solusinya: filter multi-atribut dan deskripsi produk yang lebih detail.",
-      en: "Informative perfume categorization (fragrance, concentration, size) so buyers can find matches without trying. Solution: multi-attribute filters and richer descriptions.",
+      id: "Menyusun kategorisasi parfum yang informatif (aroma, konsentrasi, ukuran) agar pembeli mudah menemukan produk sesuai preferensi. Solusinya adalah filter multi-atribut dan deskripsi produk yang lebih rinci.",
+      en: "Structuring informative perfume categories (scent notes, concentration, size) so buyers can easily match their preferences. Solved with multi-attribute filters and richer product details.",
     },
     lessons: {
-      id: "Merancang katalog yang bergantung pada atribut detail, dan membangun kepercayaan pembeli untuk produk yang sulit dievaluasi tanpa mencoba langsung.",
-      en: "Designing an attribute-heavy catalog, and building buyer trust for products hard to evaluate without trying.",
+      id: "Merancang katalog berbasis atribut detail dan membangun kepercayaan pembeli untuk produk yang sulit dinilai tanpa dicoba langsung.",
+      en: "Designing an attribute-heavy catalog and building buyer trust for products that are hard to evaluate before purchase.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "Midtrans"],
     features: {
@@ -764,12 +781,12 @@ export const projects: Project[] = [
       en: "UI/UX design for a maternal and infant health screening system at Puskesmas Godean I.",
     },
     overview: {
-      id: "Proyek merancang antarmuka sistem skrining kesehatan ibu hamil dan bayi untuk petugas Puskesmas Godean I. Prosesnya: riset kebutuhan pengguna (petugas & kader), wireframe, hingga high-fidelity prototype yang mempertimbangkan alur kerja posyandu dan pemeriksaan berkala.",
-      en: "The project designed the interface for a maternal and infant screening system for Puskesmas Godean I workers, from user research (workers & community volunteers), wireframes, to a high-fidelity prototype accounting for community health post and periodic check-up workflows.",
+      id: "Merancang antarmuka sistem skrining kesehatan ibu hamil dan bayi untuk petugas Puskesmas Godean I, mulai dari riset pengguna (petugas dan kader), wireframe, hingga high-fidelity prototype yang sesuai alur posyandu dan pemeriksaan berkala.",
+      en: "Designed the interface for a maternal and infant health screening system at Puskesmas Godean I, from user research with health workers and volunteers to wireframes and a high-fidelity prototype aligned with community check-up workflows.",
     },
     challenges: {
-      id: "Antarmuka tetap mudah digunakan kader dengan latar belakang teknologi bervariasi, sekaligus mengakomodasi data kompleks. Tim menyederhanakan form ke multi-step dan menggunakan ikon visual untuk mengurangi beban kognitif.",
-      en: "Keeping the interface easy for volunteers with varied tech backgrounds while accommodating complex data. The team simplified forms into multi-step flows and used icons to reduce cognitive load.",
+      id: "Memastikan antarmuka tetap mudah digunakan kader dengan latar belakang digital beragam tanpa memangkas data klinis. Tim memecah formulir menjadi alur bertahap (multi-step) dan memakai ikon visual untuk meringankan beban kognitif.",
+      en: "Keeping the interface intuitive for volunteers with varied digital literacy while capturing complex clinical data. The team broke forms into multi-step flows and used visual icons to reduce cognitive load.",
     },
     lessons: {
       id: "Pentingnya riset pengguna kontekstual di lapangan sebelum mendesain, terutama untuk tenaga kesehatan garis depan.",
@@ -973,6 +990,193 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    id: 22,
+    slug: "mimik-plus",
+    title: "Mimik-Plus",
+    category: "extension",
+    subcategories: ["Browser Extension", "Documentation", "AI"],
+    type: "personal",
+    partner: "Open Source (MIT)",
+    role: { id: "Maintainer & Extension Developer", en: "Maintainer & Extension Developer" },
+    period: "2026",
+    status: { id: "Online (v1.8.0)", en: "Online (v1.8.0)" },
+    shortDesc: {
+      id: "Ekstensi browser open-source gratis dan 100% lokal yang mengubah klik menjadi panduan langkah demi langkah lengkap dengan Smart Blur, caption AI opsional, dan ekspor PDF/DOCX/Video.",
+      en: "A free, local-first open-source browser extension that turns browser clicks into step-by-step guides with Smart Blur, optional AI captions, and PDF/DOCX/Video export.",
+    },
+    overview: {
+      id: "Mimik-Plus adalah fork komunitas dari proyek open-source Mimik untuk Chrome, Edge, Brave, Opera, dan Firefox. Setiap klik dan input teks direkam otomatis menjadi panduan bernomor lengkap dengan tangkapan layar area klik serta sorotan elemen. Seluruh data tersimpan lokal di browser tanpa akun atau unggahan cloud, dilengkapi 7 bahasa antarmuka, pintasan keyboard kustom, tema Light/Dark, narasi suara, serta dukungan multi-provider AI (OpenAI, Gemini, Anthropic, DeepSeek, OpenRouter, hingga server lokal).",
+      en: "Mimik-Plus is a community-maintained fork of open-source Mimik for Chrome, Edge, Brave, Opera, and Firefox. Every click and typed field is automatically captured as a numbered step with cropped, highlighted screenshots. Everything stays locally in the browser with no account or cloud uploads, expanded with 7 full UI languages, customizable keyboard shortcuts, Light/Dark themes, voice narration, and multi-provider AI support (OpenAI, Gemini, Anthropic, DeepSeek, OpenRouter, or custom servers).",
+    },
+    challenges: {
+      id: "Menjaga kompatibilitas lintas browser (Chromium, Opera, dan Firefox MV3) sambil menangani penyimpanan media lokal berkapasitas besar, privasi data sensitif (Smart Blur permanen saat ekspor), dan alur state perekaman yang kompleks. Solusinya: arsitektur WXT + React 19 + XState + Dexie IndexedDB dengan pipeline ekspor in-browser (jsPDF, docx, gifenc, mediabunny) serta suite pengujian Vitest & Playwright.",
+      en: "Maintaining cross-browser compatibility (Chromium, Opera, and Firefox MV3) while handling local media storage, sensitive-data privacy (flattened Smart Blur on export), and complex recording states. Solved with WXT + React 19 + XState + Dexie IndexedDB, an in-browser export pipeline (jsPDF, docx, gifenc, mediabunny), and a Vitest + Playwright test suite.",
+    },
+    lessons: {
+      id: "Membangun ekstensi Manifest V3 lintas browser yang benar-benar local-first menuntut manajemen memori, izin minimal, serta UX onboarding yang jelas agar pengguna nonteknis dapat langsung produktif.",
+      en: "Building a truly local-first cross-browser Manifest V3 extension requires careful memory management, minimal permissions, and clear onboarding UX so non-technical users can be productive immediately.",
+    },
+    techStack: [
+      "TypeScript",
+      "React",
+      "WXT",
+      "Tailwind CSS",
+      "XState",
+      "Zustand",
+      "Dexie (IndexedDB)",
+      "Vercel AI SDK",
+      "Manifest V3",
+    ],
+    features: {
+      id: [
+        "Perekaman langkah otomatis dengan crop & highlight elemen klik",
+        "Smart Blur privasi untuk email, nomor telepon, kartu, dan elemen pilihan",
+        "Ekspor lokal ke PDF, DOCX, HTML, Markdown, Video (MP4/WebM), GIF, dan .mimik",
+        "Caption AI opsional (OpenAI, Gemini, Anthropic, DeepSeek, OpenRouter) & narasi suara",
+        "7 bahasa antarmuka, tema Light/Dark, shortcut kustom, dan mode Guide Me replay",
+      ],
+      en: [
+        "Automatic step capture with cropped & highlighted click screenshots",
+        "Smart Blur privacy for emails, phone numbers, cards, and picked elements",
+        "Local in-browser export to PDF, DOCX, HTML, Markdown, Video (MP4/WebM), GIF, and .mimik",
+        "Optional AI captions (OpenAI, Gemini, Anthropic, DeepSeek, OpenRouter) & voice narration",
+        "7 full UI languages, Light/Dark themes, custom shortcuts, and interactive Guide Me replay",
+      ],
+    },
+    image: projectAsset("projects/mimik-plus/hero-banner.jpg"),
+    screenshots: [
+      {
+        src: projectAsset("projects/mimik-plus/dashboard-and-sidepanel.png"),
+        caption: {
+          id: "Dashboard Full-View & Side Panel",
+          en: "Full-View Dashboard & Side Panel",
+        },
+      },
+      {
+        src: projectAsset("projects/mimik-plus/onboarding-ai.png"),
+        caption: {
+          id: "Pengaturan Caption AI Opsional",
+          en: "Optional AI Captions Setup",
+        },
+      },
+      {
+        src: projectAsset("projects/mimik-plus/onboarding-voice.jpg"),
+        caption: {
+          id: "Narasi Suara (Talk, Then Act)",
+          en: "Voice Narration (Talk, Then Act)",
+        },
+      },
+      {
+        src: projectAsset("projects/mimik-plus/onboarding-blur.png"),
+        caption: {
+          id: "Preset Smart Blur Data Sensitif",
+          en: "Smart Blur Sensitive Data Presets",
+        },
+      },
+      {
+        src: projectAsset("projects/mimik-plus/onboarding-done.png"),
+        caption: {
+          id: "Onboarding 5 Langkah Siap Rekam",
+          en: "5-Step Private Onboarding Ready",
+        },
+      },
+      {
+        src: projectAsset("projects/mimik-plus/onboarding-welcome.jpg"),
+        caption: {
+          id: "Layar Selamat Datang",
+          en: "Welcome Screen",
+        },
+      },
+      {
+        src: projectAsset("projects/mimik-plus/onboarding-pin.png"),
+        caption: {
+          id: "Panduan Pin Ekstensi ke Toolbar",
+          en: "Pin Extension to Toolbar Guide",
+        },
+      },
+    ],
+    demoUrl: "https://github.com/MasterPandaa/Mimik-Plus/releases/latest",
+    repoUrl: "https://github.com/MasterPandaa/Mimik-Plus",
+  },
+  {
+    id: 23,
+    slug: "qando",
+    title: "Qando — Virtual QR Camera",
+    category: "extension",
+    subcategories: ["Browser Extension", "QA Testing", "WebRTC"],
+    type: "personal",
+    partner: "Open Source (MIT)",
+    role: { id: "Creator & Extension Developer", en: "Creator & Extension Developer" },
+    period: "2026",
+    status: { id: "Online (v1.1.0)", en: "Online (v1.1.0)" },
+    shortDesc: {
+      id: "Ekstensi kamera QR virtual (Manifest V3) yang menyuntikkan stream video QR Code 720p @ 30 FPS ke getUserMedia() untuk pengujian scanner web instan secara offline.",
+      en: "A virtual QR camera browser extension (Manifest V3) injecting a 720p @ 30 FPS QR Code video stream into getUserMedia() for instant offline web scanner QA testing.",
+    },
+    overview: {
+      id: "Qando adalah ekstensi browser gratis dan open-source untuk Chrome, Opera, Edge, Brave, dan Firefox yang mengintersepsi navigator.mediaDevices.getUserMedia() secara lokal lalu mengalirkan video QR Code kontras tinggi 1280×720 @ 30 FPS langsung ke pemindai QR/barcode berbasis web. QA engineer, developer, maupun presenter demo dapat menguji html5-qrcode, ZXing, jsQR, atau BarcodeDetector tanpa ponsel, tanpa cetak barcode, dan tanpa driver virtual camera seperti OBS.",
+      en: "Qando is a free, open-source browser extension for Chrome, Opera, Edge, Brave, and Firefox that intercepts navigator.mediaDevices.getUserMedia() locally and feeds a high-contrast 1280×720 @ 30 FPS QR Code video stream directly into web-based QR/barcode scanners. QA engineers, developers, and presenters can test html5-qrcode, ZXing, jsQR, or BarcodeDetector without a phone, printed barcodes, or heavy OBS virtual camera drivers.",
+    },
+    challenges: {
+      id: "Mengintersepsi getUserMedia() sebelum skrip halaman berjalan, menjaga agar library scanner ketat tidak berhenti pada frame statis, serta mematuhi Trusted Types CSP pada situs modern. Solusinya: injeksi Dual-World (ISOLATED storage bridge + MAIN world hook di document_start), frame heartbeat 2×2 piksel pada canvas.captureStream(30), dan rendering badge status aman tanpa innerHTML.",
+      en: "Intercepting getUserMedia() before page scripts execute, keeping strict scanner libraries from stalling on static frames, and complying with Trusted Types CSP on hardened sites. Solved via Dual-World injection (ISOLATED storage bridge + MAIN world hook at document_start), a 2×2 pixel frame heartbeat on canvas.captureStream(30), and TrustedHTML-safe status badges without innerHTML.",
+    },
+    lessons: {
+      id: "Memahami secara mendalam WebRTC MediaStreamTrack, isolasi world Manifest V3, serta bagaimana alat QA ringan yang fokus pada satu masalah nyata dapat memangkas waktu pengujian harian secara signifikan.",
+      en: "Gained deep insight into WebRTC MediaStreamTrack, Manifest V3 world isolation, and how a lightweight QA tool laser-focused on one real pain point can dramatically cut daily testing friction.",
+    },
+    techStack: [
+      "JavaScript",
+      "Manifest V3",
+      "WebRTC API",
+      "HTML5 Canvas",
+      "BarcodeDetector API",
+      "CSS Design Tokens",
+    ],
+    features: {
+      id: [
+        "Stream video QR Code virtual 1280×720 @ 30 FPS langsung ke getUserMedia()",
+        "Ganti payload QR real-time via Preset & 10-item Quick History tanpa reload halaman",
+        "Built-in Qando Test Scanner dengan toggle Demo QR ↔ Kamera Normal",
+        "100% lokal & offline tanpa panggilan jaringan eksternal atau driver OS",
+        "Kompatibel dengan Chrome, Opera, Edge, Brave, dan Firefox (Gecko >= 109)",
+      ],
+      en: [
+        "Virtual 1280×720 @ 30 FPS QR Code video stream injected into getUserMedia()",
+        "Real-time QR payload switching via Presets & 10-item Quick History without page reload",
+        "Built-in Qando Test Scanner with live Demo QR ↔ Normal Camera toggle",
+        "100% local & offline with zero external network calls or OS virtual camera drivers",
+        "Compatible with Chrome, Opera, Edge, Brave, and Firefox (Gecko >= 109)",
+      ],
+    },
+    image: projectAsset("projects/qando/hero-banner.png"),
+    screenshots: [
+      {
+        src: projectAsset("projects/qando/popup.png"),
+        caption: {
+          id: "Extension Popup — Toggle, Preset, Preview QR & Riwayat Cepat",
+          en: "Extension Popup — Master Toggle, Presets, Live QR Preview & Quick History",
+        },
+      },
+      {
+        src: projectAsset("projects/qando/welcome.png"),
+        caption: {
+          id: "Halaman Welcome & Onboarding 3 Langkah",
+          en: "Welcome & 3-Step Onboarding Page",
+        },
+      },
+      {
+        src: projectAsset("projects/qando/test-scanner.png"),
+        caption: {
+          id: "Built-in Test Scanner — Demo QR ↔ Kamera Normal",
+          en: "Built-in Test Scanner — Demo QR ↔ Normal Camera",
+        },
+      },
+    ],
+    demoUrl: "https://github.com/MasterPandaa/Qando/releases/latest",
+    repoUrl: "https://github.com/MasterPandaa/Qando",
+  },
 ];
 
 export const categoryMeta: Record<
@@ -1002,6 +1206,12 @@ export const categoryMeta: Record<
     en: "App",
     short: "App",
     gradient: "from-[oklch(0.35_0.12_150)] via-[oklch(0.5_0.14_170)] to-accent",
+  },
+  extension: {
+    id: "Ekstensi",
+    en: "Extension",
+    short: "Ext",
+    gradient: "from-[oklch(0.45_0.16_275)] via-[oklch(0.52_0.15_295)] to-[oklch(0.6_0.14_315)]",
   },
 };
 

@@ -5,6 +5,7 @@ import { type AiItem, type AiCategory, type AiStatus, statusMeta, aiItems } from
 import { AiStats } from "@/components/ai-stats";
 import { AiListItem } from "@/components/ai-list-item";
 import { AiDetailDialog } from "@/components/ai-detail-dialog";
+import { PillTabs } from "@/components/pill-tabs";
 import { SearchBar } from "@/components/search-bar";
 import {
   FilterSidebar,
@@ -13,7 +14,6 @@ import {
   FilterChipGroup,
   SortRadioGroup,
 } from "@/components/filter-sidebar";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/ai-data")({
   head: () => ({
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/ai-data")({
       {
         name: "description",
         content:
-          "Model machine learning, dataset publik hasil scraping, dan tools eksperimen karya Muhammad Luthfi Abdillah.",
+          "Koleksi model machine learning, dataset publik, dan tools scraping karya Muhammad Luthfi Abdillah.",
       },
       { property: "og:title", content: "AI & Data — Muhammad Luthfi Abdillah" },
       {
@@ -58,7 +58,7 @@ function matchesSearch(i: AiItem, q: string): boolean {
 }
 
 function AiDataPage() {
-  const aiItems = Route.useLoaderData();
+  const loadedItems = Route.useLoaderData();
   const { language } = useLanguage();
   const [tab, setTab] = useState<AiCategory>("model");
   const [selected, setSelected] = useState<AiItem | null>(null);
@@ -70,20 +70,19 @@ function AiDataPage() {
   const [statusFilter, setStatusFilter] = useState<AiStatus[]>([]);
   const [domainFilter, setDomainFilter] = useState<string[]>([]);
 
-  const activeFilterCount =
-    statusFilter.length + domainFilter.length + (sort !== "az" ? 1 : 0);
+  const activeFilterCount = statusFilter.length + domainFilter.length + (sort !== "az" ? 1 : 0);
 
   const ALL_DOMAINS = useMemo(() => {
-    return [...new Set(aiItems.map((i) => i.domain).filter(Boolean) as string[])].sort();
-  }, [aiItems]);
+    return [...new Set(loadedItems.map((i) => i.domain).filter(Boolean) as string[])].sort();
+  }, [loadedItems]);
 
   const byCat = useMemo(
     () => ({
-      model: aiItems.filter((i) => i.category === "model"),
-      dataset: aiItems.filter((i) => i.category === "dataset"),
-      tool: aiItems.filter((i) => i.category === "tool"),
+      model: loadedItems.filter((i) => i.category === "model"),
+      dataset: loadedItems.filter((i) => i.category === "dataset"),
+      tool: loadedItems.filter((i) => i.category === "tool"),
     }),
-    [aiItems],
+    [loadedItems],
   );
 
   const current = useMemo(() => {
@@ -112,57 +111,39 @@ function AiDataPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <div className="mx-auto max-w-6xl py-6 sm:py-10 md:py-14">
       {/* Hero */}
-      <header className="mb-8 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+      <header className="mb-6 sm:mb-8 text-center">
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-accent">
           {tr("Eksperimen", "Experiments", language)}
         </p>
-        <h1 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h1 className="mt-2 sm:mt-3 text-balance font-display text-fluid-title font-bold tracking-tight text-foreground">
           {tr("AI & Data", "AI & Data", language)}
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+        <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
           {tr(
-            "Kumpulan model machine learning, dataset publik hasil scraping, dan tools eksperimen — dari NLP, deep learning, hingga sistem rekomendasi.",
-            "A collection of machine learning models, public scraped datasets, and experimental tools — from NLP, deep learning, to recommendation systems.",
+            "Koleksi model machine learning, dataset publik hasil scraping, dan tools eksperimen di bidang NLP, deep learning, hingga sistem rekomendasi.",
+            "A collection of machine learning models, public scraped datasets, and tools spanning NLP, deep learning, and recommendation systems.",
             language,
           )}
         </p>
       </header>
 
       {/* Stat cards */}
-      <AiStats items={aiItems} />
+      <AiStats items={loadedItems} />
 
       {/* Pill tabs */}
-      <div className="mt-8 mb-3">
-        <div className="sticky top-3 z-20 flex flex-wrap gap-2 rounded-full border border-border/60 bg-card/80 p-1.5 backdrop-blur-md shadow-sm w-fit mx-auto">
-          {tabOptions.map((opt) => {
-            const active = tab === opt.value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => setTab(opt.value)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200",
-                  active
-                    ? "bg-accent text-accent-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary",
-                )}
-              >
-                <span>{tr(opt.id, opt.en, language)}</span>
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 text-xs font-semibold",
-                    active ? "bg-accent-foreground/20" : "bg-secondary text-muted-foreground",
-                  )}
-                >
-                  {byCat[opt.value].length}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="mt-6 sm:mt-8 mb-4">
+        <PillTabs
+          ariaLabel={tr("Filter kategori AI & Data", "Filter AI & Data categories", language)}
+          value={tab}
+          onChange={setTab}
+          options={tabOptions.map((opt) => ({
+            value: opt.value,
+            label: tr(opt.id, opt.en, language),
+            count: byCat[opt.value].length,
+          }))}
+        />
       </div>
 
       {/* Search + Filter toolbar */}
@@ -171,18 +152,22 @@ function AiDataPage() {
           value={search}
           onChange={setSearch}
           language={language}
-          placeholder={{ id: "Cari model, dataset, keyword...", en: "Search model, dataset, keyword..." }}
+          placeholder={{
+            id: "Cari model, dataset, atau kata kunci...",
+            en: "Search models, datasets, or keywords...",
+          }}
         />
         <FilterTrigger
           onClick={() => setSidebarOpen(true)}
           activeCount={activeFilterCount}
           language={language}
+          expanded={sidebarOpen}
         />
       </div>
 
       {/* Result count */}
       {(search || activeFilterCount > 0) && (
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="mb-4 text-sm tabular-nums text-muted-foreground">
           {tr(`${current.length} item ditemukan`, `${current.length} items found`, language)}
         </p>
       )}
@@ -195,7 +180,7 @@ function AiDataPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-border py-16 text-center text-muted-foreground">
+        <div className="glass-card rounded-2xl border border-dashed py-14 text-center text-sm text-muted-foreground">
           {tr("Tidak ada item yang cocok.", "No matching items found.", language)}
         </div>
       )}
@@ -214,6 +199,7 @@ function AiDataPage() {
           <SortRadioGroup
             selected={sort}
             onSelect={(v) => setSort(v as SortOption)}
+            ariaLabel={tr("Opsi pengurutan", "Sort options", language)}
             options={[
               { value: "az", label: "A – Z" },
               { value: "za", label: "Z – A" },

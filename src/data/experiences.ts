@@ -26,24 +26,24 @@ export const experiences: Experience[] = [
     workType: { id: "Remote", en: "Remote" },
     tasks: [
       {
-        id: "Membangun website profil sekolah berbasis Laravel dengan CMS mandiri 15+ modul administrasi, diuji ulang dengan pendekatan Extreme Programming pada setiap modul.",
-        en: "Built a Laravel-based school profile website with a self-managed CMS covering 15+ administration modules, retested using an Extreme Programming approach for each module.",
+        id: "Membangun website profil sekolah berbasis Laravel dengan CMS mandiri berisi 15+ modul administrasi, lalu mengujinya secara bertahap per modul dengan pendekatan Extreme Programming.",
+        en: "Built a Laravel-based school profile website with a self-managed CMS covering 15+ administration modules, tested iteratively per module using Extreme Programming.",
       },
     ],
     learnings: [
       {
-        id: "Merancang CMS yang ramah bagi pengguna nonteknis (user-friendly admin panel).",
-        en: "Designing a CMS friendly for non-technical users (user-friendly admin panel).",
+        id: "Merancang panel admin CMS yang intuitif bagi pengguna nonteknis.",
+        en: "Designing an intuitive CMS admin panel for non-technical staff.",
       },
       {
-        id: "Pengujian bertahap antar-modul untuk memastikan tidak ada fungsi yang tumpang tindih.",
-        en: "Incremental testing across modules to ensure no overlapping functions.",
+        id: "Menguji integrasi antarmodul secara bertahap agar fitur tidak saling bertabrakan.",
+        en: "Testing module integrations incrementally to prevent conflicting functionality.",
       },
     ],
     impact: [
       {
-        id: "Staf nonteknis dapat mengelola konten dan publikasi informasi tanpa keahlian coding.",
-        en: "Non-technical staff can manage content and publish information without coding skills.",
+        id: "Staf nonteknis dapat mengelola konten dan mempublikasikan informasi sekolah tanpa keahlian coding.",
+        en: "Non-technical staff can manage site content and publish school updates independently without coding skills.",
       },
     ],
   },
@@ -58,36 +58,36 @@ export const experiences: Experience[] = [
     workType: { id: "Remote", en: "Remote" },
     tasks: [
       {
-        id: "Mengembangkan portal Penerimaan Murid Baru (SPMB) berbasis Laravel sebagai solusi SaaS.",
-        en: "Developed a Laravel-based New Student Admissions (SPMB) portal as a SaaS solution.",
+        id: "Mengembangkan portal Sistem Penerimaan Murid Baru (SPMB) berbasis Laravel sebagai produk SaaS.",
+        en: "Developed a Laravel-based New Student Admissions (SPMB) portal as a SaaS product.",
       },
       {
-        id: "Membangun fitur pendaftaran online, CMS terpusat, dan pelaporan otomatis.",
-        en: "Built online registration features, a centralized CMS, and automated reporting.",
+        id: "Membangun modul pendaftaran online, CMS terpusat, dan pelaporan otomatis.",
+        en: "Built online registration, a centralized CMS, and automated reporting.",
       },
       {
-        id: "Melakukan pengujian menyeluruh dengan pendekatan Extreme Programming pada setiap perubahan fitur sebelum rilis ke klien.",
-        en: "Conducted thorough testing using an Extreme Programming approach for every feature change before client release.",
+        id: "Menguji setiap pembaruan fitur secara menyeluruh dengan pendekatan Extreme Programming sebelum dirilis ke klien.",
+        en: "Tested every feature update thoroughly under Extreme Programming before client release.",
       },
     ],
     learnings: [
       {
-        id: "Merancang produk berbasis model SaaS yang dapat digunakan ulang oleh berbagai institusi (multi-tenant/reusable system).",
-        en: "Designing SaaS-based products reusable across institutions (multi-tenant / reusable systems).",
+        id: "Merancang arsitektur SaaS multi-tenant yang dapat dipakai ulang oleh berbagai institusi.",
+        en: "Architecting reusable multi-tenant SaaS products across multiple institutions.",
       },
       {
-        id: "Membangun sistem pelaporan otomatis untuk kebutuhan administrasi pendidikan.",
-        en: "Building automated reporting systems for education administration needs.",
+        id: "Membangun alur pelaporan otomatis untuk kebutuhan administrasi pendidikan.",
+        en: "Building automated reporting workflows for school administration.",
       },
     ],
     impact: [
       {
-        id: "Menghasilkan solusi siap pakai (ready-to-use) bagi berbagai institusi pendidikan.",
-        en: "Delivered a ready-to-use solution for various educational institutions.",
+        id: "Menghasilkan platform siap pakai bagi berbagai institusi pendidikan.",
+        en: "Delivered a ready-to-use admissions platform for educational institutions.",
       },
       {
-        id: "Menyederhanakan proses pendaftaran murid baru secara digital.",
-        en: "Simplified the new student admission process digitally.",
+        id: "Mendigitalkan dan menyederhanakan proses pendaftaran murid baru.",
+        en: "Digitized and streamlined the new student admissions process.",
       },
     ],
   },
@@ -105,36 +105,36 @@ export const experiences: Experience[] = [
     workType: { id: "Remote", en: "Remote" },
     tasks: [
       {
-        id: "Membangun sistem telekonsultasi medis \"ASSRI\" berbasis Laravel untuk simulasi praktik klinis jarak jauh mahasiswa kedokteran.",
-        en: "Built the \"ASSRI\" medical teleconsultation system on Laravel for remote clinical practice simulations for medical students.",
+        id: 'Membangun sistem telekonsultasi medis "ASSRI" berbasis Laravel untuk simulasi praktik klinis jarak jauh mahasiswa kedokteran.',
+        en: 'Built "ASSRI", a Laravel-based medical teleconsultation system for medical students to simulate remote clinical practice.',
       },
       {
-        id: "Mengintegrasikan AI Agent (n8n) dengan LLM (Gemini, OpenAI, Llama) berbasis constraint-based prompting untuk otomatisasi prekonsultasi, screening keluhan pasien, dan penjadwalan konsultasi.",
-        en: "Integrated an AI Agent (n8n) with LLM (Gemini, OpenAI, Llama) using constraint-based prompting to automate pre-consultation, patient complaint screening, and consultation scheduling.",
+        id: "Mengintegrasikan AI Agent (n8n) dengan LLM (Gemini, OpenAI, Llama) berbasis constraint-based prompting untuk mengotomatisasi prakonsultasi, screening keluhan pasien, dan penjadwalan konsultasi.",
+        en: "Integrated an n8n AI Agent with LLMs (Gemini, OpenAI, Llama) using constraint-based prompting to automate pre-consultation, patient complaint screening, and consultation scheduling.",
       },
     ],
     learnings: [
       {
-        id: "Integrasi AI agent/automation (n8n) ke dalam sistem web berbasis Laravel.",
-        en: "Integrating AI agents / automation (n8n) into Laravel-based web systems.",
+        id: "Mengintegrasikan AI Agent dan otomasi n8n ke dalam sistem web Laravel.",
+        en: "Integrating AI agents and n8n automation into Laravel web systems.",
       },
       {
-        id: "Perancangan flow chatbot untuk kebutuhan domain kesehatan (screening & scheduling).",
-        en: "Designing chatbot flows for healthcare domains (screening & scheduling).",
+        id: "Merancang alur percakapan chatbot untuk kebutuhan layanan kesehatan (screening dan penjadwalan).",
+        en: "Designing healthcare chatbot flows for patient screening and scheduling.",
       },
       {
-        id: "Penerapan constraint-based prompting untuk membatasi respons LLM sesuai domain kesehatan.",
-        en: "Applying constraint-based prompting to restrict LLM responses within the healthcare domain.",
+        id: "Menerapkan constraint-based prompting agar respons LLM tetap akurat dan sesuai batas domain medis.",
+        en: "Applying constraint-based prompting to keep LLM responses aligned with healthcare boundaries.",
       },
     ],
     impact: [
       {
-        id: "Menyediakan simulasi praktik klinis jarak jauh yang mendukung pembelajaran mahasiswa kedokteran.",
-        en: "Enabled remote clinical practice simulations supporting medical student learning.",
+        id: "Menghadirkan simulasi praktik klinis jarak jauh untuk mendukung pembelajaran mahasiswa kedokteran.",
+        en: "Enabled remote clinical practice simulations for medical student training.",
       },
       {
-        id: "Otomatisasi proses screening pasien mengurangi beban administratif manual.",
-        en: "Automated patient screening reduced manual administrative workload.",
+        id: "Mengurangi beban administrasi manual melalui otomasi screening awal pasien.",
+        en: "Reduced manual administrative workload through automated initial patient screening.",
       },
     ],
   },
@@ -149,44 +149,44 @@ export const experiences: Experience[] = [
     workType: { id: "Onsite", en: "Onsite" },
     tasks: [
       {
-        id: "Mengembangkan 3 sistem operasional (MCU, Cuti, Presensi) berbasis CodeIgniter untuk digitalisasi administrasi RS.",
-        en: "Developed 3 operational systems (MCU, Leave, Attendance) on CodeIgniter to digitize hospital administration.",
+        id: "Mengembangkan 3 sistem operasional berbasis CodeIgniter (MCU, Cuti, dan Presensi) untuk mendigitalisasi administrasi rumah sakit.",
+        en: "Developed 3 CodeIgniter operational systems (MCU, Leave, and Attendance) to digitize hospital administration.",
       },
       {
-        id: "Mengimplementasikan validasi face capture & GPS pada sistem presensi.",
-        en: "Implemented face-capture & GPS validation in the attendance system.",
+        id: "Mengimplementasikan validasi face capture dan GPS pada sistem presensi pegawai.",
+        en: "Implemented face-capture and GPS validation in the staff attendance system.",
       },
       {
-        id: "Merilis aplikasi mobile \"SatuAMC\" (Flutter) untuk mendukung digitalisasi sistem operasional RS.",
-        en: "Released the \"SatuAMC\" mobile app (Flutter) to support hospital operations digitization.",
+        id: 'Merilis aplikasi mobile "SatuAMC" (Flutter) untuk memperluas akses layanan operasional rumah sakit.',
+        en: 'Shipped the "SatuAMC" mobile app (Flutter) to bring hospital operations to mobile devices.',
       },
       {
-        id: "Melakukan black-box testing dan regression testing berkelanjutan dengan metodologi Extreme Programming (XP) di setiap iterasi fitur.",
-        en: "Performed black-box testing and continuous regression testing using Extreme Programming (XP) methodology at every feature iteration.",
+        id: "Menjalankan black-box dan regression testing berkelanjutan di setiap iterasi fitur dengan metodologi Extreme Programming (XP).",
+        en: "Ran continuous black-box and regression testing at every feature iteration using Extreme Programming (XP).",
       },
     ],
     learnings: [
       {
-        id: "Implementasi validasi biometrik (face capture) & geolocation (GPS) dalam sistem presensi.",
-        en: "Implementing biometric (face capture) & geolocation (GPS) validation in attendance systems.",
+        id: "Menerapkan validasi biometrik (face capture) dan geolokasi (GPS) dalam sistem presensi.",
+        en: "Implementing biometric (face capture) and geolocation (GPS) validation in attendance flows.",
       },
       {
-        id: "Pengembangan aplikasi mobile cross-platform dengan Flutter untuk kebutuhan enterprise/institusi.",
-        en: "Building cross-platform mobile apps with Flutter for enterprise / institutional needs.",
+        id: "Mengembangkan aplikasi mobile cross-platform dengan Flutter untuk kebutuhan operasional institusi.",
+        en: "Building cross-platform Flutter mobile apps for institutional operations.",
       },
       {
-        id: "Penerapan black-box dan regression testing dalam siklus Extreme Programming untuk mencegah fungsi tumpang tindih antar-fitur.",
-        en: "Applying black-box and regression testing within an Extreme Programming cycle to prevent overlapping functions between features.",
+        id: "Menerapkan black-box dan regression testing dalam siklus Extreme Programming untuk mencegah regresi dan bentrok fitur.",
+        en: "Applying black-box and regression testing in Extreme Programming cycles to prevent feature regressions.",
       },
     ],
     impact: [
       {
-        id: "Sistem Cuti mencapai 100% keberhasilan pada pengujian fungsionalitas (black-box testing).",
-        en: "The Leave system achieved 100% success on functional (black-box) testing.",
+        id: "Sistem Cuti meraih tingkat keberhasilan 100% pada pengujian fungsional (black-box testing).",
+        en: "Achieved a 100% pass rate on functional (black-box) testing for the Leave system.",
       },
       {
-        id: "Mempercepat & mendigitalisasi proses administrasi rumah sakit yang sebelumnya manual.",
-        en: "Accelerated and digitized previously manual hospital administration processes.",
+        id: "Mempercepat alur administrasi rumah sakit yang sebelumnya masih dikerjakan secara manual.",
+        en: "Accelerated hospital administrative workflows that previously relied on manual paperwork.",
       },
     ],
   },

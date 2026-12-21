@@ -1,4 +1,4 @@
-import { Search, X } from "lucide-react";
+import { MagnifyingGlass, X } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { t as tr } from "@/contexts/language-context";
 import type { Language } from "@/contexts/language-context";
@@ -19,28 +19,32 @@ export function SearchBar({
   className,
 }: SearchBarProps) {
   return (
-    <div className={cn("relative flex-1 min-w-0", className)}>
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+    <div className={cn("relative min-w-0 flex-1", className)}>
+      <MagnifyingGlass
+        className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
+        weight="duotone"
+        aria-hidden="true"
+      />
       <input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={tr(placeholder.id, placeholder.en, language)}
         className={cn(
-          "h-10 w-full rounded-full border border-border/70 bg-card/80 pl-10 pr-10 text-sm text-foreground",
-          "placeholder:text-muted-foreground backdrop-blur-sm",
-          "focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/60",
-          "transition-all duration-200",
+          "glass-control min-h-[44px] w-full rounded-full border pl-10 pr-11 text-sm text-foreground",
+          "placeholder:text-muted-foreground",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-accent/70",
+          "transition-[border-color,box-shadow,background-color] duration-200",
         )}
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange("")}
-          aria-label="Clear search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label={tr("Bersihkan pencarian", "Clear search", language)}
+          className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-4 w-4" weight="bold" aria-hidden="true" />
         </button>
       )}
     </div>
