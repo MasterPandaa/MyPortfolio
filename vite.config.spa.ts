@@ -4,10 +4,11 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
-// Config khusus untuk static SPA build (GitHub Pages)
-// Tidak menggunakan @tanstack/react-start karena tidak perlu server SSR
+// Config khusus untuk static SPA build (GitHub Pages & Vercel)
+const basePath = process.env.VITE_BASE_PATH || (process.env.VERCEL ? "/" : "/MyPortfolio/");
+
 export default defineConfig({
-  base: "/MyPortfolio/",
+  base: basePath,
   css: {
     transformer: "lightningcss",
   },

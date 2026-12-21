@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.svg" alt="MyPortfolio Banner" width="100%" />
+
 # MyPortfolio — Muhammad Luthfi Abdillah
 
 **Bilingual (ID/EN) developer portfolio showcasing AI Agent engineering, Software QA, Data Engineering, and Full-Stack builds.**
