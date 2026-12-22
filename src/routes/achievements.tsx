@@ -26,12 +26,12 @@ export const Route = createFileRoute("/achievements")({
       {
         name: "description",
         content:
-          "Sertifikasi profesi, penghargaan kompetitif, dan publikasi ilmiah karya Muhammad Luthfi Abdillah.",
+          "Publikasi ilmiah, laporan pengabdian masyarakat, dan penghargaan Muhammad Luthfi Abdillah.",
       },
       { property: "og:title", content: "Pencapaian — Muhammad Luthfi Abdillah" },
       {
         property: "og:description",
-        content: "Sertifikasi, penghargaan, dan publikasi ilmiah.",
+        content: "Publikasi ilmiah, pengabdian masyarakat, dan penghargaan.",
       },
     ],
   }),
@@ -44,9 +44,8 @@ type SortOption = "newest" | "oldest" | "az";
 
 const tabOptions: { value: TabValue; id: string; en: string }[] = [
   { value: "all", id: "Semua", en: "All" },
-  { value: "certification", id: "Sertifikasi", en: "Certifications" },
-  { value: "award", id: "Penghargaan", en: "Awards" },
   { value: "publication", id: "Publikasi", en: "Publications" },
+  { value: "award", id: "Penghargaan", en: "Awards" },
 ];
 
 function matchesSearch(i: AchievementItem, q: string): boolean {
@@ -88,9 +87,8 @@ function AchievementsPage() {
   const counts = useMemo<Record<TabValue, number>>(
     () => ({
       all: loadedItems.length,
-      certification: loadedItems.filter((i) => i.category === "certification").length,
-      award: loadedItems.filter((i) => i.category === "award").length,
       publication: loadedItems.filter((i) => i.category === "publication").length,
+      award: loadedItems.filter((i) => i.category === "award").length,
     }),
     [loadedItems],
   );
@@ -129,16 +127,12 @@ function AchievementsPage() {
           {tr("Pencapaian", "Achievements", language)}
         </p>
         <h1 className="mt-2 sm:mt-3 text-balance font-display text-fluid-title font-bold tracking-tight text-foreground">
-          {tr(
-            "Sertifikasi, Penghargaan, dan Publikasi",
-            "Certifications, Awards, and Publications",
-            language,
-          )}
+          {tr("Publikasi dan Penghargaan", "Publications and Awards", language)}
         </h1>
         <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
           {tr(
-            "Sertifikasi resmi, prestasi kompetisi, serta publikasi riset dan pengabdian masyarakat.",
-            "Official certifications, competition awards, research papers, and community service publications.",
+            "Publikasi ilmiah, pengabdian masyarakat, dan capaian kompetisi yang sudah terverifikasi.",
+            "Verified research publications, community service outputs, and competition awards.",
             language,
           )}
         </p>
@@ -168,8 +162,8 @@ function AchievementsPage() {
           onChange={setSearch}
           language={language}
           placeholder={{
-            id: "Cari sertifikat, penghargaan, atau publikasi...",
-            en: "Search certificates, awards, or publications...",
+            id: "Cari publikasi, jurnal, atau penghargaan...",
+            en: "Search publications, journals, or awards...",
           }}
         />
         <FilterTrigger

@@ -13,23 +13,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "color-scheme", content: "light dark" },
-      { title: "Muhammad Luthfi Abdillah — AI Agent, QA & Full-Stack Developer" },
+      { title: "Muhammad Luthfi Abdillah — AI Agent, QA, Data & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data Engineering, serta Full-Stack Web & Mobile Developer.",
+          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data & Full-Stack Developer dari Sleman, Yogyakarta.",
       },
       {
         property: "og:title",
-        content: "Muhammad Luthfi Abdillah — AI Agent, QA & Full-Stack Developer",
+        content: "Muhammad Luthfi Abdillah — AI Agent, QA, Data & Full-Stack Developer",
       },
       {
         property: "og:description",
         content:
-          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data Engineering, serta Full-Stack Developer.",
+          "AI Agent Engineer, Quality Assurance, Data & Full-Stack Developer dari Sleman, Yogyakarta.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://luthfiabdl.vercel.app/" },
+      { property: "og:image", content: "https://luthfiabdl.vercel.app/og-preview.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://luthfiabdl.vercel.app/og-preview.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

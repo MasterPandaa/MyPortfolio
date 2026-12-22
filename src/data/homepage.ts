@@ -1,5 +1,14 @@
 import type { Bilingual } from "./experiences";
 
+export interface EducationData {
+  institution: string;
+  degree: Bilingual;
+  period: string;
+  gpa: string;
+  focus: Bilingual;
+  highlights: Bilingual[];
+}
+
 export interface HomepageData {
   name: string;
   subtitle: Bilingual;
@@ -7,6 +16,7 @@ export interface HomepageData {
   gpa: string;
   location: Bilingual;
   available: Bilingual;
+  education: EducationData;
   skillGroups: {
     iconName: string;
     id: string;
@@ -18,21 +28,48 @@ export interface HomepageData {
 export const homepageData: HomepageData = {
   name: "Muhammad Luthfi Abdillah",
   subtitle: {
-    id: "AI Agent Engineer · Quality Assurance · Full-Stack Developer",
-    en: "AI Agent Engineer · Quality Assurance · Full-Stack Developer",
+    id: "AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer",
+    en: "AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer",
   },
   description: {
-    id: "Lulusan S1 Teknologi Informasi yang berfokus pada Quality Assurance, sistem AI Agent, serta pengembangan aplikasi web dan mobile untuk sektor manufaktur, kesehatan, dan pendidikan. Saya mengintegrasikan AI ke dalam alur kerja untuk mempercepat analisis, pengujian, implementasi, dan dokumentasi.",
-    en: "IT graduate focused on Quality Assurance, AI Agent systems, and web & mobile development across manufacturing, healthcare, and education. I integrate AI into my engineering workflow to accelerate analysis, testing, implementation, and documentation.",
+    id: "Lulusan S1 Teknologi Informasi dari Universitas 'Aisyiyah Yogyakarta (IPK 3.83 / 4.00) berpengalaman di Quality Assurance (manual & automation), sistem AI Agent, Data Engineering, serta pengembangan web dan mobile untuk sektor manufaktur, kesehatan, dan pendidikan. Terbuka untuk posisi full-time, part-time, maupun freelance (siap relokasi ke seluruh Indonesia atau remote).",
+    en: "Information Technology graduate from Universitas 'Aisyiyah Yogyakarta (GPA 3.83 / 4.00) with experience across Quality Assurance (manual & automation), AI Agent systems, Data Engineering, and web & mobile development in manufacturing, healthcare, and education. Open to full-time, part-time, and freelance opportunities (open to relocation across Indonesia or remote).",
   },
   gpa: "3.83 / 4.00",
   location: {
-    id: "Yogyakarta, Indonesia",
-    en: "Yogyakarta, Indonesia",
+    id: "Sleman, Yogyakarta, Indonesia (Siap Relokasi / Remote)",
+    en: "Sleman, Yogyakarta, Indonesia (Open to Relocation & Remote)",
   },
   available: {
-    id: "Tersedia untuk kolaborasi",
-    en: "Available for collaboration",
+    id: "Terbuka untuk Full-Time, Part-Time & Freelance (Siap Relokasi / Remote)",
+    en: "Open to Full-Time, Part-Time & Freelance (Open to Relocation & Remote)",
+  },
+  education: {
+    institution: "Universitas 'Aisyiyah Yogyakarta",
+    degree: {
+      id: "S1 Teknologi Informasi",
+      en: "B.Sc. in Information Technology",
+    },
+    period: "2022 – 2026",
+    gpa: "3.83 / 4.00",
+    focus: {
+      id: "Data Engineering, Machine Learning, AI Agent/LLM, Quality Assurance, dan Full-Stack Web Development.",
+      en: "Data Engineering, Machine Learning, AI Agents/LLMs, Quality Assurance, and Full-Stack Web Development.",
+    },
+    highlights: [
+      {
+        id: "Mahasiswa Berprestasi Program Studi Teknologi Informasi 2024.",
+        en: "Outstanding Student (Mahasiswa Berprestasi), Information Technology Program, 2024.",
+      },
+      {
+        id: "Skripsi terbit di SISTEMASI (SINTA 3, Vol. 15 No. 5, 2026): evaluasi kualitas kode LLM berbasis SAST dan prompt engineering.",
+        en: "Thesis published in SISTEMASI (SINTA 3, Vol. 15 No. 5, 2026): SAST evaluation of LLM-generated code quality using prompt engineering.",
+      },
+      {
+        id: "Student Staff Tim Akreditasi Prodi TI (2,5+ tahun) dan Divisi Medkom ITECH Himpunan Mahasiswa Teknologi Informasi (2023–2025).",
+        en: "Student Staff on the IT Program Accreditation Team (2.5+ years) and Media & Communications Division, ITECH Student Association (2023–2025).",
+      },
+    ],
   },
   skillGroups: [
     {
@@ -55,11 +92,16 @@ export const homepageData: HomepageData = {
       en: "Quality Assurance & Testing",
       items: [
         "E2E Testing",
+        "UAT",
         "Playwright",
+        "Selenium",
+        "Postman",
         "API Testing",
         "RBAC & Security Testing",
         "Black-box & Regression Testing",
         "SAST / White-box Testing",
+        "SonarQube",
+        "DeepSource",
         "Jira",
       ],
     },
@@ -69,8 +111,8 @@ export const homepageData: HomepageData = {
       en: "Web, Mobile & Extensions",
       items: [
         "React",
+        "Next.js",
         "TypeScript",
-        "TanStack Start",
         "Tailwind CSS",
         "Laravel",
         "CodeIgniter",
@@ -84,7 +126,15 @@ export const homepageData: HomepageData = {
       iconName: "Server",
       id: "Database & Infrastruktur",
       en: "Database & Infrastructure",
-      items: ["PostgreSQL", "MySQL", "MongoDB", "Docker", "Kubernetes", "Git & GitHub Actions"],
+      items: [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Supabase",
+        "Docker",
+        "Kubernetes",
+        "Git & GitHub Actions",
+      ],
     },
     {
       iconName: "Database",
@@ -95,6 +145,7 @@ export const homepageData: HomepageData = {
         "Scikit-Learn",
         "PyTorch Geometric",
         "Pandas",
+        "Apache Hadoop",
         "Apache Spark",
         "Apache Kafka",
         "ETL Pipeline",

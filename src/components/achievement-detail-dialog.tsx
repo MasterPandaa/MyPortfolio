@@ -1,5 +1,4 @@
 import {
-  SealCheck,
   Trophy,
   BookOpen,
   ArrowSquareOut,
@@ -19,7 +18,6 @@ import { useLanguage, t as tr } from "@/contexts/language-context";
 import { cn } from "@/lib/utils";
 
 const iconMap: Record<AchievementCategory, Icon> = {
-  certification: SealCheck,
   award: Trophy,
   publication: BookOpen,
 };
@@ -42,10 +40,8 @@ export function AchievementDetailDialog({ item, onClose }: Props) {
 
   const issuerLabel =
     item.category === "publication"
-      ? tr("Jurnal", "Journal", language)
-      : item.category === "award"
-        ? tr("Penyelenggara", "Organizer", language)
-        : tr("Penerbit", "Issuer", language);
+      ? tr("Jurnal / Repositori", "Journal / Repository", language)
+      : tr("Penyelenggara", "Organizer", language);
   const issuerValue = item.category === "publication" ? item.journal : item.issuer;
 
   return (
@@ -138,35 +134,24 @@ export function AchievementDetailDialog({ item, onClose }: Props) {
           </div>
 
           {/* Links */}
-          <div className="mt-6 flex flex-wrap gap-2">
-            {item.certificateUrl ? (
-              <a
-                href={item.certificateUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-accent inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-accent-foreground transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <FileText
-                  className="h-[18px] w-[18px] shrink-0"
-                  weight="duotone"
-                  aria-hidden="true"
-                />
-                {tr("Lihat Sertifikat", "View Certificate", language)}
-              </a>
-            ) : (
-              item.category !== "publication" && (
-                <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-dashed border-border px-4 py-2 text-sm text-muted-foreground">
+          {(item.certificateUrl || (item.category === "publication" && item.doiUrl)) && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {item.certificateUrl && (
+                <a
+                  href={item.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-accent inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-accent-foreground transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
                   <FileText
                     className="h-[18px] w-[18px] shrink-0"
                     weight="duotone"
                     aria-hidden="true"
                   />
-                  {tr("Sertifikat segera tersedia", "Certificate coming soon", language)}
-                </span>
-              )
-            )}
-            {item.category === "publication" &&
-              (item.doiUrl ? (
+                  {tr("Lihat Sertifikat", "View Certificate", language)}
+                </a>
+              )}
+              {item.category === "publication" && item.doiUrl && (
                 <a
                   href={item.doiUrl}
                   target="_blank"
@@ -180,17 +165,9 @@ export function AchievementDetailDialog({ item, onClose }: Props) {
                   />
                   {tr("Baca Publikasi", "Read Publication", language)}
                 </a>
-              ) : (
-                <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-dashed border-border px-4 py-2 text-sm text-muted-foreground">
-                  <ArrowSquareOut
-                    className="h-[18px] w-[18px] shrink-0"
-                    weight="duotone"
-                    aria-hidden="true"
-                  />
-                  {tr("DOI segera tersedia", "DOI coming soon", language)}
-                </span>
-              ))}
-          </div>
+              )}
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>

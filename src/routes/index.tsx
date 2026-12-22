@@ -17,20 +17,20 @@ import { homepageData } from "@/data/homepage";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Muhammad Luthfi Abdillah — AI Agent, QA & Full-Stack Developer" },
+      { title: "Muhammad Luthfi Abdillah — AI Agent, QA, Data & Full-Stack Developer" },
       {
         name: "description",
         content:
-          "Portofolio Muhammad Luthfi Abdillah — AI Agent (LLM & n8n), Software Quality Assurance, dan Full-Stack Web & Mobile Developer.",
+          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data & Full-Stack Developer dari Sleman, Yogyakarta.",
       },
       {
         property: "og:title",
-        content: "Muhammad Luthfi Abdillah — AI Agent, QA & Full-Stack Developer",
+        content: "Muhammad Luthfi Abdillah — AI Agent, QA, Data & Full-Stack Developer",
       },
       {
         property: "og:description",
         content:
-          "Portofolio Muhammad Luthfi Abdillah — AI Agent (LLM & n8n), Quality Assurance, dan Full-Stack Developer.",
+          "AI Agent Engineer, Quality Assurance, Data & Full-Stack Developer dari Sleman, Yogyakarta.",
       },
     ],
   }),
@@ -91,10 +91,14 @@ function Index() {
           <div className="mt-5 md:mt-6 flex flex-wrap gap-2.5 sm:gap-3">
             <div className="rounded-xl sm:rounded-2xl border border-border/80 bg-background/65 dark:bg-background/45 px-3.5 py-2 sm:px-4">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {tr("IPK", "GPA", language)}
+                {tr("Pendidikan", "Education", language)}
               </p>
-              <p className="mt-0.5 text-sm sm:text-base md:text-lg font-bold tabular-nums text-foreground">
-                {data.gpa}
+              <p className="mt-0.5 text-sm sm:text-base font-semibold text-foreground">
+                {tr(data.education.degree.id, data.education.degree.en, language)} ·{" "}
+                {data.education.institution}
+              </p>
+              <p className="text-[11px] sm:text-xs tabular-nums text-muted-foreground">
+                {data.education.period} · {tr("IPK", "GPA", language)} {data.gpa}
               </p>
             </div>
             <div className="rounded-xl sm:rounded-2xl border border-border/80 bg-background/65 dark:bg-background/45 px-3.5 py-2 sm:px-4">

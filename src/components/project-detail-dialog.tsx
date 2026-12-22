@@ -275,56 +275,74 @@ export function ProjectDetailDialog({ project, onClose }: ProjectDetailDialogPro
           )}
 
           {/* Links */}
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.demoUrl ? (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-accent inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-accent-foreground transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <ArrowSquareOut
-                  className="h-[18px] w-[18px] shrink-0"
-                  weight="duotone"
-                  aria-hidden="true"
-                />
-                {tr("Lihat Demo", "View Demo", language)}
-              </a>
-            ) : (
-              <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-dashed border-border px-4 py-2 text-sm text-muted-foreground">
-                <ArrowSquareOut
-                  className="h-[18px] w-[18px] shrink-0"
-                  weight="duotone"
-                  aria-hidden="true"
-                />
-                {tr("Demo segera tersedia", "Demo coming soon", language)}
-              </span>
-            )}
-            {project.repoUrl ? (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-control inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-foreground transition-[color,background-color,border-color,transform] hover:text-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <GithubLogo
-                  className="h-[18px] w-[18px] shrink-0"
-                  weight="duotone"
-                  aria-hidden="true"
-                />
-                {tr("Repositori", "Repository", language)}
-              </a>
-            ) : (
-              <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-dashed border-border px-4 py-2 text-sm text-muted-foreground">
-                <GithubLogo
-                  className="h-[18px] w-[18px] shrink-0"
-                  weight="duotone"
-                  aria-hidden="true"
-                />
-                {tr("Repo segera tersedia", "Repo coming soon", language)}
-              </span>
-            )}
-          </div>
+          {(project.demoUrl ||
+            project.repoUrl ||
+            project.referenceUrl ||
+            project.repoAccess === "private-nda" ||
+            project.repoAccess === "internal") && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-accent inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-accent-foreground transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <ArrowSquareOut
+                    className="h-[18px] w-[18px] shrink-0"
+                    weight="duotone"
+                    aria-hidden="true"
+                  />
+                  {tr("Lihat Demo", "View Demo", language)}
+                </a>
+              )}
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-control inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-foreground transition-[color,background-color,border-color,transform] hover:text-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <GithubLogo
+                    className="h-[18px] w-[18px] shrink-0"
+                    weight="duotone"
+                    aria-hidden="true"
+                  />
+                  {tr("Repositori", "Repository", language)}
+                </a>
+              ) : (
+                (project.repoAccess === "private-nda" || project.repoAccess === "internal") && (
+                  <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-dashed border-border px-4 py-2 text-sm text-muted-foreground">
+                    <GithubLogo
+                      className="h-[18px] w-[18px] shrink-0"
+                      weight="duotone"
+                      aria-hidden="true"
+                    />
+                    {project.repoAccess === "internal"
+                      ? tr("Internal Deployment", "Internal Deployment", language)
+                      : tr("Private / Client NDA", "Private / Client NDA", language)}
+                  </span>
+                )
+              )}
+              {project.referenceUrl && (
+                <a
+                  href={project.referenceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-control inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-foreground transition-[color,background-color,border-color,transform] hover:text-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <BookOpen
+                    className="h-[18px] w-[18px] shrink-0"
+                    weight="duotone"
+                    aria-hidden="true"
+                  />
+                  {project.referenceLabel
+                    ? tr(project.referenceLabel.id, project.referenceLabel.en, language)
+                    : tr("Lihat Referensi", "View Reference", language)}
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>

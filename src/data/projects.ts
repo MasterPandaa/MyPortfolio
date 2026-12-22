@@ -1,5 +1,6 @@
 export type ProjectCategory = "web" | "mobile" | "uiux" | "app" | "extension";
 export type ProjectType = "internship" | "freelance" | "personal" | "competition" | "academic";
+export type RepoAccess = "private-nda" | "internal" | "local-archive";
 
 export interface ProjectScreenshot {
   src: string;
@@ -27,6 +28,9 @@ export interface Project {
   screenshots?: ProjectScreenshot[];
   demoUrl?: string;
   repoUrl?: string;
+  repoAccess?: RepoAccess;
+  referenceUrl?: string;
+  referenceLabel?: { id: string; en: string };
 }
 
 const baseUrl = import.meta.env.BASE_URL.endsWith("/")
@@ -79,6 +83,7 @@ export const projects: Project[] = [
         "Admin dashboard for student & schedule management",
       ],
     },
+    repoAccess: "private-nda",
   },
   {
     id: 2,
@@ -124,6 +129,7 @@ export const projects: Project[] = [
         "Role-based access management",
       ],
     },
+    repoAccess: "internal",
   },
   {
     id: 3,
@@ -169,6 +175,7 @@ export const projects: Project[] = [
         "100% pass rate on black-box functional testing",
       ],
     },
+    repoAccess: "internal",
   },
   {
     id: 4,
@@ -214,6 +221,7 @@ export const projects: Project[] = [
         "HR attendance monitoring dashboard",
       ],
     },
+    repoAccess: "internal",
   },
   {
     id: 5,
@@ -242,23 +250,34 @@ export const projects: Project[] = [
       id: "Iterasi cepat dalam pengembangan produk AI di bawah tekanan waktu, dan cara menyampaikan solusi teknis kepada juri non-teknis.",
       en: "Rapid iteration in AI product development under time pressure, and communicating technical solutions to non-technical judges.",
     },
-    techStack: ["Python", "NLP", "Hugging Face", "Flask", "Streamlit"],
+    techStack: [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Blade",
+      "Midtrans",
+      "Python",
+      "NLP",
+      "Hugging Face",
+      "Flask",
+    ],
     features: {
       id: [
         "Chatbot skrining keluhan kesehatan berbasis NLP",
         "Klasifikasi tingkat urgensi keluhan",
         "Rekomendasi tindak lanjut & rujukan fasilitas kesehatan",
         "Riwayat percakapan pengguna",
-        "Antarmuka chat interaktif",
+        "Integrasi checkout Midtrans pada versi web Laravel",
       ],
       en: [
         "NLP-based health complaint screening chatbot",
         "Complaint urgency classification",
         "Follow-up & healthcare facility referral recommendations",
         "User conversation history",
-        "Interactive chat interface",
+        "Midtrans checkout integration on the Laravel web build",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/Healtisin",
   },
   {
     id: 6,
@@ -304,6 +323,7 @@ export const projects: Project[] = [
         "Multi-institution admin dashboard",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/SPMB",
   },
   {
     id: 7,
@@ -312,7 +332,7 @@ export const projects: Project[] = [
     category: "web",
     subcategories: ["Business", "Education"],
     type: "freelance",
-    partner: "SDIT Luqman Al Hakim",
+    partner: "SDIT Luqman Al Hakim Sleman",
     role: { id: "Freelance Full-Stack Developer", en: "Freelance Full-Stack Developer" },
     period: "Jul 2025 – Agu 2025",
     status: { id: "Online", en: "Online" },
@@ -321,21 +341,21 @@ export const projects: Project[] = [
       en: "A school profile website with a self-service CMS for non-technical staff.",
     },
     overview: {
-      id: "Website ini memberikan identitas digital bagi SDIT Luqman Al Hakim, menampilkan profil, berita, pendaftaran, dan galeri. CMS dirancang dengan antarmuka sederhana agar staf nonteknis dapat memperbarui konten secara rutin.",
-      en: "The website provides a digital identity for SDIT Luqman Al Hakim, showing profile, news, admissions, and gallery. The CMS is designed with a simple interface so non-technical staff can update content regularly.",
+      id: "Website ini memberikan identitas digital bagi SDIT Luqman Al Hakim Sleman, menampilkan profil, berita, pendaftaran, dan galeri. CMS dirancang dengan antarmuka sederhana agar staf non-teknis dapat memperbarui konten secara rutin.",
+      en: "The website provides a digital identity for SDIT Luqman Al Hakim Sleman, showing profile, news, admissions, and gallery. The CMS is designed with a simple interface so non-technical staff can update content regularly.",
     },
     challenges: {
-      id: "Merancang antarmuka CMS yang benar-benar intuitif bagi staf nonteknis. Saya menyederhanakan formulir input, menyediakan pratinjau langsung, dan mengadakan sesi pelatihan singkat.",
-      en: "Designing a CMS interface truly intuitive for non-technical staff. I simplified input forms, added live previews, and ran a brief onboarding session.",
+      id: "Merancang antarmuka CMS yang mudah dipakai staf non-teknis. Saya menyederhanakan form input, menyediakan preview langsung, dan mengadakan sesi onboarding singkat.",
+      en: "Designing a CMS interface that non-technical staff can actually use. I simplified input forms, added live previews, and ran a brief onboarding session.",
     },
     lessons: {
-      id: "Empati terhadap pengguna nonteknis dan pendampingan pascarilis sama pentingnya dengan kelengkapan fitur teknis.",
-      en: "Empathy for non-technical users and post-launch onboarding matter just as much as technical features.",
+      id: "Pendampingan pascarilis untuk pengguna non-teknis sama pentingnya dengan kelengkapan fitur teknis.",
+      en: "Post-launch onboarding for non-technical users matters just as much as technical features.",
     },
     techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "TinyMCE"],
     features: {
       id: [
-        "CMS mandiri untuk staf nonteknis",
+        "CMS mandiri untuk staf non-teknis",
         "Manajemen berita & kegiatan sekolah",
         "Galeri foto & informasi pendaftaran",
         "Halaman profil & visi-misi sekolah",
@@ -349,6 +369,7 @@ export const projects: Project[] = [
         "Content preview before publishing",
       ],
     },
+    repoAccess: "private-nda",
   },
   {
     id: 8,
@@ -394,6 +415,7 @@ export const projects: Project[] = [
         "Service reviews & ratings",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/Jogjacare",
   },
   {
     id: 9,
@@ -439,6 +461,7 @@ export const projects: Project[] = [
         "Product data filter & search",
       ],
     },
+    repoAccess: "local-archive",
   },
   {
     id: 10,
@@ -484,6 +507,7 @@ export const projects: Project[] = [
         "Prediction result export",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/Tokprice-Predictor",
   },
   {
     id: 11,
@@ -529,6 +553,7 @@ export const projects: Project[] = [
         "Responsive dashboard UI",
       ],
     },
+    repoAccess: "local-archive",
   },
   {
     id: 12,
@@ -537,52 +562,59 @@ export const projects: Project[] = [
     category: "web",
     subcategories: ["Healthcare", "Medical", "Machine Learning"],
     type: "academic",
-    partner: "-",
+    partner: "Penelitian BIMA (Kemdiktisaintek) × UNISA Yogyakarta",
     role: {
-      id: "Full-Stack Developer & Data Scientist",
-      en: "Full-Stack Developer & Data Scientist",
+      id: "Anggota Tim Riset & Full-Stack Developer",
+      en: "Research Team Member & Full-Stack Developer",
     },
     period: "2024/2025",
     status: { id: "Archived", en: "Archived" },
     shortDesc: {
-      id: "Sistem Django untuk memprediksi risiko preeklamsia-eklamsia ibu hamil dengan Logistic Regression.",
-      en: "A Django system predicting preeclampsia-eclampsia risk in pregnant women using Logistic Regression.",
+      id: "Sistem Django prediksi risiko preeklamsia-eklamsia ibu hamil berbasis Random Forest dan SHAP (bagian dari penelitian BIMA).",
+      en: "A Django system predicting maternal preeclampsia-eclampsia risk using Random Forest and SHAP (part of BIMA research).",
     },
     overview: {
-      id: "Membantu tenaga medis mendeteksi dini risiko preeklamsia dan eklamsia berdasarkan data klinis seperti tekanan darah, riwayat kehamilan, dan hasil lab. Data input melalui form Django diproses model Logistic Regression untuk menghasilkan skor risiko.",
-      en: "Helps medical staff screen for preeclampsia-eclampsia risk using clinical data such as blood pressure, pregnancy history, and lab results. Django form inputs run through a Logistic Regression model to generate a risk score.",
+      id: "Dikembangkan dalam penelitian BIMA pemerintah bersama tim Universitas 'Aisyiyah Yogyakarta untuk mendukung deteksi dini risiko preeklamsia dan eklamsia dari 5.757 data rekam medis puskesmas di DIY (12 variabel klinis). Saya ikut membangun sistem web Django dan alur data pada riset ini; dataset dan hasil pemodelannya kemudian dipakai untuk skripsi rekan tim (Miftahur Rizqy) dan dipublikasikan di JIPI Vol. 11 No. 3, September 2026.",
+      en: "Developed under a government-funded BIMA research grant with the Universitas 'Aisyiyah Yogyakarta team to support early preeclampsia-eclampsia screening using 5,757 medical records across DIY community health centers (12 clinical variables). I contributed to the Django web system and data pipeline; the dataset and modeling were subsequently used in teammate Miftahur Rizqy's thesis and published in JIPI Vol. 11 No. 3, September 2026.",
     },
     challenges: {
-      id: "Dataset medis terbatas dan tidak seimbang (jumlah kasus positif jauh lebih sedikit). Saya menerapkan resampling dan memprioritaskan metrik precision-recall ketimbang akurasi semata.",
-      en: "Limited, imbalanced medical dataset. I applied resampling and prioritized precision-recall metrics over raw accuracy.",
+      id: "Dataset medis sensitif dan tidak seimbang (kasus positif jauh lebih sedikit). Model Random Forest dipadukan dengan interpretasi SHAP agar tenaga medis memahami faktor risiko dominan seperti BMI, berat badan, dan usia ibu.",
+      en: "Medical data was sensitive and class-imbalanced. Random Forest was paired with SHAP interpretability so health workers can inspect dominant risk factors such as BMI, body weight, and maternal age.",
     },
     lessons: {
-      id: "Dalam domain medis, menangani data yang tidak seimbang dan menjaga interpretabilitas model sama pentingnya dengan akurasi prediksi.",
-      en: "In medical ML, handling imbalanced datasets and keeping models interpretable are just as critical as predictive accuracy.",
+      id: "Pada domain klinis, keterbacaan hasil prediksi (interpretability) sama pentingnya dengan skor evaluasi model.",
+      en: "In clinical ML, model interpretability matters as much as predictive accuracy.",
     },
     techStack: [
       "Django",
       "Python",
       "scikit-learn",
-      "Logistic Regression",
+      "Random Forest",
+      "SHAP",
       "PostgreSQL",
       "Bootstrap",
     ],
     features: {
       id: [
-        "Input data klinis pasien",
-        "Prediksi skor risiko preeklamsia-eklamsia",
+        "Input data klinis pasien (12 variabel)",
+        "Prediksi skor risiko preeklamsia berbasis Random Forest",
+        "Interpretasi faktor risiko dominan dengan SHAP",
         "Riwayat prediksi per pasien",
-        "Visualisasi faktor risiko dominan",
         "Dashboard untuk tenaga medis",
       ],
       en: [
-        "Patient clinical data input",
-        "Preeclampsia-eclampsia risk score prediction",
+        "Patient clinical data input (12 variables)",
+        "Random Forest preeclampsia risk prediction",
+        "Dominant risk factor interpretation with SHAP",
         "Per-patient prediction history",
-        "Dominant risk factor visualization",
         "Medical staff dashboard",
       ],
+    },
+    repoAccess: "local-archive",
+    referenceUrl: "https://jurnal.stkippgritulungagung.ac.id/index.php/jipi/article/view/9796",
+    referenceLabel: {
+      id: "Baca Jurnal Referensi (JIPI)",
+      en: "Read Reference Paper (JIPI)",
     },
   },
   {
@@ -612,7 +644,15 @@ export const projects: Project[] = [
       id: "Membandingkan performa model klasik dan deep learning pada NLP serta melihat betapa krusialnya preprocessing teks informal.",
       en: "Comparing classical and deep learning models in NLP underscored how crucial preprocessing is for informal text.",
     },
-    techStack: ["Python", "scikit-learn", "TensorFlow/Keras", "Streamlit", "Pandas", "Sastrawi"],
+    techStack: [
+      "Python",
+      "Django",
+      "scikit-learn",
+      "TensorFlow/Keras",
+      "Streamlit",
+      "Pandas",
+      "Sastrawi",
+    ],
     features: {
       id: [
         "Klasifikasi sentimen ulasan (positif/negatif/netral)",
@@ -629,6 +669,7 @@ export const projects: Project[] = [
         "Filter by rating & date",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/Sentilytics-AI",
   },
   {
     id: 14,
@@ -674,6 +715,7 @@ export const projects: Project[] = [
         "Interactive dashboard UI",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/CineGraph-AI",
   },
   {
     id: 15,
@@ -719,6 +761,7 @@ export const projects: Project[] = [
         "Product reviews & ratings",
       ],
     },
+    repoUrl: "https://github.com/MasterPandaa/Flowerhub",
   },
   {
     id: 16,
@@ -764,6 +807,7 @@ export const projects: Project[] = [
         "Seller order & stock management",
       ],
     },
+    repoAccess: "private-nda",
   },
   {
     id: 17,
@@ -809,6 +853,7 @@ export const projects: Project[] = [
         "Volunteer-friendly design",
       ],
     },
+    repoAccess: "local-archive",
   },
   {
     id: 18,
@@ -854,6 +899,7 @@ export const projects: Project[] = [
         "Schedule & advising reminders",
       ],
     },
+    repoAccess: "local-archive",
   },
   {
     id: 19,
@@ -899,6 +945,7 @@ export const projects: Project[] = [
         "Narrative story on patient hope",
       ],
     },
+    repoAccess: "local-archive",
   },
   {
     id: 21,
@@ -944,6 +991,7 @@ export const projects: Project[] = [
         "Health worker data management",
       ],
     },
+    repoAccess: "local-archive",
   },
   {
     id: 20,
@@ -989,6 +1037,7 @@ export const projects: Project[] = [
         "Lightweight, responsive mobile-first UI",
       ],
     },
+    repoAccess: "internal",
   },
   {
     id: 22,
@@ -1176,6 +1225,275 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://github.com/MasterPandaa/Qando/releases/latest",
     repoUrl: "https://github.com/MasterPandaa/Qando",
+  },
+  {
+    id: 24,
+    slug: "ultimate-gravity",
+    title: "UltimateGravity",
+    category: "app",
+    subcategories: ["AI Agent", "QA Automation", "Developer Tools"],
+    type: "personal",
+    partner: "Open Source",
+    role: { id: "Creator & Maintainer", en: "Creator & Maintainer" },
+    period: "2026",
+    status: { id: "Online", en: "Online" },
+    shortDesc: {
+      id: "Production harness untuk Google Antigravity dengan integrasi MCP, otomasi PowerShell, dan benchmark verifikasi otomatis.",
+      en: "Production harness for Google Antigravity with MCP tools, PowerShell automation, and verifiable test benchmarks.",
+    },
+    overview: {
+      id: "UltimateGravity mengubah Google Antigravity menjadi workflow engineer otonom yang menguji dan membuktikan hasil kerjanya sendiri. Setiap perubahan kode diverifikasi dengan eksekusi nyata dan suite benchmark agar tidak bergantung pada asumsi.",
+      en: "UltimateGravity turns Google Antigravity into an autonomous engineering workflow that tests and verifies its own output through real execution and benchmark checks instead of assumed fixes.",
+    },
+    challenges: {
+      id: "Menjaga perilaku agent tetap terkendali di host Windows dengan RAM terbatas sambil memisahkan peran engineering, QA, dan security audit.",
+      en: "Keeping agent workflows disciplined on a memory-constrained Windows host while cleanly separating engineering, QA, and security audit responsibilities.",
+    },
+    lessons: {
+      id: "Harness yang efektif lebih bergantung pada verifikasi deterministik dan guardrail jelas dibanding prompt panjang.",
+      en: "Effective agent harnesses rely on deterministic verification and strict guardrails rather than sprawling prompts.",
+    },
+    techStack: ["Python", "MCP", "PowerShell", "Playwright", "Gemini API", "GitHub Actions"],
+    features: {
+      id: [
+        "Orkestrasi workflow multi-peran dengan guardrail verifikasi",
+        "Integrasi MCP tools dan skrip otomasi PowerShell",
+        "Pre-commit audit dan suite benchmark terukur",
+        "Mode hemat sumber daya untuk host Windows 8GB RAM",
+      ],
+      en: [
+        "Multi-role workflow orchestration with verification guardrails",
+        "MCP tool integration and PowerShell automation scripts",
+        "Automated pre-commit audit and benchmark suite",
+        "Resource-aware setup tuned for 8GB RAM Windows hosts",
+      ],
+    },
+    repoUrl: "https://github.com/MasterPandaa/UltimateGravity",
+  },
+  {
+    id: 25,
+    slug: "ml-visual",
+    title: "ML-Visual",
+    category: "web",
+    subcategories: ["Machine Learning", "Data Visualization", "Education"],
+    type: "personal",
+    partner: "Open Source",
+    role: { id: "Creator & Full-Stack Developer", en: "Creator & Full-Stack Developer" },
+    period: "2026",
+    status: { id: "Online", en: "Online" },
+    shortDesc: {
+      id: "Visualizer interaktif algoritma machine learning berbasis Next.js 16 dan React 19 yang berjalan penuh di browser.",
+      en: "Interactive machine learning algorithm visualizer built with Next.js 16 and React 19 running fully client-side.",
+    },
+    overview: {
+      id: "ML-Visual membantu pelajar dan engineer memahami cara kerja algoritma machine learning, deep learning, dan reinforcement learning lewat simulasi langsung di sisi klien tanpa perlu setup server backend.",
+      en: "ML-Visual helps learners and engineers understand machine learning, deep learning, and reinforcement learning algorithms through live client-side simulations with zero backend setup.",
+    },
+    challenges: {
+      id: "Menjaga animasi dan perhitungan matematis tetap responsif di browser saat parameter diubah real-time.",
+      en: "Keeping browser calculations and interactive visual updates responsive as parameters change in real time.",
+    },
+    lessons: {
+      id: "Memisahkan komputasi numerik dari state tampilan membuat aplikasi edukasi interaktif lebih mudah dirawat.",
+      en: "Decoupling numerical computation from UI state makes interactive educational apps easier to maintain.",
+    },
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion"],
+    features: {
+      id: [
+        "Simulasi interaktif algoritma ML langsung di browser",
+        "Komputasi 100% client-side tanpa ketergantungan backend",
+        "Dukungan unggah/parse dataset CSV via browser",
+        "State interaktif cepat untuk eksplorasi parameter",
+      ],
+      en: [
+        "Interactive ML algorithm simulations directly in the browser",
+        "100% client-side computation with no backend dependency",
+        "In-browser CSV dataset parsing support",
+        "Fast interactive state updates for parameter tuning",
+      ],
+    },
+    repoUrl: "https://github.com/MasterPandaa/ML-Visual",
+  },
+  {
+    id: 26,
+    slug: "prompt-engineering-collection",
+    title: "Prompt-Engineering-Collection",
+    category: "app",
+    subcategories: ["AI Safety", "SAST", "Research"],
+    type: "academic",
+    partner: "Universitas 'Aisyiyah Yogyakarta",
+    role: { id: "Lead Researcher", en: "Lead Researcher" },
+    period: "2026",
+    status: { id: "Online", en: "Online" },
+    shortDesc: {
+      id: "Dataset empiris dan benchmark evaluasi keamanan SAST untuk kode hasil LLM dari 218 eksperimen prompt.",
+      en: "Empirical dataset and SAST security evaluation benchmarks for LLM-generated code across 218 prompting experiments.",
+    },
+    overview: {
+      id: "Repositori pendamping publikasi SINTA 3 di jurnal SISTEMASI (Vol. 15 No. 5, 2026) yang mendokumentasikan 218 eksperimen prompt engineering serta hasil audit analisis statis (SAST) untuk menilai kualitas dan keamanan kode keluaran LLM.",
+      en: "Companion repository to the SINTA 3 SISTEMASI publication (Vol. 15 No. 5, 2026), documenting 218 prompt engineering experiments and static security analysis (SAST) results evaluating LLM-generated code quality.",
+    },
+    challenges: {
+      id: "Menstandarkan skema prompt dan kriteria temuan keamanan lintas ratusan sampel kode agar hasil evaluasi bisa direproduksi.",
+      en: "Standardizing prompt templates and security-finding criteria across hundreds of generated samples for reproducible evaluation.",
+    },
+    lessons: {
+      id: "Struktur prompt memengaruhi pola kerentanan kode hasil LLM secara signifikan, sehingga SAST tetap wajib sebelum merge.",
+      en: "Prompt structure measurably shifts LLM code vulnerability patterns, making SAST mandatory before merge.",
+    },
+    techStack: ["Python", "SAST", "Prompt Engineering", "SonarQube", "DeepSource", "OWASP"],
+    features: {
+      id: [
+        "Koleksi 218 eksperimen prompt engineering terstruktur",
+        "Benchmark evaluasi kualitas dan keamanan kode LLM",
+        "Data riset pendamping artikel SISTEMASI (SINTA 3)",
+        "Struktur dataset siap audit ulang (reproducible)",
+      ],
+      en: [
+        "Structured collection of 218 prompt engineering experiments",
+        "Quality and security evaluation benchmarks for LLM code",
+        "Companion dataset for the SISTEMASI (SINTA 3) paper",
+        "Reproducible layout for verification and further research",
+      ],
+    },
+    repoUrl: "https://github.com/MasterPandaa/Prompt-Engineering-Collection",
+    referenceUrl: "https://doi.org/10.32520/stmsi.v15i5.6395",
+    referenceLabel: {
+      id: "Baca Jurnal (DOI)",
+      en: "Read Paper (DOI)",
+    },
+  },
+  {
+    id: 27,
+    slug: "virtual-printer-v2",
+    title: "Virtual-Printer-V2",
+    category: "app",
+    subcategories: ["QA Tooling", "Networking", "POS"],
+    type: "personal",
+    partner: "Open Source",
+    role: { id: "Creator & Developer", en: "Creator & Developer" },
+    period: "2025",
+    status: { id: "Online", en: "Online" },
+    shortDesc: {
+      id: "Emulator printer jaringan RAW TCP/IP 4-port konkuren dengan parsing PDF otomatis dan inspeksi hex dump.",
+      en: "Concurrent 4-port RAW TCP/IP network printer emulator with automated PDF parsing and hex dump inspection.",
+    },
+    overview: {
+      id: "Dibuat untuk mempercepat pengujian integrasi cetak struk POS dan payload ESC/POS tanpa perlu perangkat printer thermal fisik. Mendukung 4 port TCP/IP secara bersamaan lengkap dengan arsip output dan tampilan hex dump.",
+      en: "Built to speed up POS receipt and ESC/POS payload testing without physical thermal printers. Listens on 4 concurrent TCP/IP ports with output archiving and hex dump inspection.",
+    },
+    challenges: {
+      id: "Menangani koneksi socket konkuren tanpa kehilangan byte payload ESC/POS yang dikirim sistem POS.",
+      en: "Handling concurrent socket connections without dropping raw ESC/POS byte payloads from POS clients.",
+    },
+    lessons: {
+      id: "Emulator perangkat keras sederhana bisa menghemat jam QA manual saat menguji alur cetak multi-cabang.",
+      en: "Focused hardware emulators save hours of manual QA when verifying multi-station printing flows.",
+    },
+    techStack: ["Python", "TCP/IP", "Socket Programming", "ESC/POS", "QA Tools"],
+    features: {
+      id: [
+        "Listener RAW TCP/IP 4-port secara konkuren",
+        "Parsing otomatis payload ESC/POS & PDF",
+        "Inspeksi hex dump untuk debugging protokol",
+        "Simulasi cetak tanpa printer fisik",
+      ],
+      en: [
+        "Concurrent 4-port RAW TCP/IP listeners",
+        "Automated ESC/POS & PDF payload parsing",
+        "Hex dump inspection for protocol debugging",
+        "Physical-printer-free receipt testing",
+      ],
+    },
+    repoUrl: "https://github.com/MasterPandaa/Virtual-Printer-V2",
+  },
+  {
+    id: 28,
+    slug: "jansen-ai",
+    title: "JansenAI",
+    category: "app",
+    subcategories: ["NLP", "Chatbot", "Python"],
+    type: "academic",
+    partner: "Universitas 'Aisyiyah Yogyakarta",
+    role: { id: "Developer", en: "Developer" },
+    period: "2025",
+    status: { id: "Online", en: "Online" },
+    shortDesc: {
+      id: "Chatbot NLP ringan berbasis preprocessing NLTK, vektorisasi TF-IDF, dan pencocokan cosine similarity.",
+      en: "Lightweight NLP dialogue agent using NLTK preprocessing, TF-IDF vectorization, and cosine similarity matching.",
+    },
+    overview: {
+      id: "JansenAI adalah eksperimen agen percakapan berbasis Information Retrieval tanpa API LLM eksternal, memproses pertanyaan pengguna dengan NLTK lalu mencocokkan kemiripan vektor TF-IDF terhadap korpus jawaban.",
+      en: "JansenAI is an information-retrieval dialogue agent that runs without external LLM APIs, preprocessing user queries with NLTK and matching TF-IDF vectors against a curated corpus.",
+    },
+    challenges: {
+      id: "Menjaga relevansi pencocokan kalimat informal ketika korpus jawaban relatif ringkas.",
+      en: "Maintaining match relevance on informal phrasing when working with a compact response corpus.",
+    },
+    lessons: {
+      id: "Baseline TF-IDF tetap berguna sebagai pembanding murah dan cepat sebelum beralih ke model LLM.",
+      en: "TF-IDF baselines remain a fast, zero-cost benchmark before introducing LLM calls.",
+    },
+    techStack: ["Python", "NLP", "NLTK", "TF-IDF", "Scikit-Learn"],
+    features: {
+      id: [
+        "Preprocessing teks otomatis dengan NLTK",
+        "Pencocokan jawaban berbasis TF-IDF & cosine similarity",
+        "Berjalan lokal tanpa ketergantungan API eksternal",
+        "Struktur korpus mudah diperluas",
+      ],
+      en: [
+        "Automated text preprocessing with NLTK",
+        "TF-IDF & cosine similarity response matching",
+        "Runs locally with zero external API calls",
+        "Easy-to-extend response corpus",
+      ],
+    },
+    repoUrl: "https://github.com/MasterPandaa/JansenAI",
+  },
+  {
+    id: 29,
+    slug: "airbnb-cloudera",
+    title: "AirBnB-Cloudera",
+    category: "app",
+    subcategories: ["Data Engineering", "Big Data", "Hadoop"],
+    type: "academic",
+    partner: "Universitas 'Aisyiyah Yogyakarta",
+    role: { id: "Data Engineer", en: "Data Engineer" },
+    period: "2025",
+    status: { id: "Online", en: "Online" },
+    shortDesc: {
+      id: "Pipeline Hadoop MapReduce terdistribusi untuk menganalisis faktor harga pada 74.111 listing Airbnb di HDFS.",
+      en: "Distributed Hadoop MapReduce pipeline analyzing price determinants across 74,111 Airbnb listings on HDFS.",
+    },
+    overview: {
+      id: "Proyek praktikum big data menggunakan Cloudera dan Apache Hadoop untuk memuat, memproses, dan merangkum 74.111 data harga Airbnb di atas sistem file terdistribusi HDFS.",
+      en: "Big data coursework project using Cloudera and Apache Hadoop to ingest, process, and aggregate 74,111 Airbnb pricing records over HDFS.",
+    },
+    challenges: {
+      id: "Menyiapkan alur pembersihan data dan job MapReduce yang stabil pada lingkungan VM Cloudera terbatas.",
+      en: "Keeping data cleaning and MapReduce jobs stable inside a resource-limited Cloudera VM.",
+    },
+    lessons: {
+      id: "Memahami dasar penyimpanan terdistribusi HDFS dan pola agregasi MapReduce pada dataset berskala puluhan ribu baris.",
+      en: "Learned foundational HDFS distributed storage and MapReduce aggregation patterns on tens of thousands of records.",
+    },
+    techStack: ["Apache Hadoop", "HDFS", "MapReduce", "Cloudera", "Python"],
+    features: {
+      id: [
+        "Ingesti 74.111 data listing Airbnb ke HDFS",
+        "Job MapReduce untuk analisis faktor penentu harga",
+        "Skrip preprocessing Python untuk data tabular",
+        "Dokumentasi langkah eksekusi di Cloudera",
+      ],
+      en: [
+        "Ingested 74,111 Airbnb records into HDFS",
+        "MapReduce jobs analyzing price determinants",
+        "Python preprocessing scripts for tabular data",
+        "Documented Cloudera execution workflow",
+      ],
+    },
+    repoUrl: "https://github.com/MasterPandaa/AirBnB-Cloudera",
   },
 ];
 

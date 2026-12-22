@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { useLanguage, t as tr, type Language } from "@/contexts/language-context";
 import { type Bilingual, experiences } from "@/data/experiences";
+import { homepageData } from "@/data/homepage";
 
 export const Route = createFileRoute("/career")({
   head: () => ({
@@ -19,13 +20,13 @@ export const Route = createFileRoute("/career")({
       {
         name: "description",
         content:
-          "Timeline pengalaman kerja, magang, dan freelance Muhammad Luthfi Abdillah di bidang Quality Assurance dan Full-Stack lintas sektor manufaktur, kesehatan, dan pendidikan.",
+          "Timeline pengalaman kerja, magang, freelance, dan pendidikan Muhammad Luthfi Abdillah di bidang AI Agent, QA, Data, dan Full-Stack lintas sektor manufaktur, kesehatan, dan pendidikan.",
       },
-      { property: "og:title", content: "Karier & Magang — Muhammad Luthfi Abdillah" },
+      { property: "og:title", content: "Karier & Pendidikan — Muhammad Luthfi Abdillah" },
       {
         property: "og:description",
         content:
-          "Pengalaman Quality Assurance, magang, dan freelance Full-Stack Developer lintas sektor manufaktur, kesehatan, dan pendidikan.",
+          "Pengalaman QA, magang, freelance Full-Stack Developer, serta riwayat pendidikan S1 Teknologi Informasi.",
       },
     ],
   }),
@@ -121,6 +122,53 @@ function CareerPage() {
           </li>
         ))}
       </ol>
+
+      <section className="mt-12 sm:mt-16">
+        <div className="mb-5 sm:mb-6">
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            {tr("Pendidikan", "Education", language)}
+          </p>
+          <h2 className="mt-1 font-display text-fluid-section font-bold text-foreground">
+            {tr("Latar Belakang Akademik", "Academic Background", language)}
+          </h2>
+        </div>
+
+        <article className="glass-card rounded-2xl border p-4 sm:p-6 md:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+            <div className="min-w-0">
+              <h3 className="font-display text-base sm:text-lg md:text-xl font-bold leading-snug text-foreground">
+                {homepageData.education.institution}
+              </h3>
+              <p className="mt-1 flex items-center gap-2 text-xs sm:text-sm font-medium text-accent">
+                <GraduationCap className="h-4 w-4 shrink-0" weight="duotone" aria-hidden="true" />
+                <span>
+                  {pick(homepageData.education.degree, language)} · {tr("IPK", "GPA", language)}{" "}
+                  {homepageData.education.gpa}
+                </span>
+              </p>
+            </div>
+            <span className="rounded-full border border-border bg-background/70 px-3 py-1 text-xs tabular-nums text-muted-foreground">
+              {homepageData.education.period}
+            </span>
+          </div>
+
+          <p className="mt-4 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+            {pick(homepageData.education.focus, language)}
+          </p>
+
+          <ul className="mt-4 space-y-2">
+            {homepageData.education.highlights.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex gap-2 text-xs sm:text-[13px] leading-relaxed text-foreground/85"
+              >
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                <span>{pick(item, language)}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </section>
     </div>
   );
 }

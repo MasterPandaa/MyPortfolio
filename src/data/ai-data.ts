@@ -17,6 +17,8 @@ export interface AiItem {
   thumbnail?: string;
   demoUrl?: string;
   repoUrl?: string;
+  referenceUrl?: string;
+  referenceLabel?: { id: string; en: string };
 }
 
 export const categoryMeta: Record<AiCategory, { id: string; en: string; gradient: string }> = {
@@ -108,6 +110,7 @@ export const aiItems: AiItem[] = [
     status: "online",
     domain: "NLP · Sentiment",
     metrics: ["Accuracy 86%", "F1 0.84"],
+    repoUrl: "https://github.com/MasterPandaa/Sentilytics-AI",
   },
   {
     id: 3,
@@ -144,6 +147,7 @@ export const aiItems: AiItem[] = [
     status: "maintenance",
     domain: "Recsys · Graph",
     metrics: ["Recall@10 0.31", "NDCG@10 0.28"],
+    repoUrl: "https://github.com/MasterPandaa/CineGraph-AI",
   },
   {
     id: 5,
@@ -162,24 +166,30 @@ export const aiItems: AiItem[] = [
     status: "online",
     domain: "Tabular · Regression",
     metrics: ["R² 0.78", "RMSE 42.3"],
+    repoUrl: "https://github.com/MasterPandaa/Tokprice-Predictor",
   },
   {
     id: 6,
     slug: "preeklamsia-rf",
     category: "model",
-    title: "Deteksi Preeklamsia & Eklamsia — Random Forest",
+    title: "Deteksi Preeklamsia & Eklamsia — Random Forest + SHAP",
     subtitle: {
-      id: "Klasifikasi risiko preeklamsia pada ibu hamil",
-      en: "Preeclampsia risk classification for pregnant women",
+      id: "Penelitian BIMA (Kemdiktisaintek) × UNISA Yogyakarta",
+      en: "BIMA Government Research Grant × UNISA Yogyakarta",
     },
     description: {
-      id: "Model klasifikasi multiclass untuk mengidentifikasi risiko preeklamsia/eklamsia dari fitur klinis dan riwayat medis.",
-      en: "Multiclass classification model to identify preeclampsia/eclampsia risk from clinical features and medical history.",
+      id: "Model klasifikasi Random Forest dengan interpretasi SHAP pada 5.757 rekam medis puskesmas DIY (12 variabel klinis). Saya ikut dalam tim penelitian BIMA membangun sistem web Django dan alur data; dataset dan pemodelannya kemudian dipakai pada skripsi rekan tim (Miftahur Rizqy) dan terbit di JIPI Vol. 11 No. 3, September 2026.",
+      en: "Random Forest classification with SHAP interpretation on 5,757 medical records across DIY health centers (12 clinical variables). I contributed to the BIMA research team building the Django web system and data pipeline; the dataset and modeling were later used in teammate Miftahur Rizqy's thesis published in JIPI Vol. 11 No. 3, September 2026.",
     },
-    keywords: ["Healthcare", "Random Forest", "Clinical", "Risk"],
+    keywords: ["Healthcare", "Random Forest", "SHAP", "Clinical"],
     status: "archived",
     domain: "Healthcare · Clinical",
-    metrics: ["Accuracy 91%", "Recall 0.88"],
+    metrics: ["5,757 records · 12 variables", "Paper Accuracy 99.68% (JIPI 2026)"],
+    referenceUrl: "https://jurnal.stkippgritulungagung.ac.id/index.php/jipi/article/view/9796",
+    referenceLabel: {
+      id: "Baca Jurnal Referensi (JIPI)",
+      en: "Read Reference Paper (JIPI)",
+    },
   },
 
   // ============ DATASETS (16) ============
@@ -200,6 +210,7 @@ export const aiItems: AiItem[] = [
     status: "online",
     domain: "E-commerce",
     volume: "~50,000 rows · CSV",
+    demoUrl: "https://www.kaggle.com/pandaa12/datasets",
   },
   {
     id: 8,
@@ -218,6 +229,7 @@ export const aiItems: AiItem[] = [
     status: "online",
     domain: "Social · Disaster",
     volume: "~18,000 rows · CSV",
+    demoUrl: "https://www.kaggle.com/pandaa12/datasets",
   },
   ...[
     ["Grab", "grab"],
@@ -249,6 +261,7 @@ export const aiItems: AiItem[] = [
     status: "online" as AiStatus,
     domain: "NLP · Reviews",
     volume: "~20,000 rows · CSV",
+    demoUrl: "https://www.kaggle.com/pandaa12/datasets",
   })),
   {
     id: 21,
@@ -267,6 +280,7 @@ export const aiItems: AiItem[] = [
     status: "online",
     domain: "Travel · Hospitality",
     volume: "~1,200 rows · CSV",
+    demoUrl: "https://www.kaggle.com/pandaa12/datasets",
   },
   {
     id: 22,
@@ -285,6 +299,7 @@ export const aiItems: AiItem[] = [
     status: "online",
     domain: "Entertainment · Recsys",
     volume: "5,000 films · 100,000 tx · CSV",
+    demoUrl: "https://www.kaggle.com/pandaa12/datasets",
   },
 
   // ============ TOOLS (4) ============

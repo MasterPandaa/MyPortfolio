@@ -7,10 +7,11 @@ import {
   LinkedinIcon,
   KaggleIcon,
   InstagramIcon,
+  ThreadsIcon,
 } from "@/components/icons/social-icons";
 
 export type ContactId =
-  "whatsapp" | "email" | "github" | "linkedin" | "kaggle" | "instagram" | "location";
+  "whatsapp" | "email" | "github" | "linkedin" | "kaggle" | "instagram" | "threads" | "location";
 
 export interface ContactItem {
   id: ContactId;
@@ -47,6 +48,7 @@ export const contactItems: ContactItem[] = [
     gradient: "from-rose-700/85 via-red-700/85 to-rose-800/85",
     copyable: true,
     copyValue: "luthfiabd.14@gmail.com",
+    external: false,
     primary: true,
   },
   {
@@ -85,6 +87,15 @@ export const contactItems: ContactItem[] = [
     gradient: "from-purple-700/85 via-pink-700/85 to-rose-800/85",
     external: true,
   },
+  {
+    id: "threads",
+    label: "Threads",
+    handle: "@luthfiabdl_",
+    href: "https://threads.com/@luthfiabdl_",
+    icon: ThreadsIcon,
+    gradient: "from-neutral-800/90 via-zinc-800/90 to-neutral-900/90",
+    external: true,
+  },
 ];
 
 export const locationContact = {
@@ -92,7 +103,7 @@ export const locationContact = {
   labelId: "Lokasi",
   labelEn: "Location",
   value: "Sleman, Yogyakarta",
-  countryId: "Indonesia",
-  countryEn: "Indonesia",
+  countryId: "Indonesia · Siap Relokasi & Remote",
+  countryEn: "Indonesia · Open to Relocation & Remote",
   gradient: "from-amber-700/85 via-orange-700/85 to-amber-800/85",
 };

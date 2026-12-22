@@ -32,7 +32,7 @@ export function ContactCard({ item }: Props) {
     }
   };
 
-  const isCopyOnly = item.copyable && !item.external;
+  const isCopyOnly = item.copyable && !item.external && !item.href;
 
   // Horizontal layout for primary items (WhatsApp, Email)
   if (item.primary) {
@@ -123,11 +123,11 @@ export function ContactCard({ item }: Props) {
               )}
             </button>
           )}
-          {item.external && (
+          {item.href && (
             <a
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
               aria-label={tr(
                 `Buka ${item.label}: ${item.handle}`,
                 `Open ${item.label}: ${item.handle}`,

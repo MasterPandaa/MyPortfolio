@@ -1,4 +1,4 @@
-import { SealCheck, Trophy, BookOpen, CalendarBlank, type Icon } from "@phosphor-icons/react";
+import { Trophy, BookOpen, CalendarBlank, type Icon } from "@phosphor-icons/react";
 import {
   categoryMeta,
   publicationTypeMeta,
@@ -9,7 +9,6 @@ import { useLanguage, t as tr } from "@/contexts/language-context";
 import { cn } from "@/lib/utils";
 
 const iconMap: Record<AchievementCategory, Icon> = {
-  certification: SealCheck,
   award: Trophy,
   publication: BookOpen,
 };
@@ -30,10 +29,8 @@ export function AchievementListItem({ item, onClick }: Props) {
 
   const rightMetaLabel =
     item.category === "publication"
-      ? tr("Jurnal", "Journal", language)
-      : item.category === "award"
-        ? tr("Penyelenggara", "Organizer", language)
-        : tr("Penerbit", "Issuer", language);
+      ? tr("Jurnal / Repositori", "Journal / Repository", language)
+      : tr("Penyelenggara", "Organizer", language);
   const rightMetaValue = item.category === "publication" ? item.journal : item.issuer;
 
   return (
