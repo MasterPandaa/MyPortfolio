@@ -19,13 +19,13 @@ export const Route = createFileRoute("/career")({
       {
         name: "description",
         content:
-          "Timeline pengalaman kerja, magang, dan freelance Muhammad Luthfi Abdillah sebagai Full-Stack Developer di sektor kesehatan dan pendidikan.",
+          "Timeline pengalaman kerja, magang, dan freelance Muhammad Luthfi Abdillah di bidang Quality Assurance dan Full-Stack lintas sektor manufaktur, kesehatan, dan pendidikan.",
       },
       { property: "og:title", content: "Karier & Magang — Muhammad Luthfi Abdillah" },
       {
         property: "og:description",
         content:
-          "Pengalaman kerja, magang, dan freelance sebagai Full-Stack Developer & Data Engineer.",
+          "Pengalaman Quality Assurance, magang, dan freelance Full-Stack Developer lintas sektor manufaktur, kesehatan, dan pendidikan.",
       },
     ],
   }),
@@ -52,8 +52,8 @@ function CareerPage() {
         </h1>
         <p className="mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
           {tr(
-            "Pengalaman kerja, magang, dan freelance lintas sektor kesehatan dan pendidikan.",
-            "Work, internship, and freelance experience across healthcare and education.",
+            "Pengalaman Quality Assurance, magang, dan freelance lintas sektor manufaktur, kesehatan, dan pendidikan.",
+            "Quality Assurance, internship, and freelance experience across manufacturing, healthcare, and education.",
             language,
           )}
         </p>

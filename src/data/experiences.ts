@@ -16,6 +16,58 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: 5,
+    role: { id: "Quality Assurance Intern", en: "Quality Assurance Intern" },
+    company: "PT Stechoq Robotika Indonesia",
+    period: { id: "Agustus 2026 – Sekarang", en: "August 2026 – Present" },
+    duration: { id: "Berjalan", en: "Ongoing" },
+    status: { id: "Magang", en: "Internship" },
+    location: "Yogyakarta, Indonesia",
+    workType: { id: "Onsite", en: "Onsite" },
+    tasks: [
+      {
+        id: "Menjalankan pengujian end-to-end (E2E), fungsional, boundary value, serta regresi pada aplikasi web dan tablet Manufacturing Execution System (MES) tingkat enterprise.",
+        en: "Executed end-to-end (E2E), functional, boundary-value, and regression testing across enterprise Manufacturing Execution System (MES) web and tablet applications.",
+      },
+      {
+        id: "Memverifikasi kontrak REST API, kontrol akses berbasis peran (RBAC/403), serta akurasi rumus dan grafik pada ekspor laporan Excel sebelum rilis.",
+        en: "Verified REST API contracts, role-based access control (RBAC/403), and formula/chart accuracy in automated Excel report exports prior to release.",
+      },
+      {
+        id: "Mendokumentasikan temuan bug, melakukan re-testing perbaikan tiket di Jira, dan memberikan rekomendasi Go/No-Go sebelum deployment staging maupun produksi.",
+        en: "Logged reproducible bug reports, re-tested fixes in Jira, and issued Go/No-Go release readiness verdicts prior to staging and production deployments.",
+      },
+      {
+        id: "Menjadi pembicara sesi Quality Assurance pada Bootcamp STECHOQ × UNU (Pertemuan 08 — Blok QA) untuk membekali peserta praktik verifikasi perangkat lunak.",
+        en: "Delivered a Quality Assurance session as speaker at Bootcamp STECHOQ × UNU (Session 08 — QA Block) covering practical pre-release verification workflows.",
+      },
+    ],
+    learnings: [
+      {
+        id: "Merancang skenario pengujian berlapis mencakup UI, API, keamanan otorisasi (RBAC), dan integritas data laporan.",
+        en: "Designing multi-layer test plans spanning UI flows, API contracts, authorization security (RBAC), and report data integrity.",
+      },
+      {
+        id: "Mengelola siklus hidup bug di Jira mulai dari reproduksi terukur hingga verifikasi ulang bebas regresi.",
+        en: "Managing the full defect lifecycle in Jira from reproducible evidence to regression-free re-testing.",
+      },
+      {
+        id: "Menyampaikan prinsip pengujian kualitas perangkat lunak secara terstruktur dan mudah dipahami dalam sesi bootcamp.",
+        en: "Communicating structured software quality assurance principles clearly in a hands-on bootcamp setting.",
+      },
+    ],
+    impact: [
+      {
+        id: "Mencegah celah otorisasi RBAC, ketidaksesuaian data laporan, dan regresi UI lolos ke lingkungan produksi melalui gating Go/No-Go.",
+        en: "Prevented RBAC authorization bypasses, report data mismatches, and UI regressions from reaching production through Go/No-Go release gating.",
+      },
+      {
+        id: "Mempercepat siklus perbaikan tim developer berkat bukti reproduksi API dan UI yang terdokumentasi rapi di setiap tiket.",
+        en: "Accelerated developer turnaround with structured API and UI reproduction evidence attached to every defect ticket.",
+      },
+    ],
+  },
+  {
     id: 4,
     role: { id: "Freelance Full-Stack Developer", en: "Freelance Full-Stack Developer" },
     company: "SDIT Luqman Al Hakim",

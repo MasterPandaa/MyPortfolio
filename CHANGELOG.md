@@ -4,26 +4,25 @@ All notable changes to **MyPortfolio** are documented in this file.
 
 ```mermaid
 flowchart LR
-    p0["Foundation<br/>React 19 + TanStack"] --> p1["2026-12-21<br/>Bilingual & Glass UI"] --> v1["v1.0.0 (2026-12-22)<br/>Canonical Release"]
+    p0["Foundation<br/>React 19 + TanStack"] --> p1["2026-12-21<br/>Bilingual & Glass UI"] --> p2["2026-12-22<br/>Stechoq QA & Biodata"]
 ```
 
-## [v1.0.0] - 2026-12-22
-
-### Highlights
-First tagged public release establishing verified CI/CD checks, refreshed visual showcase assets, exact catalog counts, and OpenGraph social metadata for link sharing.
+## [2026-12-22]
 
 ### Added & Optimized
-- **Visual Assets**: Added a 21:9 dark ocean-glass hero banner (`1280×548`), a `1280×640` OpenGraph social preview card, and live desktop/mobile screenshots to ground the repository presentation.
-- **OpenGraph & Twitter Metadata**: Added `og:url`, `og:image`, and `twitter:image` tags pointing to the deployed preview card for clean social link previews.
-- **README Architecture**: Rebuilt `README.md` with audience matrix, before/after engineering contrasts, Mermaid build topology, codebase line-count map, exact catalog inventory, verified Vite gzip sizes, and collapsible FAQ.
-- **Issue Routing & Package Identity**: Added GitHub Discussions routing to issue template config, renamed package identity from template `tanstack_start_ts` to `my-portfolio`, and set version `1.0.0`.
-- **GitHub Metadata & Labels**: Updated repository topics, evergreen About description, and domain labels (`accessibility`, `i18n`, `ui-ux`, `content`, `ci-cd`, `performance`).
+- **Stechoq QA Internship**: Added Quality Assurance Intern experience at PT Stechoq Robotika Indonesia (`Aug 2026 – Present`) covering NDA-safe E2E/API/RBAC MES testing, Jira Go/No-Go gating, and Bootcamp STECHOQ × UNU speaker contribution.
+- **Tools & Stack Refresh**: Expanded homepage skills across AI Agent/LLM (`MCP`, `Gemini API`, `OpenAI`), Quality Assurance (`E2E`, `Playwright`, `API`, `RBAC`, `Jira`), Web/Mobile/Extensions (`React`, `TypeScript`, `TanStack Start`, `Tailwind CSS`, `Chrome Extensions MV3`), Infrastructure (`PostgreSQL`, `GitHub Actions`), and Data/ML (`Scikit-Learn`, `PyTorch Geometric`, `Pandas`).
+- **End-User Biodata README**: Refocused `README.md` solely on personal biodata, career highlights, skills, achievements, portfolio screenshots, and direct contact links for recruiters and collaborators.
+- **Visual Assets & OpenGraph**: Added a 21:9 dark ocean-glass hero banner (`1280×548`), a `1280×640` OpenGraph social preview card (`og-preview.png`), live desktop/mobile screenshots, and `og:url`/`og:image`/`twitter:image` tags.
+- **Repository Metadata**: Updated package identity to `my-portfolio`, enabled GitHub Discussions routing in issue forms, and curated End-User/role-aligned topics and domain labels.
 
 ### Fixed & Cleaned
-- **AI & Data Count Accuracy**: Corrected catalog count from `26` to the actual `15 AI & Data items` (6 Models, 5 Datasets, 4 Tools) across `README.md` and `CHANGELOG.md`.
+- **Catalog Count Accuracy**: Corrected **AI & Data** item count from `26` to the verified `15` (6 Models, 5 Datasets, 4 Tools).
+- **Career Metadata Sync**: Updated career page metadata and subtitle to reflect Quality Assurance and manufacturing alongside healthcare and education.
 
 ### Removed
-- **Legacy Vector Banners**: Deleted stale `assets/banner.svg` (leftover blueprint artifact text) and `assets/banner-architecture.svg` (unverified `100 CWV 60FPS` gauge claim).
+- **Legacy Vector Banners**: Deleted stale `assets/banner.svg` and `assets/banner-architecture.svg`.
+- **GitHub Release**: Removed the `v1.0.0` release and tag to keep the repository presentation focused as a living personal portfolio.
 
 ## [2026-12-21]
 
