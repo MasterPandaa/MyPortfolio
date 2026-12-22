@@ -12,8 +12,8 @@ flowchart LR
 ### Added & Optimized
 - **Stechoq QA Internship**: Added Quality Assurance Intern experience at PT Stechoq Robotika Indonesia (`Aug 2026 – Present`) covering NDA-safe E2E/API/RBAC MES testing, Jira Go/No-Go gating, and Bootcamp STECHOQ × UNU speaker contribution.
 - **Tools & Stack Refresh**: Expanded homepage skills across AI Agent/LLM (`MCP`, `Gemini API`, `OpenAI`), Quality Assurance (`E2E`, `Playwright`, `API`, `RBAC`, `Jira`), Web/Mobile/Extensions (`React`, `TypeScript`, `TanStack Start`, `Tailwind CSS`, `Chrome Extensions MV3`), Infrastructure (`PostgreSQL`, `GitHub Actions`), and Data/ML (`Scikit-Learn`, `PyTorch Geometric`, `Pandas`).
-- **End-User Biodata README**: Refocused `README.md` solely on personal biodata, career highlights, skills, achievements, portfolio screenshots, and direct contact links for recruiters and collaborators.
-- **Visual Assets & OpenGraph**: Added a 21:9 dark ocean-glass hero banner (`1280×548`), a `1280×640` OpenGraph social preview card (`og-preview.png`), live desktop/mobile screenshots, and `og:url`/`og:image`/`twitter:image` tags.
+- **End-User Biodata README**: Refocused `README.md` solely on personal biodata, career highlights, skills, verified achievements (including **Maganghub Batch 1 Angkatan 2** acceptance), desktop portfolio screenshots, and direct contact links for recruiters and collaborators.
+- **Visual Assets & OpenGraph**: Added a 21:9 dark ocean-glass hero banner (`1280×548`), a `1280×640` OpenGraph social preview card (`og-preview.png`), desktop dark/light screenshots, and `og:url`/`og:image`/`twitter:image` tags.
 - **Repository Metadata**: Updated package identity to `my-portfolio`, enabled GitHub Discussions routing in issue forms, and curated End-User/role-aligned topics and domain labels.
 
 ### Fixed & Cleaned
@@ -22,6 +22,7 @@ flowchart LR
 
 ### Removed
 - **Legacy Vector Banners**: Deleted stale `assets/banner.svg` and `assets/banner-architecture.svg`.
+- **README Mobile View & Pending Credentials**: Removed the mobile screenshot preview (`assets/screenshots/mobile-view.png`) and excluded placeholder/incomplete BNSP and HKI entries from `README.md`.
 - **GitHub Release**: Removed the `v1.0.0` release and tag to keep the repository presentation focused as a living personal portfolio.
 
 ## [2026-12-21]

@@ -56,12 +56,6 @@ Browse my full catalog directly in the browser in **Indonesian or English** with
       <br /><sub><b>Projects Catalog (Light Mode)</b> — Filterable showcase across 23 completed builds</sub>
     </td>
   </tr>
-  <tr>
-    <td colspan="2" align="center" valign="top">
-      <img src="assets/screenshots/mobile-view.png" alt="Portfolio Mobile View" width="38%" />
-      <br /><sub><b>Mobile View</b> — Clean reading layout with quick language and theme toggles</sub>
-    </td>
-  </tr>
 </table>
 
 ---
@@ -93,11 +87,10 @@ Browse my full catalog directly in the browser in **Indonesian or English** with
 
 ## Selected Achievements & Recognition
 
+- **2026 — Maganghub Batch 1 Angkatan 2**: Accepted into the **Maganghub Batch 1 Angkatan 2** internship program.
 - **2026 — Research Publication**: *SAST Implementation for Evaluating LLM-Generated Code Quality using Prompt Engineering* (static security analysis across prompting strategies).
 - **2025 — International Semi-Finalist**: Reached the semi-finals at **PROXOCORIS 2025** with a technology solution for healthcare triage.
 - **2025 — Community Service Publications**: Published **PKM Pra Ngadisuryan** and **KKN Dabag 2** digital literacy and appropriate-technology programs.
-- **2024 — BNSP Competency Certification**: National certification in software development and data analysis.
-- **2024 — Intellectual Property (HKI)**: Registered original software works with **DJKI Kemenkumham RI**.
 - **2024 — University Outstanding Student**: Recognized for academic, research, and non-academic performance.
 
 ---
