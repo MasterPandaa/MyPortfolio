@@ -3,3 +3,6 @@ contact_links:
   - name: Live Portfolio
     url: https://masterpandaa.github.io/MyPortfolio/
     about: Visit the live deployed portfolio site
+  - name: GitHub Discussions
+    url: https://github.com/MasterPandaa/MyPortfolio/discussions
+    about: Ask questions, share feedback, or discuss portfolio architecture
