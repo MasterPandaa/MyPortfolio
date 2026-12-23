@@ -8,6 +8,7 @@ import {
   Palette,
   HardDrives,
   ShieldCheck,
+  MapPin,
   Wrench,
   type Icon,
 } from "@phosphor-icons/react";
@@ -66,10 +67,14 @@ function Index() {
         />
 
         <div className="relative">
-          {/* Status badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/65 dark:bg-background/45 px-3 py-1 text-xs font-medium text-muted-foreground">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            <span>{tr(data.available.id, data.available.en, language)}</span>
+          {/* Location badge */}
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/65 dark:bg-background/45 px-3 py-1 text-xs font-medium text-muted-foreground">
+            <MapPin
+              className="h-3.5 w-3.5 shrink-0 text-accent"
+              weight="duotone"
+              aria-hidden="true"
+            />
+            <span>{tr(data.location.id, data.location.en, language)}</span>
           </div>
 
           {/* Name */}

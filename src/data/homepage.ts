@@ -13,7 +13,7 @@ export interface HomepageData {
   name: string;
   subtitle: Bilingual;
   description: Bilingual;
-  available: Bilingual;
+  location: Bilingual;
   education: EducationData;
   skillGroups: {
     iconName: string;
@@ -30,12 +30,12 @@ export const homepageData: HomepageData = {
     en: "AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer",
   },
   description: {
-    id: "Lulusan Teknologi Informasi dengan pengalaman di Quality Assurance (manual & automation), sistem AI Agent, Data Engineering, serta pengembangan web dan mobile untuk sektor manufaktur, kesehatan, dan pendidikan.",
-    en: "Information Technology graduate with experience in Quality Assurance (manual & automation), AI Agent systems, Data Engineering, and web & mobile development for manufacturing, healthcare, and education.",
+    id: "Lulusan S1 Teknologi Informasi (IPK 3,83/4,00) dengan minat di bidang AI Agent & LLM, Software Quality Assurance, Data Engineering, serta Full-Stack Development. Berpengalaman membangun dan menguji sistem AI Agent, pipeline data, serta aplikasi web dan mobile yang digunakan langsung di sektor manufaktur, kesehatan, dan pendidikan. Terbiasa mengintegrasikan AI ke dalam workflow pengembangan dan pengujian untuk mempercepat analisis, coding, dokumentasi, pembuatan aset visual, serta eksplorasi solusi teknis.",
+    en: "Information Technology graduate (GPA 3.83/4.00) focused on AI Agents & LLMs, Software Quality Assurance, Data Engineering, and Full-Stack Development. Experienced in building and testing AI Agent workflows, data pipelines, and web and mobile applications deployed across manufacturing, healthcare, and education. Accustomed to integrating AI into engineering and QA workflows to speed up analysis, coding, documentation, visual asset creation, and technical problem-solving.",
   },
-  available: {
-    id: "Terbuka untuk Full-Time, Part-Time & Freelance (Siap Relokasi & Remote) · Sleman, Yogyakarta",
-    en: "Open to Full-Time, Part-Time & Freelance (Open to Relocation & Remote) · Sleman, Yogyakarta",
+  location: {
+    id: "Sleman, Yogyakarta",
+    en: "Sleman, Yogyakarta",
   },
   education: {
     institution: "Universitas 'Aisyiyah Yogyakarta",
@@ -51,8 +51,20 @@ export const homepageData: HomepageData = {
     },
     highlights: [
       {
-        id: "Student Staff Tim Akreditasi Prodi TI (2,5+ tahun) dan Divisi Medkom ITECH Himpunan Mahasiswa Teknologi Informasi (2023–2025).",
-        en: "Student Staff on the IT Program Accreditation Team (2.5+ years) and Media & Communications Division, ITECH Student Association (2023–2025).",
+        id: "Student Staff Tim Akreditasi Program Studi Teknologi Informasi (2,5+ tahun), membantu penyusunan dan pengelolaan dokumen akreditasi prodi.",
+        en: "Student Staff on the Information Technology Program Accreditation Team (2.5+ years), assisting with drafting and managing accreditation documents.",
+      },
+      {
+        id: "Divisi Media & Komunikasi (Medkom) ITECH selama 2 periode (2023–2025), menangani dokumentasi acara, desain publikasi, dan pengelolaan media sosial organisasi.",
+        en: "Media & Communications Division (Medkom) at ITECH Student Association for 2 terms (2023–2025), handling event coverage, visual assets, and organization social channels.",
+      },
+      {
+        id: "Aktif di riset terapan: skripsi evaluasi keamanan kode LLM berbasis SAST (terbit di SISTEMASI, SINTA 3) serta anggota penelitian hibah BIMA untuk sistem prediksi preeklamsia.",
+        en: "Active in applied research: undergraduate thesis on SAST-based LLM code security evaluation (published in SISTEMASI, SINTA 3) and team member on a BIMA grant for a preeclampsia prediction system.",
+      },
+      {
+        id: "Ketua Kelompok KKN Pedukuhan Dabag 2, Kulon Progo, sekaligus pembicara PKM pelatihan Canva untuk pelaku UMKM di PRA Ngadisuryan Yogyakarta.",
+        en: "Team Leader for the KKN community service program in Dabag 2, Kulon Progo, and speaker for a Canva workshop for local SMEs at PRA Ngadisuryan, Yogyakarta.",
       },
     ],
   },

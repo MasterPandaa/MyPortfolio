@@ -60,67 +60,78 @@ function CareerPage() {
         </p>
       </header>
 
-      <ol className="relative space-y-6 sm:space-y-8 border-l border-border/80 pl-5 sm:pl-7 md:pl-10">
-        {data.map((exp, idx) => (
-          <li key={exp.id ?? idx} className="relative">
-            <span
-              aria-hidden="true"
-              className="glass-control absolute -left-[29px] sm:-left-[37px] md:-left-[49px] top-5 sm:top-6 flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full border-2 border-accent"
-            >
-              <Briefcase className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent" weight="duotone" />
-            </span>
-
-            <article className="glass-card-interactive rounded-2xl border p-4 sm:p-6 md:p-8 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-0.5">
-              <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
-                <div className="min-w-0">
-                  <h2 className="font-display text-base sm:text-lg md:text-xl font-bold leading-snug text-foreground">
-                    {pick(exp.role, language)}
-                  </h2>
-                  <p className="mt-1 flex items-center gap-2 text-xs sm:text-sm font-medium text-accent">
-                    <Buildings className="h-4 w-4 shrink-0" weight="duotone" aria-hidden="true" />
-                    <span>{exp.company}</span>
-                  </p>
-                </div>
-                <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-accent">
-                  {pick(exp.status, language)}
-                </span>
-              </div>
-
-              <div className="mt-3.5 sm:mt-4 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1 tabular-nums">
-                  <CalendarBlank
-                    className="h-3.5 w-3.5 shrink-0"
-                    weight="duotone"
+      <ol className="relative flex flex-col gap-6 sm:gap-8">
+        {data.map((exp, idx) => {
+          const isLast = idx === data.length - 1;
+          return (
+            <li key={exp.id ?? idx} className="relative flex gap-3.5 sm:gap-5 md:gap-6">
+              <div className="relative flex w-6 sm:w-7 shrink-0 flex-col items-center">
+                {!isLast && (
+                  <span
                     aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-[43px] sm:top-[51px] -bottom-[45px] sm:-bottom-[57px] w-[2px] -translate-x-1/2 bg-accent/45 dark:bg-accent/55"
                   />
-                  {pick(exp.period, language)} · {pick(exp.duration, language)}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" weight="duotone" aria-hidden="true" />
-                  {exp.location} · {pick(exp.workType, language)}
+                )}
+                <span
+                  aria-hidden="true"
+                  className="glass-control relative z-10 mt-5 sm:mt-6 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border-2 border-accent"
+                >
+                  <Briefcase className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent" weight="duotone" />
                 </span>
               </div>
 
-              <div className="mt-5 sm:mt-6 grid gap-5 md:grid-cols-3">
-                <Section
-                  icon={Target}
-                  title={tr("Tugas", "Tasks", language)}
-                  items={exp.tasks.map((b) => pick(b, language))}
-                />
-                <Section
-                  icon={GraduationCap}
-                  title={tr("Yang Dipelajari", "Key Learnings", language)}
-                  items={exp.learnings.map((b) => pick(b, language))}
-                />
-                <Section
-                  icon={Sparkle}
-                  title={tr("Dampak", "Impact", language)}
-                  items={exp.impact.map((b) => pick(b, language))}
-                />
-              </div>
-            </article>
-          </li>
-        ))}
+              <article className="glass-card-interactive min-w-0 flex-1 rounded-2xl border p-4 sm:p-6 md:p-8 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-0.5">
+                <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+                  <div className="min-w-0">
+                    <h2 className="font-display text-base sm:text-lg md:text-xl font-bold leading-snug text-foreground">
+                      {pick(exp.role, language)}
+                    </h2>
+                    <p className="mt-1 flex items-center gap-2 text-xs sm:text-sm font-medium text-accent">
+                      <Buildings className="h-4 w-4 shrink-0" weight="duotone" aria-hidden="true" />
+                      <span>{exp.company}</span>
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-accent">
+                    {pick(exp.status, language)}
+                  </span>
+                </div>
+
+                <div className="mt-3.5 sm:mt-4 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1 tabular-nums">
+                    <CalendarBlank
+                      className="h-3.5 w-3.5 shrink-0"
+                      weight="duotone"
+                      aria-hidden="true"
+                    />
+                    {pick(exp.period, language)} · {pick(exp.duration, language)}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 py-1">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" weight="duotone" aria-hidden="true" />
+                    {exp.location} · {pick(exp.workType, language)}
+                  </span>
+                </div>
+
+                <div className="mt-5 sm:mt-6 grid gap-5 md:grid-cols-3">
+                  <Section
+                    icon={Target}
+                    title={tr("Tugas", "Tasks", language)}
+                    items={exp.tasks.map((b) => pick(b, language))}
+                  />
+                  <Section
+                    icon={GraduationCap}
+                    title={tr("Yang Dipelajari", "Key Learnings", language)}
+                    items={exp.learnings.map((b) => pick(b, language))}
+                  />
+                  <Section
+                    icon={Sparkle}
+                    title={tr("Dampak", "Impact", language)}
+                    items={exp.impact.map((b) => pick(b, language))}
+                  />
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ol>
 
       <section className="mt-12 sm:mt-16">
