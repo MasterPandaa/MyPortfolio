@@ -54,8 +54,8 @@ function ContactPage() {
           </h1>
           <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-pretty text-sm sm:text-base text-muted-foreground">
             {L(
-              "Terbuka untuk peluang full-time, part-time, maupun freelance project (siap relokasi ke seluruh Indonesia atau remote), serta kolaborasi teknis. Kirim pesan lewat form atau hubungi kanal di samping.",
-              "Open to full-time, part-time, and freelance opportunities (open to relocation across Indonesia or remote), as well as technical collaborations. Send a message via the form or reach out on your preferred channel.",
+              "Terbuka untuk peluang full-time, part-time, maupun freelance project, serta kolaborasi teknis. Kirim pesan lewat form atau hubungi kanal di samping.",
+              "Open to full-time, part-time, and freelance opportunities, as well as technical collaborations. Send a message via the form or reach out on your preferred channel.",
             )}
           </p>
         </header>

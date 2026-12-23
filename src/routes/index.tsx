@@ -87,30 +87,6 @@ function Index() {
             {tr(data.description.id, data.description.en, language)}
           </p>
 
-          {/* Key facts */}
-          <div className="mt-5 md:mt-6 flex flex-wrap gap-2.5 sm:gap-3">
-            <div className="rounded-xl sm:rounded-2xl border border-border/80 bg-background/65 dark:bg-background/45 px-3.5 py-2 sm:px-4">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {tr("Pendidikan", "Education", language)}
-              </p>
-              <p className="mt-0.5 text-sm sm:text-base font-semibold text-foreground">
-                {tr(data.education.degree.id, data.education.degree.en, language)} ·{" "}
-                {data.education.institution}
-              </p>
-              <p className="text-[11px] sm:text-xs tabular-nums text-muted-foreground">
-                {data.education.period} · {tr("IPK", "GPA", language)} {data.gpa}
-              </p>
-            </div>
-            <div className="rounded-xl sm:rounded-2xl border border-border/80 bg-background/65 dark:bg-background/45 px-3.5 py-2 sm:px-4">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {tr("Domisili", "Based in", language)}
-              </p>
-              <p className="mt-0.5 text-sm sm:text-base font-semibold text-foreground">
-                {tr(data.location.id, data.location.en, language)}
-              </p>
-            </div>
-          </div>
-
           {/* Primary & Secondary CTAs */}
           <div className="mt-6 md:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link

@@ -26,16 +26,15 @@
 
 ## About Me
 
-Hi, I'm **Muhammad Luthfi Abdillah**, an Information Technology graduate from **Universitas 'Aisyiyah Yogyakarta** (**GPA 3.83 / 4.00**) based in **Sleman, Yogyakarta, Indonesia**. I work across AI Agent engineering, Quality Assurance, Data Engineering, and full-stack product delivery in **manufacturing, healthcare, and education**.
+Hi, I'm **Muhammad Luthfi Abdillah**, an Information Technology graduate based in **Sleman, Yogyakarta**. I work across AI Agent engineering, Quality Assurance, Data Engineering, and full-stack product delivery in **manufacturing, healthcare, and education**.
 
-Today I'm focused on **full-time, part-time, and freelance opportunities** (open to relocation across Indonesia or remote). Recent experience includes testing enterprise web and tablet MES software at **PT Stechoq Robotika Indonesia**, shipping hospital operational apps, building multi-tenant school portals, and integrating LLM agents into clinical teleconsultation workflows. Outside work, I publish open datasets on Kaggle, maintain privacy-first browser extensions like **Qando** and **Mimik-Plus**, and write applied research on LLM code security.
+I'm open to **full-time, part-time, and freelance opportunities**. Recent experience includes testing enterprise web and tablet MES software at **PT Stechoq Robotika Indonesia**, shipping hospital operational apps, building multi-tenant school portals, and integrating LLM agents into clinical teleconsultation workflows. Outside work, I publish open datasets on Kaggle, maintain privacy-first browser extensions like **Qando** and **Mimik-Plus**, and write applied research on LLM code security.
 
 | Profile Detail | Information |
 | --- | --- |
 | **Full Name** | Muhammad Luthfi Abdillah |
 | **Role Focus** | AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer |
-| **Education** | B.Sc. in Information Technology, Universitas 'Aisyiyah Yogyakarta (`2022–2026`, `GPA 3.83 / 4.00`) |
-| **Location** | Sleman, Yogyakarta, Indonesia (Open to relocation across Indonesia & remote) |
+| **Location** | Sleman, Yogyakarta |
 | **Status** | Open to full-time, part-time, and freelance opportunities (open to relocation & remote) |
 | **Interactive Site** | [Explore the Interactive Portfolio (ID / EN)](https://luthfiabdl.vercel.app/) |
 
@@ -49,7 +48,7 @@ Browse my catalog directly in the browser in **Indonesian or English** with ligh
   <tr>
     <td width="50%" align="center" valign="top">
       <img src="assets/screenshots/desktop-dark.png" alt="Portfolio Homepage in Dark Mode" width="100%" />
-      <br /><sub><b>Homepage (Dark Mode)</b> — Bio, education, location, and skill overview</sub>
+      <br /><sub><b>Homepage (Dark Mode)</b> — Bio and skill overview</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="assets/screenshots/desktop-light.png" alt="Portfolio Projects Catalog in Light Mode" width="100%" />
@@ -98,7 +97,7 @@ Browse my catalog directly in the browser in **Indonesian or English** with ligh
 
 ## Let's Connect
 
-Looking for a full-time, part-time, or freelance engineer (open to relocation across Indonesia or remote)? Reach out through any channel below.
+Looking for a full-time, part-time, or freelance engineer? Reach out through any channel below.
 
 | Channel | Link |
 | --- | --- |

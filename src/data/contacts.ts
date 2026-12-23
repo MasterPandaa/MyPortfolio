@@ -103,7 +103,7 @@ export const locationContact = {
   labelId: "Lokasi",
   labelEn: "Location",
   value: "Sleman, Yogyakarta",
-  countryId: "Indonesia · Siap Relokasi & Remote",
-  countryEn: "Indonesia · Open to Relocation & Remote",
+  countryId: "Indonesia",
+  countryEn: "Indonesia",
   gradient: "from-amber-700/85 via-orange-700/85 to-amber-800/85",
 };
