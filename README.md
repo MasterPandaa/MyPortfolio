@@ -4,7 +4,7 @@
 
 # Muhammad Luthfi Abdillah
 
-**AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer — Sleman, Yogyakarta, Indonesia**
+**Full-Stack Developer · Quality Assurance · AI Agent Engineer — Sleman, Yogyakarta**
 
 [![Open Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-luthfiabdl.vercel.app-0284c7?style=flat-square&logo=vercel&logoColor=white)](https://luthfiabdl.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-luthfiabdl-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/luthfiabdl/)
@@ -26,14 +26,14 @@
 
 ## About Me
 
-Hi, I'm **Muhammad Luthfi Abdillah**, an Information Technology graduate based in **Sleman, Yogyakarta**. I work across AI Agent engineering, Quality Assurance, Data Engineering, and full-stack product delivery in **manufacturing, healthcare, and education**.
+Hi, I'm **Muhammad Luthfi Abdillah**, an Information Technology graduate based in **Sleman, Yogyakarta**. I work across full-stack product delivery, Quality Assurance, and AI Agent engineering (supported by applied Data Engineering & ML) in **manufacturing, healthcare, and education**.
 
 I'm open to **full-time, part-time, and freelance opportunities**. Recent experience includes testing enterprise web and tablet MES software at **PT Stechoq Robotika Indonesia**, shipping hospital operational apps, building multi-tenant school portals, and integrating LLM agents into clinical teleconsultation workflows. Outside work, I publish open datasets on Kaggle, maintain privacy-first browser extensions like **Qando** and **Mimik-Plus**, and write applied research on LLM code security.
 
 | Profile Detail       | Information                                                                   |
 | -------------------- | ----------------------------------------------------------------------------- |
 | **Full Name**        | Muhammad Luthfi Abdillah                                                      |
-| **Role Focus**       | AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer           |
+| **Role Focus**       | Full-Stack Developer · Quality Assurance · AI Agent Engineer                  |
 | **Location**         | Sleman, Yogyakarta                                                            |
 | **Status**           | Open to full-time, part-time, and freelance opportunities                     |
 | **Interactive Site** | [Explore the Interactive Portfolio (ID / EN)](https://luthfiabdl.vercel.app/) |

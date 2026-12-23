@@ -26,12 +26,12 @@ export interface HomepageData {
 export const homepageData: HomepageData = {
   name: "Muhammad Luthfi Abdillah",
   subtitle: {
-    id: "AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer",
-    en: "AI Agent Engineer · Quality Assurance · Data & Full-Stack Developer",
+    id: "Full-Stack Developer · Quality Assurance · AI Agent Engineer",
+    en: "Full-Stack Developer · Quality Assurance · AI Agent Engineer",
   },
   description: {
-    id: "Lulusan S1 Teknologi Informasi (IPK 3,83/4,00) dengan minat di bidang AI Agent & LLM, Software Quality Assurance, Data Engineering, serta Full-Stack Development. Berpengalaman membangun dan menguji sistem AI Agent, pipeline data, serta aplikasi web dan mobile yang digunakan langsung di sektor manufaktur, kesehatan, dan pendidikan. Terbiasa mengintegrasikan AI ke dalam workflow pengembangan dan pengujian untuk mempercepat analisis, coding, dokumentasi, pembuatan aset visual, serta eksplorasi solusi teknis.",
-    en: "Information Technology graduate (GPA 3.83/4.00) focused on AI Agents & LLMs, Software Quality Assurance, Data Engineering, and Full-Stack Development. Experienced in building and testing AI Agent workflows, data pipelines, and web and mobile applications deployed across manufacturing, healthcare, and education. Accustomed to integrating AI into engineering and QA workflows to speed up analysis, coding, documentation, visual asset creation, and technical problem-solving.",
+    id: "Lulusan S1 Teknologi Informasi (IPK 3,83/4,00) dengan minat di bidang Full-Stack Development, Software Quality Assurance, dan AI Agent & LLM. Berpengalaman membangun dan menguji aplikasi web dan mobile, sistem AI Agent, serta pipeline data yang digunakan langsung di sektor manufaktur, kesehatan, dan pendidikan. Terbiasa mengintegrasikan AI ke dalam workflow pengembangan dan pengujian untuk mempercepat analisis, coding, dokumentasi, pembuatan aset visual, serta eksplorasi solusi teknis.",
+    en: "Information Technology graduate (GPA 3.83/4.00) focused on Full-Stack Development, Software Quality Assurance, and AI Agents & LLMs. Experienced in building and testing web and mobile applications, AI Agent workflows, and data pipelines deployed across manufacturing, healthcare, and education. Accustomed to integrating AI into engineering and QA workflows to speed up analysis, coding, documentation, visual asset creation, and technical problem-solving.",
   },
   location: {
     id: "Sleman, Yogyakarta",

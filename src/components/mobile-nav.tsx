@@ -287,7 +287,7 @@ export function MobileNav() {
                 Muhammad Luthfi Abdillah
               </p>
               <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                AI Agent · QA · Full-Stack
+                Full-Stack · QA · AI Agent
               </p>
             </div>
           </div>

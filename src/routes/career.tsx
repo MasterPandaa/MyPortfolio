@@ -20,7 +20,7 @@ export const Route = createFileRoute("/career")({
       {
         name: "description",
         content:
-          "Timeline pengalaman kerja, magang, freelance, dan pendidikan Muhammad Luthfi Abdillah di bidang AI Agent, QA, Data, dan Full-Stack lintas sektor manufaktur, kesehatan, dan pendidikan.",
+          "Timeline pengalaman kerja, magang, freelance, dan pendidikan Muhammad Luthfi Abdillah di bidang Full-Stack Development, Quality Assurance, dan AI Agent lintas sektor manufaktur, kesehatan, dan pendidikan.",
       },
       { property: "og:title", content: "Karier & Pendidikan — Muhammad Luthfi Abdillah" },
       {

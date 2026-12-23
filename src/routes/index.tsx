@@ -18,20 +18,20 @@ import { homepageData } from "@/data/homepage";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Muhammad Luthfi Abdillah — AI Agent, QA, Data & Full-Stack Developer" },
+      { title: "Muhammad Luthfi Abdillah — Full-Stack Developer, QA & AI Agent Engineer" },
       {
         name: "description",
         content:
-          "Portofolio Muhammad Luthfi Abdillah — AI Agent Engineer, Quality Assurance, Data & Full-Stack Developer dari Sleman, Yogyakarta.",
+          "Portofolio Muhammad Luthfi Abdillah — Full-Stack Developer, Quality Assurance & AI Agent Engineer dari Sleman, Yogyakarta.",
       },
       {
         property: "og:title",
-        content: "Muhammad Luthfi Abdillah — AI Agent, QA, Data & Full-Stack Developer",
+        content: "Muhammad Luthfi Abdillah — Full-Stack Developer, QA & AI Agent Engineer",
       },
       {
         property: "og:description",
         content:
-          "AI Agent Engineer, Quality Assurance, Data & Full-Stack Developer dari Sleman, Yogyakarta.",
+          "Full-Stack Developer, Quality Assurance & AI Agent Engineer dari Sleman, Yogyakarta.",
       },
     ],
   }),
