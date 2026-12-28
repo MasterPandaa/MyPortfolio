@@ -350,7 +350,7 @@ export const projects: Project[] = [
       ],
     },
     image: projectAsset("projects/spmb/banner.webp"),
-    scrimColor: "#091525",
+    scrimColor: "#061818",
     mobileImage: projectAsset("projects/spmb/card-mobile.webp"),
     detailImage: projectAsset("projects/spmb/detail-web.webp"),
     detailMobileImage: projectAsset("projects/spmb/detail-mobile.webp"),
@@ -405,6 +405,29 @@ export const projects: Project[] = [
     mobileImage: projectAsset("projects/sdit-luqman/card-mobile.webp"),
     detailImage: projectAsset("projects/sdit-luqman/detail-web.webp"),
     detailMobileImage: projectAsset("projects/sdit-luqman/detail-mobile.webp"),
+    screenshots: [
+      {
+        src: projectAsset("projects/sdit-luqman/screen-home.webp"),
+        caption: {
+          id: "Beranda utama luqmanalhakim.sch.id — hero, navigasi, dan tombol Daftar Segera",
+          en: "Live homepage at luqmanalhakim.sch.id — hero, navigation, and admissions CTA",
+        },
+      },
+      {
+        src: projectAsset("projects/sdit-luqman/screen-kurikulum.webp"),
+        caption: {
+          id: "Halaman Kurikulum Terpadu SDIT Luqman Al Hakim",
+          en: "Integrated curriculum page for SDIT Luqman Al Hakim",
+        },
+      },
+      {
+        src: projectAsset("projects/sdit-luqman/screen-artikel.webp"),
+        caption: {
+          id: "Halaman Artikel Sekolah dengan pencarian dan grid berita terbaru",
+          en: "School articles page with search bar and latest news grid",
+        },
+      },
+    ],
     demoUrl: "https://www.luqmanalhakim.sch.id/",
     repoAccess: "private-nda",
   },
