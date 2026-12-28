@@ -33,6 +33,7 @@ export function SearchBar({
         className={cn(
           "glass-control min-h-[44px] w-full rounded-full border pl-10 pr-11 text-sm text-foreground",
           "placeholder:text-muted-foreground",
+          "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-accent/70",
           "transition-[border-color,box-shadow,background-color] duration-200",
         )}

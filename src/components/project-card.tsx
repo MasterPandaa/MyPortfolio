@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   Code,
   DeviceMobile,
@@ -52,13 +53,33 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
       >
         {project.image ? (
           <>
-            <img
-              src={project.image}
-              alt={project.title}
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            {project.mobileImage ? (
+              <picture className="contents">
+                <source media="(max-width: 639px)" srcSet={project.mobileImage} />
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </picture>
+            ) : (
+              <img
+                src={project.image}
+                alt={project.title}
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            )}
+            <div
+              aria-hidden="true"
+              className="card-image-scrim pointer-events-none absolute inset-x-0 bottom-0 h-[32%]"
+              style={
+                project.scrimColor
+                  ? ({ "--scrim-color": project.scrimColor } as CSSProperties)
+                  : undefined
+              }
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
             <div className="hidden sm:flex absolute right-3 top-3 h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-black/50 backdrop-blur-sm">
               <Icon className="h-[18px] w-[18px] text-white" weight="duotone" aria-hidden="true" />
             </div>

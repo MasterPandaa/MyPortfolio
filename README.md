@@ -90,7 +90,7 @@ Browse my catalog directly in the browser in **Indonesian or English** with ligh
 - **2025 — Research Publication**: _Perancangan Sistem Informasi Cuti Berbasis Web pada Rumah Sakit Asri Medical Center_ — SIBC Vol. 18 No. 1, pp. 83–92 ([DOI: 10.33005/sibc.v18i1.419](https://doi.org/10.33005/sibc.v18i1.419)).
 - **2025 — Community Service Publication**: _Pemanfaatan Canva Untuk Pembuatan Media Presentasi di Lingkungan PRA Ngadisuryan_ — JPUMRI Vol. 9 No. 2 ([DOI: 10.37859/jpumri.v9i2.9308](https://doi.org/10.37859/jpumri.v9i2.9308)).
 - **2025 — Community Service Report**: _Pemberdayaan Masyarakat Terpadu "Dabag Sehat, Cerdas, dan Berdaya"_ (KKN Pedukuhan Dabag 2, Plumbon, Temon) — Digilib Universitas 'Aisyiyah Yogyakarta.
-- **2025 — International Semi-Finalist**: Reached the semi-finals at **Proxocoris International Competition 2025** (Universitas Klabat) with **Healtisin**.
+- **2025 — International Top 10 Semi-Finalist**: Reached the **Top 10 Semifinalist** stage in **Web Development** at **Proxocoris International Competition 2025** (Universitas Klabat) with **Healtisin** (The Raid Team).
 - **2024 — Outstanding Student**: **Mahasiswa Berprestasi Program Studi Teknologi Informasi**, Universitas 'Aisyiyah Yogyakarta.
 
 ---

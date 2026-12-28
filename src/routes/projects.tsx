@@ -7,6 +7,7 @@ import { CategoryFilter, type FilterValue } from "@/components/category-filter";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectDetailDialog } from "@/components/project-detail-dialog";
 import { SearchBar } from "@/components/search-bar";
+import { TechFilter } from "@/components/tech-filter";
 import {
   FilterSidebar,
   FilterTrigger,
@@ -44,6 +45,20 @@ const TYPE_OPTIONS: { value: ProjectType; id: string; en: string }[] = [
   { value: "academic", id: "Akademik", en: "Academic" },
 ];
 
+const TECH_ALIASES: Record<string, string> = {
+  "react.js": "React",
+  "scikit-learn": "scikit-learn",
+  "camera/face capture": "Face Capture",
+};
+
+function normTech(t: string): string {
+  return TECH_ALIASES[t.toLowerCase()] ?? t;
+}
+
+function projectTech(p: Project): string[] {
+  return [...new Set(p.techStack.map(normTech))];
+}
+
 function parseYear(period: string): number {
   const match = period.match(/\d{4}/g);
   if (!match) return 0;
@@ -76,9 +91,15 @@ function ProjectsPage() {
   const [typeFilter, setTypeFilter] = useState<ProjectType[]>([]);
   const [techFilter, setTechFilter] = useState<string[]>([]);
 
-  const ALL_TECH = useMemo(() => {
-    return [...new Set(loadedProjects.flatMap((p) => p.techStack))].sort();
-  }, [loadedProjects]);
+  // Tech counts are contextual: only projects in the active category tab.
+  const techCounts = useMemo(() => {
+    const acc: Record<string, number> = {};
+    for (const p of loadedProjects) {
+      if (filter !== "all" && p.category !== filter) continue;
+      for (const t of projectTech(p)) acc[t] = (acc[t] ?? 0) + 1;
+    }
+    return acc;
+  }, [loadedProjects, filter]);
 
   const activeFilterCount = typeFilter.length + techFilter.length + (sort !== "newest" ? 1 : 0);
 
@@ -100,7 +121,10 @@ function ProjectsPage() {
     if (search.trim()) list = list.filter((p) => matchesSearch(p, search.trim()));
     if (typeFilter.length > 0) list = list.filter((p) => typeFilter.includes(p.type));
     if (techFilter.length > 0)
-      list = list.filter((p) => techFilter.some((t) => p.techStack.includes(t)));
+      list = list.filter((p) => {
+        const tech = projectTech(p);
+        return techFilter.some((t) => tech.includes(t));
+      });
     if (sort === "az") list.sort((a, b) => a.title.localeCompare(b.title));
     else if (sort === "oldest") list.sort((a, b) => parseYear(a.period) - parseYear(b.period));
     else list.sort((a, b) => parseYear(b.period) - parseYear(a.period));
@@ -222,10 +246,11 @@ function ProjectsPage() {
         </FilterSection>
 
         <FilterSection label={tr("Tech Stack", "Tech Stack", language)}>
-          <FilterChipGroup
-            options={ALL_TECH.map((t) => ({ value: t, label: t }))}
+          <TechFilter
+            counts={techCounts}
             selected={techFilter}
             onToggle={toggleTech}
+            language={language}
           />
         </FilterSection>
       </FilterSidebar>

@@ -44,11 +44,11 @@ export function ActivityCard({ item, onClick }: Props) {
       <div
         className={cn(
           "pointer-events-none absolute inset-0 flex flex-col justify-end p-2.5 sm:p-3",
-          "bg-gradient-to-t from-black/75 via-black/20 to-transparent",
           "opacity-100 sm:opacity-0 sm:transition-opacity sm:duration-200 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100",
         )}
       >
-        <div className="flex flex-wrap gap-1">
+        <div aria-hidden="true" className="card-image-scrim absolute inset-x-0 bottom-0 h-[32%]" />
+        <div className="relative flex flex-wrap gap-1">
           {item.keywords.slice(0, 3).map((k) => (
             <span
               key={k}

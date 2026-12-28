@@ -1,26 +1,39 @@
+﻿import { useEffect, useState } from "react";
 import {
-  Trophy,
   BookOpen,
   ArrowSquareOut,
   FileText,
   CalendarBlank,
   Buildings,
-  type Icon,
+  Users,
+  Compass,
+  ListChecks,
+  Tag,
+  Images,
+  X,
 } from "@phosphor-icons/react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog } from "@/components/ui/dialog";
 import {
+  awardTypeMeta,
   categoryMeta,
   publicationTypeMeta,
+  type AchievementCertificate,
   type AchievementItem,
-  type AchievementCategory,
 } from "@/data/achievements";
 import { useLanguage, t as tr } from "@/contexts/language-context";
 import { cn } from "@/lib/utils";
-
-const iconMap: Record<AchievementCategory, Icon> = {
-  award: Trophy,
-  publication: BookOpen,
-};
+import {
+  ActionLink,
+  BulletList,
+  Chips,
+  DetailHero,
+  DetailShell,
+  HeroBadge,
+  MetaGrid,
+  MetaItem,
+  Prose,
+  SectionBlock,
+} from "@/components/detail-dialog-parts";
 
 interface Props {
   item: AchievementItem | null;
@@ -29,166 +42,212 @@ interface Props {
 
 export function AchievementDetailDialog({ item, onClose }: Props) {
   const { language } = useLanguage();
+  const [activeCert, setActiveCert] = useState<AchievementCertificate | null>(null);
+
+  useEffect(() => {
+    setActiveCert(null);
+  }, [item?.id]);
+
   if (!item) return null;
 
   const meta = categoryMeta[item.category];
-  const Icon = iconMap[item.category];
   const pubTag =
     item.category === "publication" && item.publicationType
       ? publicationTypeMeta[item.publicationType]
       : null;
+  const awardTag =
+    item.category === "award" && item.awardType ? awardTypeMeta[item.awardType] : null;
+  const typeTag = pubTag ?? awardTag;
 
   const issuerLabel =
     item.category === "publication"
       ? tr("Jurnal / Repositori", "Journal / Repository", language)
       : tr("Penyelenggara", "Organizer", language);
   const issuerValue = item.category === "publication" ? item.journal : item.issuer;
+  const dateLabel =
+    item.category === "publication"
+      ? tr("Terbit", "Published", language)
+      : tr("Tahun", "Year", language);
+  const dateValue = item.publishedDate
+    ? tr(item.publishedDate.id, item.publishedDate.en, language)
+    : String(item.year);
+
+  const summaryText = item.abstract
+    ? tr(item.abstract.id, item.abstract.en, language)
+    : tr(item.description.id, item.description.en, language);
+  const summaryTitle =
+    item.category === "publication"
+      ? item.publicationType === "community"
+        ? tr("Ringkasan Kegiatan", "Activity Summary", language)
+        : tr("Ringkasan Penelitian", "Research Summary", language)
+      : tr("Ringkasan Penghargaan", "Award Summary", language);
+  const methodologyTitle =
+    item.category === "award"
+      ? tr("Peran & Implementasi", "Role & Implementation", language)
+      : item.publicationType === "community"
+        ? tr("Pelaksanaan", "Implementation", language)
+        : tr("Metodologi", "Methodology", language);
+  const findingsTitle =
+    item.category === "award"
+      ? tr("Capaian & Bukti", "Highlights & Verification", language)
+      : item.publicationType === "community"
+        ? tr("Hasil & Luaran", "Outcomes & Outputs", language)
+        : tr("Temuan Utama", "Key Findings", language);
+  const findingsList = item.findings
+    ? language === "id"
+      ? item.findings.id
+      : item.findings.en
+    : null;
+  const actionText = item.actionLabel
+    ? tr(item.actionLabel.id, item.actionLabel.en, language)
+    : tr("Baca Publikasi", "Read Publication", language);
+  const certActionText = item.certificateUrl?.toLowerCase().endsWith(".pdf")
+    ? tr("Lihat Sertifikat (PDF)", "View Certificate (PDF)", language)
+    : tr("Lihat Sertifikat", "View Certificate", language);
+
+  const hasLinks = !!item.certificateUrl || (item.category === "publication" && !!item.doiUrl);
 
   return (
     <Dialog open={!!item} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl lg:max-w-3xl max-h-[85dvh] overflow-y-auto p-0 gap-0">
-        {/* Visual header */}
-        <div
-          className={cn(
-            "relative min-h-[160px] sm:min-h-[200px] w-full overflow-hidden bg-gradient-to-br",
-            meta.gradient,
-          )}
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.28),transparent_60%)]" />
-          <div className="relative flex min-h-[160px] sm:min-h-[200px] flex-col justify-between gap-4 p-4 sm:p-6 pr-14">
-            <div className="flex items-center gap-3">
-              <div
-                aria-hidden="true"
-                className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 backdrop-blur-sm"
-              >
-                <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-white" weight="duotone" />
-              </div>
-              <span className="font-display text-4xl sm:text-6xl font-bold leading-none tabular-nums text-white/30">
-                {String(item.id).padStart(2, "0")}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="inline-flex items-center rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                {tr(meta.id, meta.en, language)}
-              </span>
-              {pubTag && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] sm:text-xs font-semibold text-white backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
-                  {tr(pubTag.id, pubTag.en, language)}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="p-4 sm:p-6">
-          <DialogHeader className="mb-2">
-            <DialogTitle className="font-display text-xl sm:text-2xl md:text-3xl font-bold leading-tight text-balance">
-              {item.title}
-            </DialogTitle>
-          </DialogHeader>
-          <p className="text-xs sm:text-sm italic text-muted-foreground">
-            {tr(item.subtitle.id, item.subtitle.en, language)}
-          </p>
-
-          {/* Meta grid — non-duplicated details only */}
-          <div className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-border bg-secondary/50 p-3.5 sm:p-4 sm:grid-cols-2">
-            {issuerValue && <MetaItem icon={Buildings} label={issuerLabel} value={issuerValue} />}
-            <MetaItem
-              icon={CalendarBlank}
-              label={tr("Tahun", "Year", language)}
-              value={String(item.year)}
-            />
-          </div>
-
-          {/* Description */}
-          <div className="mt-6">
-            <h4 className="mb-2 flex items-center gap-2 font-display text-base font-bold text-foreground">
-              <BookOpen
-                className="h-[18px] w-[18px] shrink-0 text-accent"
-                weight="duotone"
-                aria-hidden="true"
-              />
-              {tr("Deskripsi", "Description", language)}
-            </h4>
-            <p className="text-sm leading-relaxed text-foreground/85">
-              {tr(item.description.id, item.description.en, language)}
-            </p>
-          </div>
-
-          {/* Keywords */}
-          <div className="mt-6">
-            <h4 className="mb-2 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-muted-foreground">
-              {tr("Kata Kunci", "Keywords", language)}
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
-              {item.keywords.map((k) => (
-                <span
-                  key={k}
-                  className="rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground"
-                >
-                  {k}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Links */}
-          {(item.certificateUrl || (item.category === "publication" && item.doiUrl)) && (
-            <div className="mt-6 flex flex-wrap gap-2">
+      <DetailShell
+        footer={
+          hasLinks || item.doi ? (
+            <>
               {item.certificateUrl && (
-                <a
-                  href={item.certificateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-accent inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-accent-foreground transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  <FileText
-                    className="h-[18px] w-[18px] shrink-0"
-                    weight="duotone"
-                    aria-hidden="true"
-                  />
-                  {tr("Lihat Sertifikat", "View Certificate", language)}
-                </a>
+                <ActionLink href={item.certificateUrl} icon={FileText}>
+                  {certActionText}
+                </ActionLink>
               )}
               {item.category === "publication" && item.doiUrl && (
-                <a
-                  href={item.doiUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-accent inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2 text-sm font-semibold text-accent-foreground transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  <ArrowSquareOut
-                    className="h-[18px] w-[18px] shrink-0"
-                    weight="duotone"
-                    aria-hidden="true"
-                  />
-                  {tr("Baca Publikasi", "Read Publication", language)}
-                </a>
+                <ActionLink href={item.doiUrl} icon={ArrowSquareOut}>
+                  {actionText}
+                </ActionLink>
               )}
-            </div>
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function MetaItem({ icon: Icon, label, value }: { icon: Icon; label: string; value: string }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      <div
-        aria-hidden="true"
-        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card"
+              {item.doi && (
+                <span className="ml-auto hidden text-xs tabular-nums text-muted-foreground sm:inline">
+                  DOI: {item.doi}
+                </span>
+              )}
+            </>
+          ) : undefined
+        }
       >
-        <Icon className="h-[18px] w-[18px] text-accent" weight="duotone" />
-      </div>
-      <div className="min-w-0">
-        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          {label}
+        <DetailHero
+          gradient={meta.gradient}
+          image={item.detailImage ?? item.thumbnail}
+          imageAlt={item.title}
+          imagePosition={item.imagePosition}
+          scrimColor={item.scrimColor}
+          title={item.title}
+          badges={
+            <>
+              <HeroBadge>
+                <span className="uppercase tracking-wider">{tr(meta.id, meta.en, language)}</span>
+              </HeroBadge>
+              {typeTag && (
+                <HeroBadge dot="bg-white">{tr(typeTag.id, typeTag.en, language)}</HeroBadge>
+              )}
+            </>
+          }
+        />
+
+        <div className="p-4 sm:p-6">
+          <MetaGrid>
+            {issuerValue && <MetaItem icon={Buildings} label={issuerLabel} value={issuerValue} />}
+            {item.authors && (
+              <MetaItem
+                icon={Users}
+                label={
+                  item.category === "award"
+                    ? tr("Penerima / Tim", "Recipient / Team", language)
+                    : tr("Penulis", "Authors", language)
+                }
+                value={item.authors}
+              />
+            )}
+            <MetaItem icon={CalendarBlank} label={dateLabel} value={dateValue} />
+          </MetaGrid>
+
+          <SectionBlock icon={BookOpen} title={summaryTitle}>
+            <Prose>{summaryText}</Prose>
+          </SectionBlock>
+
+          {item.methodology && (
+            <SectionBlock icon={Compass} title={methodologyTitle}>
+              <Prose>{tr(item.methodology.id, item.methodology.en, language)}</Prose>
+            </SectionBlock>
+          )}
+
+          {findingsList && findingsList.length > 0 && (
+            <SectionBlock icon={ListChecks} title={findingsTitle}>
+              <BulletList items={findingsList} />
+            </SectionBlock>
+          )}
+
+          {item.certificates && item.certificates.length > 0 && (
+            <SectionBlock icon={Images} title={tr("Sertifikat", "Certificates", language)}>
+              {activeCert && (
+                <div className="mb-3 overflow-hidden rounded-2xl border border-border bg-secondary/40">
+                  <div className="relative">
+                    <img
+                      src={activeCert.src}
+                      alt={tr(activeCert.caption.id, activeCert.caption.en, language)}
+                      className="max-h-[460px] w-full bg-background/60 object-contain"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setActiveCert(null)}
+                      aria-label={tr("Tutup pratinjau", "Close preview", language)}
+                      className="absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-black/75 text-white transition-colors hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <X className="h-4 w-4" weight="bold" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <p className="border-t border-border/60 px-3 py-2 text-xs text-muted-foreground">
+                    {tr(activeCert.caption.id, activeCert.caption.en, language)}
+                  </p>
+                </div>
+              )}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {item.certificates.map((cert) => {
+                  const isActive = activeCert?.src === cert.src;
+                  const caption = tr(cert.caption.id, cert.caption.en, language);
+                  return (
+                    <button
+                      key={cert.src}
+                      type="button"
+                      onClick={() => setActiveCert(isActive ? null : cert)}
+                      className={cn(
+                        "group overflow-hidden rounded-xl border bg-card text-left transition-[border-color,box-shadow]",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        isActive
+                          ? "border-accent ring-2 ring-accent/30"
+                          : "border-border hover:border-accent/60",
+                      )}
+                    >
+                      <div className="aspect-[1114/792] w-full overflow-hidden bg-secondary/50">
+                        <img
+                          src={cert.src}
+                          alt={caption}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <p className="truncate px-3 py-2 text-xs font-medium leading-snug text-muted-foreground">
+                        {caption}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </SectionBlock>
+          )}
+
+          <SectionBlock icon={Tag} title={tr("Kata Kunci", "Keywords", language)}>
+            <Chips items={item.keywords} />
+          </SectionBlock>
         </div>
-        <div className="break-words text-sm font-medium text-foreground">{value}</div>
-      </div>
-    </div>
+      </DetailShell>
+    </Dialog>
   );
 }

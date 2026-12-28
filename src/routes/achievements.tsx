@@ -53,8 +53,12 @@ function matchesSearch(i: AchievementItem, q: string): boolean {
   const lower = q.toLowerCase();
   return (
     i.title.toLowerCase().includes(lower) ||
-    i.subtitle.id.toLowerCase().includes(lower) ||
-    i.subtitle.en.toLowerCase().includes(lower) ||
+    (i.subtitle?.id.toLowerCase().includes(lower) ?? false) ||
+    (i.subtitle?.en.toLowerCase().includes(lower) ?? false) ||
+    i.description.id.toLowerCase().includes(lower) ||
+    i.description.en.toLowerCase().includes(lower) ||
+    (i.authors?.toLowerCase().includes(lower) ?? false) ||
+    (i.doi?.toLowerCase().includes(lower) ?? false) ||
     i.keywords.some((k) => k.toLowerCase().includes(lower)) ||
     (i.issuer?.toLowerCase().includes(lower) ?? false) ||
     (i.journal?.toLowerCase().includes(lower) ?? false)

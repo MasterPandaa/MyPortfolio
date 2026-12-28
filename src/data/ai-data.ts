@@ -15,11 +15,18 @@ export interface AiItem {
   volume?: string;
   runtime?: string[];
   thumbnail?: string;
+  detailImage?: string;
+  detailMobileImage?: string;
   demoUrl?: string;
   repoUrl?: string;
   referenceUrl?: string;
   referenceLabel?: { id: string; en: string };
 }
+
+const baseUrl = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const aiAsset = (path: string) => `${baseUrl}${path.replace(/^\/+/, "")}`;
 
 export const categoryMeta: Record<AiCategory, { id: string; en: string; gradient: string }> = {
   model: {
@@ -192,7 +199,7 @@ export const aiItems: AiItem[] = [
     },
   },
 
-  // ============ DATASETS (16) ============
+  // ============ DATASETS (17) ============
   {
     id: 7,
     slug: "ds-tokopedia-produk",
@@ -300,6 +307,32 @@ export const aiItems: AiItem[] = [
     domain: "Entertainment · Recsys",
     volume: "5,000 films · 100,000 tx · CSV",
     demoUrl: "https://www.kaggle.com/pandaa12/datasets",
+  },
+  {
+    id: 27,
+    slug: "ds-prompt-engineering-collection",
+    category: "dataset",
+    title: "Prompt-Engineering-Collection (GPT-5 SAST Corpus)",
+    subtitle: {
+      id: "Korpus empiris 200 program Python hasil GPT-5 yang diaudit DeepSource SAST",
+      en: "Empirical corpus of 200 GPT-5 Python programs audited with DeepSource SAST",
+    },
+    description: {
+      id: "Repositori riset pendamping publikasi SISTEMASI (SINTA 3, Vol. 15 No. 5, 2026) berisi 200 repositori eksperimen (207 file Python, 72.612 LOC) lintas 4 strategi prompt (Zero-shot, Few-shot, Chain-of-Thought, Role-based) × 5 game Pygame × 10 iterasi, lengkap dengan 6.932 temuan DeepSource SAST di 7 kategori kualitas.",
+      en: "Companion research corpus to the SISTEMASI (SINTA 3, Vol. 15 No. 5, 2026) paper containing 200 experiment repositories (207 Python files, 72,612 LOC) across 4 prompting strategies (Zero-shot, Few-shot, Chain-of-Thought, Role-based) × 5 Pygame games × 10 runs, with 6,932 DeepSource SAST findings across 7 quality categories.",
+    },
+    keywords: ["Prompt Engineering", "GPT-5", "SAST", "DeepSource", "Python", "AppSec"],
+    status: "online",
+    domain: "AI Safety · SAST",
+    volume: "200 repos · 207 .py · 72,612 LOC",
+    detailImage: aiAsset("projects/prompt-engineering-collection/detail-web.webp"),
+    detailMobileImage: aiAsset("projects/prompt-engineering-collection/detail-mobile.webp"),
+    repoUrl: "https://github.com/MasterPandaa/Prompt-Engineering-Collection",
+    referenceUrl: "https://doi.org/10.32520/stmsi.v15i5.6395",
+    referenceLabel: {
+      id: "Baca Jurnal (DOI)",
+      en: "Read Paper (DOI)",
+    },
   },
 
   // ============ TOOLS (4) ============

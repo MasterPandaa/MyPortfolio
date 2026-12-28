@@ -1,5 +1,6 @@
 import { Trophy, BookOpen, CalendarBlank, type Icon } from "@phosphor-icons/react";
 import {
+  awardTypeMeta,
   categoryMeta,
   publicationTypeMeta,
   type AchievementItem,
@@ -26,6 +27,9 @@ export function AchievementListItem({ item, onClick }: Props) {
     item.category === "publication" && item.publicationType
       ? publicationTypeMeta[item.publicationType]
       : null;
+  const awardTag =
+    item.category === "award" && item.awardType ? awardTypeMeta[item.awardType] : null;
+  const typeTag = pubTag ?? awardTag;
 
   const rightMetaLabel =
     item.category === "publication"
@@ -57,31 +61,28 @@ export function AchievementListItem({ item, onClick }: Props) {
       {/* Right wrapper: content + desktop side meta */}
       <div className="flex min-w-0 flex-1 flex-col gap-2.5 md:flex-row md:items-start md:justify-between md:gap-4">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <h3 className="font-display text-sm sm:text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
-              {item.title}
-            </h3>
+          <h3 className="text-balance font-display text-sm sm:text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
+            {item.title}
+          </h3>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider tabular-nums text-muted-foreground">
               <CalendarBlank className="h-3.5 w-3.5 shrink-0" weight="duotone" aria-hidden="true" />
               {item.year}
             </span>
-            {pubTag && (
+            {typeTag && (
               <span
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
-                  pubTag.bg,
-                  pubTag.text,
+                  typeTag.bg,
+                  typeTag.text,
                 )}
               >
-                <span className={cn("h-1.5 w-1.5 rounded-full", pubTag.dot)} aria-hidden="true" />
-                {tr(pubTag.id, pubTag.en, language)}
+                <span className={cn("h-1.5 w-1.5 rounded-full", typeTag.dot)} aria-hidden="true" />
+                {tr(typeTag.id, typeTag.en, language)}
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-[11px] sm:text-xs italic text-muted-foreground line-clamp-1">
-            {tr(item.subtitle.id, item.subtitle.en, language)}
-          </p>
-          <p className="mt-1.5 line-clamp-2 text-xs sm:text-sm leading-relaxed text-foreground/85">
+          <p className="mt-1.5 line-clamp-2 text-pretty text-xs sm:text-sm leading-relaxed text-foreground/85">
             {tr(item.description.id, item.description.en, language)}
           </p>
           <div className="mt-2 sm:mt-3 flex flex-wrap gap-1">

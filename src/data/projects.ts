@@ -1,6 +1,7 @@
 export type ProjectCategory = "web" | "mobile" | "uiux" | "app" | "extension";
 export type ProjectType = "internship" | "freelance" | "personal" | "competition" | "academic";
-export type RepoAccess = "private-nda" | "internal" | "local-archive";
+export type RepoAccess = "private-nda" | "internal" | "local-archive" | "preparing";
+export type DemoAccess = "preparing" | "private-nda" | "internal";
 
 export interface ProjectScreenshot {
   src: string;
@@ -25,8 +26,13 @@ export interface Project {
   techStack: string[];
   features: { id: string[]; en: string[] };
   image?: string;
+  scrimColor?: string;
+  mobileImage?: string;
+  detailImage?: string;
+  detailMobileImage?: string;
   screenshots?: ProjectScreenshot[];
   demoUrl?: string;
+  demoAccess?: DemoAccess;
   repoUrl?: string;
   repoAccess?: RepoAccess;
   referenceUrl?: string;
@@ -83,6 +89,9 @@ export const projects: Project[] = [
         "Admin dashboard for student & schedule management",
       ],
     },
+    image: projectAsset("projects/assri/banner.webp"),
+    scrimColor: "#1e85bc",
+    mobileImage: projectAsset("projects/assri/card-mobile.webp"),
     repoAccess: "private-nda",
   },
   {
@@ -235,8 +244,8 @@ export const projects: Project[] = [
     period: "2025",
     status: { id: "Archived (Pasca-Kompetisi)", en: "Archived (Post-Competition)" },
     shortDesc: {
-      id: "Chatbot kesehatan berbasis AI untuk skrining awal keluhan; Semi-Finalis Proxocoris International Competition 2025.",
-      en: "An AI-powered health chatbot for initial complaint screening; Semi-Finalist at Proxocoris International Competition 2025.",
+      id: "Chatbot kesehatan berbasis AI untuk skrining awal keluhan; Top 10 Semi-Finalis Web Development Proxocoris International 2025.",
+      en: "An AI-powered health chatbot for initial complaint screening; Top 10 Semifinalist in Web Development at Proxocoris International 2025.",
     },
     overview: {
       id: "Healtisin dikembangkan sebagai proyek kompetisi internasional yang mengangkat isu akses layanan kesehatan awal. Chatbot memanfaatkan model NLP untuk memahami keluhan pengguna dalam bahasa natural, mengklasifikasikan tingkat urgensi, dan memberikan rekomendasi tindak lanjut.",
@@ -277,7 +286,15 @@ export const projects: Project[] = [
         "Midtrans checkout integration on the Laravel web build",
       ],
     },
-    repoUrl: "https://github.com/MasterPandaa/Healtisin",
+    image: projectAsset("projects/healtisin/banner.webp"),
+    scrimColor: "#4cbdc5",
+    mobileImage: projectAsset("projects/healtisin/card-mobile.webp"),
+    repoAccess: "preparing",
+    referenceUrl: projectAsset("certificates/proxocoris-2025/proxocoris-2025.pdf"),
+    referenceLabel: {
+      id: "Lihat Sertifikat (PDF)",
+      en: "View Certificate (PDF)",
+    },
   },
   {
     id: 6,
@@ -415,7 +432,10 @@ export const projects: Project[] = [
         "Service reviews & ratings",
       ],
     },
-    repoUrl: "https://github.com/MasterPandaa/Jogjacare",
+    image: projectAsset("projects/jogjacare/banner.webp"),
+    scrimColor: "#70a5cc",
+    mobileImage: projectAsset("projects/jogjacare/card-mobile.webp"),
+    repoAccess: "preparing",
   },
   {
     id: 9,
@@ -1093,7 +1113,8 @@ export const projects: Project[] = [
         "7 full UI languages, Light/Dark themes, custom shortcuts, and interactive Guide Me replay",
       ],
     },
-    image: projectAsset("projects/mimik-plus/hero-banner.jpg"),
+    image: projectAsset("projects/mimik-plus/banner.webp"),
+    scrimColor: "#5058a7",
     screenshots: [
       {
         src: projectAsset("projects/mimik-plus/dashboard-and-sidepanel.png"),
@@ -1199,7 +1220,8 @@ export const projects: Project[] = [
         "Compatible with Chrome, Opera, Edge, Brave, and Firefox (Gecko >= 109)",
       ],
     },
-    image: projectAsset("projects/qando/hero-banner.png"),
+    image: projectAsset("projects/qando/banner.webp"),
+    scrimColor: "#198367",
     screenshots: [
       {
         src: projectAsset("projects/qando/popup.png"),
@@ -1268,6 +1290,10 @@ export const projects: Project[] = [
         "Resource-aware setup tuned for 8GB RAM Windows hosts",
       ],
     },
+    image: projectAsset("projects/ultimate-gravity/banner.webp"),
+    mobileImage: projectAsset("projects/ultimate-gravity/card-mobile.webp"),
+    detailImage: projectAsset("projects/ultimate-gravity/detail-web.webp"),
+    detailMobileImage: projectAsset("projects/ultimate-gravity/detail-mobile.webp"),
     repoUrl: "https://github.com/MasterPandaa/UltimateGravity",
   },
   {
@@ -1324,38 +1350,51 @@ export const projects: Project[] = [
     partner: "Universitas 'Aisyiyah Yogyakarta",
     role: { id: "Lead Researcher", en: "Lead Researcher" },
     period: "2026",
-    status: { id: "Online", en: "Online" },
+    status: { id: "Online (v1.1.0)", en: "Online (v1.1.0)" },
     shortDesc: {
-      id: "Dataset empiris dan benchmark evaluasi keamanan SAST untuk kode hasil LLM dari 218 eksperimen prompt.",
-      en: "Empirical dataset and SAST security evaluation benchmarks for LLM-generated code across 218 prompting experiments.",
+      id: "Dataset empiris 200 program Python hasil GPT-5 lintas 4 strategi prompt, diaudit DeepSource SAST pada 7 kategori kualitas (SISTEMASI, SINTA 3).",
+      en: "Empirical dataset of 200 GPT-5 Python programs across 4 prompting strategies, evaluated with DeepSource SAST across 7 quality categories (SISTEMASI, SINTA 3).",
     },
     overview: {
-      id: "Repositori pendamping publikasi SINTA 3 di jurnal SISTEMASI (Vol. 15 No. 5, 2026) yang mendokumentasikan 218 eksperimen prompt engineering serta hasil audit analisis statis (SAST) untuk menilai kualitas dan keamanan kode keluaran LLM.",
-      en: "Companion repository to the SINTA 3 SISTEMASI publication (Vol. 15 No. 5, 2026), documenting 218 prompt engineering experiments and static security analysis (SAST) results evaluating LLM-generated code quality.",
+      id: "Repositori pendamping publikasi SINTA 3 di jurnal SISTEMASI (Vol. 15 No. 5, hal. 1873–1885, Mei 2026) yang mengarsipkan 200 repositori eksperimen (207 file Python, 72.612 LOC) hasil GPT-5 (High-Reasoning) pada 4 strategi prompt (Zero-shot, Few-shot, Chain-of-Thought, Role-based) × 5 game Pygame × 10 iterasi, beserta hasil audit 6.932 temuan DeepSource SAST.",
+      en: "Companion repository to the SINTA 3 SISTEMASI paper (Vol. 15 No. 5, pp. 1873–1885, May 2026), archiving 200 experiment repositories (207 Python files, 72,612 LOC) generated by GPT-5 (High-Reasoning) across 4 prompting strategies (Zero-shot, Few-shot, Chain-of-Thought, Role-based) × 5 Pygame tasks × 10 runs, alongside 6,932 DeepSource SAST findings.",
     },
     challenges: {
-      id: "Menstandarkan skema prompt dan kriteria temuan keamanan lintas ratusan sampel kode agar hasil evaluasi bisa direproduksi.",
-      en: "Standardizing prompt templates and security-finding criteria across hundreds of generated samples for reproducible evaluation.",
+      id: "Menjaga reproduktibilitas dan integritas 200 sampel arsip kode LLM lintas 4 strategi prompt tanpa corpus drift, termasuk melestarikan 2 spesimen error sintaks dan 1 direktori kosong apa adanya. Diselesaikan dengan skrip verifikasi AST/integritas (verify_dataset.py) serta GitHub Actions CI otomatis.",
+      en: "Preserving reproducibility and integrity across 200 archival LLM code repositories without corpus drift, including keeping 2 raw syntax-error specimens and 1 empty run intact. Solved with a stdlib AST/integrity verifier (verify_dataset.py) and automated GitHub Actions CI.",
     },
     lessons: {
-      id: "Struktur prompt memengaruhi pola kerentanan kode hasil LLM secara signifikan, sehingga SAST tetap wajib sebelum merge.",
-      en: "Prompt structure measurably shifts LLM code vulnerability patterns, making SAST mandatory before merge.",
+      id: "Strategi Few-shot menghasilkan total temuan terendah (1.328/6.932) dan Zero-shot mencatat 0 temuan Security, sedangkan Chain-of-Thought memicu temuan Security & Critical tertinggi—membuktikan SAST di CI/CD tetap wajib sebelum merge.",
+      en: "Few-shot yielded the lowest total issue count (1,328/6,932) and Zero-shot achieved 0 Security findings, while Chain-of-Thought triggered the most Security and Critical issues—proving automated SAST CI/CD gating remains essential.",
     },
-    techStack: ["Python", "SAST", "Prompt Engineering", "SonarQube", "DeepSource", "OWASP"],
+    techStack: [
+      "Python",
+      "Pygame",
+      "GPT-5",
+      "Prompt Engineering",
+      "DeepSource",
+      "SAST",
+      "GitHub Actions",
+    ],
     features: {
       id: [
-        "Koleksi 218 eksperimen prompt engineering terstruktur",
-        "Benchmark evaluasi kualitas dan keamanan kode LLM",
-        "Data riset pendamping artikel SISTEMASI (SINTA 3)",
-        "Struktur dataset siap audit ulang (reproducible)",
+        "200 repositori eksperimen (207 file Python, 72.612 LOC) lintas 4 strategi prompt × 5 game Pygame",
+        "Evaluasi 6.932 temuan DeepSource SAST pada 7 kategori kualitas & distribusi severitas",
+        "Verifikator integritas korpus & AST otomatis (verify_dataset.py) terintegrasi GitHub Actions CI",
+        "Arsip eksperimen read-only selaras 1:1 dengan artikel jurnal SISTEMASI (SINTA 3)",
       ],
       en: [
-        "Structured collection of 218 prompt engineering experiments",
-        "Quality and security evaluation benchmarks for LLM code",
-        "Companion dataset for the SISTEMASI (SINTA 3) paper",
-        "Reproducible layout for verification and further research",
+        "200 experiment repositories (207 Python files, 72,612 LOC) across 4 prompt strategies × 5 Pygame games",
+        "6,932 DeepSource SAST findings analyzed across 7 quality categories and severity tiers",
+        "Stdlib corpus & AST integrity verifier (verify_dataset.py) enforced via GitHub Actions CI",
+        "Read-only archival layout aligned 1:1 with the peer-reviewed SISTEMASI (SINTA 3) paper",
       ],
     },
+    image: projectAsset("projects/prompt-engineering-collection/banner.webp"),
+    scrimColor: "#333a43",
+    mobileImage: projectAsset("projects/prompt-engineering-collection/card-mobile.webp"),
+    detailImage: projectAsset("projects/prompt-engineering-collection/detail-web.webp"),
+    detailMobileImage: projectAsset("projects/prompt-engineering-collection/detail-mobile.webp"),
     repoUrl: "https://github.com/MasterPandaa/Prompt-Engineering-Collection",
     referenceUrl: "https://doi.org/10.32520/stmsi.v15i5.6395",
     referenceLabel: {
@@ -1437,18 +1476,24 @@ export const projects: Project[] = [
     techStack: ["Python", "NLP", "NLTK", "TF-IDF", "Scikit-Learn"],
     features: {
       id: [
-        "Preprocessing teks otomatis dengan NLTK",
+        "Preprocessing teks otomatis dengan NLTK (129 stopword Bahasa Indonesia)",
         "Pencocokan jawaban berbasis TF-IDF & cosine similarity",
-        "Berjalan lokal tanpa ketergantungan API eksternal",
-        "Struktur korpus mudah diperluas",
+        "Berjalan lokal di CLI (jansen.py) tanpa API eksternal atau GPU",
+        "20 tebak-tebakan, fakta, 20 tips unik Bahasa Indonesia & 10/10 unit test lulus",
       ],
       en: [
-        "Automated text preprocessing with NLTK",
+        "Automated text preprocessing with NLTK (129 Indonesian stopwords)",
         "TF-IDF & cosine similarity response matching",
-        "Runs locally with zero external API calls",
-        "Easy-to-extend response corpus",
+        "Runs locally in CLI (jansen.py) with zero API/GPU calls",
+        "20 Indonesian riddles, facts, 20 unique tips & 10/10 passing unit tests",
       ],
     },
+    image: projectAsset("projects/jansen-ai/banner.webp"),
+    scrimColor: "#1a4261",
+    mobileImage: projectAsset("projects/jansen-ai/card-mobile.webp"),
+    detailImage: projectAsset("projects/jansen-ai/detail-web.webp"),
+    detailMobileImage: projectAsset("projects/jansen-ai/detail-mobile.webp"),
+    demoAccess: "preparing",
     repoUrl: "https://github.com/MasterPandaa/JansenAI",
   },
   {
