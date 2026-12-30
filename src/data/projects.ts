@@ -1653,6 +1653,68 @@ export const projects: Project[] = [
     demoAccess: "preparing",
     repoUrl: "https://github.com/MasterPandaa/WebKita",
   },
+  {
+    id: 31,
+    slug: "ocula",
+    title: "Ocula",
+    category: "extension",
+    subcategories: ["Windows Extension", "Systems", "Codec"],
+    type: "personal",
+    partner: "Open Source (MIT / Apache-2.0)",
+    role: { id: "Creator & Systems Developer", en: "Creator & Systems Developer" },
+    period: "2026",
+    status: { id: "Online (v0.1.0)", en: "Online (v0.1.0)" },
+    shortDesc: {
+      id: "Ekstensi codec Windows native berbasis Rust untuk File Explorer, Photos, dan Media Player dengan 0 MB RAM saat idle.",
+      en: "Native Windows codec extensions in Rust for File Explorer, Photos, and Media Player with 0 MB idle RAM.",
+    },
+    overview: {
+      id: "Ocula menambal celah dukungan format di lapisan OS Windows tanpa aplikasi tray atau daemon latar belakang. Dibangun dengan Rust (windows-rs), Ocula terhubung langsung ke Windows Shell, WIC, dan Media Foundation agar file HEIC, AVIF, JPEG XL, PSD, SVG, Camera RAW, hingga video ProRes dan FLV bisa dibuka langsung dari File Explorer. Semua DLL berjalan sesuai permintaan lalu dilepas kembali saat DllCanUnloadNow() == S_OK.",
+      en: "Ocula fills Windows format gaps directly inside the OS layer with zero tray apps or background daemons. Written in Rust (windows-rs), it plugs into Windows Shell, WIC, and Media Foundation so HEIC, AVIF, JPEG XL, PSD, SVG, Camera RAW, ProRes, and FLV files open straight from File Explorer. Each DLL loads on demand and unloads cleanly when DllCanUnloadNow() == S_OK.",
+    },
+    challenges: {
+      id: "Menulis ekstensi shell Windows menuntut isolasi ketat agar file korup tidak menjatuhkan explorer.exe, sekaligus menjaga ukuran biner tetap ramping. Saya menerapkan #![forbid(unsafe_code)] pada seluruh decoder gambar Rust, mengisolasi handler di dllhost.exe (DllSurrogate), membungkus setiap batas COM/WinRT/C-ABI dengan catch_unwind, dan membatasi decoding pada 32,768 px / 512 MiB serta streaming video 256 KiB AVIOContext. Pemakaian ulang decoder melalui C ABI ocula_wic.dll memangkas ukuran ocula_shell.dll dari 21.57 MB menjadi 0.22 MB (x64 release).",
+      en: "Windows shell extensions demand strict isolation so malformed files never crash explorer.exe, while keeping binary footprints small. I enforced #![forbid(unsafe_code)] across all pure-Rust image decoders, isolated shell handlers inside dllhost.exe (DllSurrogate), wrapped every COM/WinRT/C-ABI boundary in catch_unwind, and capped decoding at 32,768 px / 512 MiB with a 256 KiB streaming AVIOContext. Sharing image decoding via ocula_wic.dll over a C ABI shrank ocula_shell.dll from 21.57 MB to 0.22 MB on x64 release.",
+    },
+    lessons: {
+      id: "Routing media secara non-destruktif sangat penting di Windows: handler byte-stream Media Foundation hanya didaftarkan untuk .flv, .ogv, .rmvb, .rm, dan .mxf agar demuxer bawaan Windows untuk MP4, MKV, dan WebM tetap utuh. Backup registri Software\\Ocula\\Backup memastikan uninstall mengembalikan asosiasi sistem seperti semula.",
+      en: "Non-destructive media routing matters on Windows: Media Foundation byte-stream handlers register only for .flv, .ogv, .rmvb, .rm, and .mxf, leaving built-in Windows demuxers for MP4, MKV, and WebM untouched. Backing up prior keys under Software\\Ocula\\Backup lets uninstall restore system associations cleanly.",
+    },
+    techStack: [
+      "Rust",
+      "windows-rs",
+      "COM / WinRT",
+      "WIC",
+      "Media Foundation",
+      "FFmpeg (LGPL)",
+      "D3D11VA",
+      "C",
+      "Inno Setup / WiX",
+    ],
+    features: {
+      id: [
+        "9 keluarga format gambar pure-Rust (#![forbid(unsafe_code)]): HEIC/HEIF, WebP, AVIF, Camera RAW, PSD/PSB, AI, EPS, SVG/SVGZ, dan JPEG XL",
+        "9 keluarga codec video via shim C FFmpeg LGPL + akselerasi D3D11VA: HEVC, AV1, VP9, MPEG-2, FLV, ProRes, DNxHD/DNxHR, RealMedia, dan Theora",
+        "0 MB idle RAM, 100% offline (crate jaringan diblokir di deny.toml), serta blokir URL/path eksternal di SVG",
+        "Isolasi DllSurrogate, catch_unwind di semua batas FFI/COM, dan batas aman 32,768 px / 512 MiB",
+        "Distribusi .exe, .msi, .msix, dan .zip portabel dengan backup/restore registri otomatis",
+      ],
+      en: [
+        "9 pure-Rust image format families (#![forbid(unsafe_code)]): HEIC/HEIF, WebP, AVIF, Camera RAW, PSD/PSB, AI, EPS, SVG/SVGZ, and JPEG XL",
+        "9 video codec families via hardened FFmpeg LGPL C shim + D3D11VA: HEVC, AV1, VP9, MPEG-2, FLV, ProRes, DNxHD/DNxHR, RealMedia, and Theora",
+        "0 MB idle RAM, 100% offline (networking crates banned in deny.toml), and external URL/path blocking in SVG",
+        "DllSurrogate isolation, catch_unwind across all FFI/COM boundaries, and 32,768 px / 512 MiB safety caps",
+        "Packaged as .exe, .msi, .msix, and portable .zip with automatic registry backup and restore",
+      ],
+    },
+    image: projectAsset("projects/ocula/banner.webp"),
+    scrimColor: "#0d1117",
+    mobileImage: projectAsset("projects/ocula/card-mobile.webp"),
+    detailImage: projectAsset("projects/ocula/detail-web.webp"),
+    detailMobileImage: projectAsset("projects/ocula/detail-mobile.webp"),
+    demoUrl: "https://github.com/MasterPandaa/Ocula/releases/latest",
+    repoUrl: "https://github.com/MasterPandaa/Ocula",
+  },
 ];
 
 export const categoryMeta: Record<
