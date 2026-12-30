@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export interface PillTabOption<T extends string> {
   value: T;
   label: string;
-  count: number;
+  count?: number;
 }
 
 interface PillTabsProps<T extends string> {
@@ -124,7 +124,7 @@ export function PillTabs<T extends string>({
             onKeyDown={(e) => handleKeyDown(e, idx)}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "relative z-10 inline-flex min-h-[40px] sm:min-h-[42px] items-center justify-center gap-2 rounded-full border px-3.5 py-2 text-xs sm:text-sm font-medium",
+              "relative z-10 inline-flex min-h-[40px] sm:min-h-[42px] items-center justify-center gap-2 rounded-full border px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium",
               "transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.97]",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               active
@@ -137,16 +137,18 @@ export function PillTabs<T extends string>({
             )}
           >
             <span className="whitespace-nowrap">{opt.label}</span>
-            <span
-              className={cn(
-                "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none transition-colors duration-200",
-                active
-                  ? "bg-accent-foreground/20 text-accent-foreground"
-                  : "bg-secondary/80 text-muted-foreground",
-              )}
-            >
-              {opt.count}
-            </span>
+            {opt.count !== undefined && (
+              <span
+                className={cn(
+                  "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none transition-colors duration-200",
+                  active
+                    ? "bg-accent-foreground/20 text-accent-foreground"
+                    : "bg-secondary/80 text-muted-foreground",
+                )}
+              >
+                {opt.count}
+              </span>
+            )}
           </button>
         );
       })}

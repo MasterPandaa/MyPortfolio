@@ -130,7 +130,7 @@ function AiDataPage() {
       </header>
 
       {/* Stat cards */}
-      <AiStats items={loadedItems} />
+      <AiStats items={loadedItems} activeCategory={tab} onSelectCategory={setTab} />
 
       {/* Pill tabs */}
       <div className="mt-6 sm:mt-8 mb-4">
@@ -141,7 +141,6 @@ function AiDataPage() {
           options={tabOptions.map((opt) => ({
             value: opt.value,
             label: tr(opt.id, opt.en, language),
-            count: byCat[opt.value].length,
           }))}
         />
       </div>

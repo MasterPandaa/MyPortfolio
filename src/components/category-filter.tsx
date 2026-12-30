@@ -7,7 +7,6 @@ export type FilterValue = "all" | ProjectCategory;
 interface CategoryFilterProps {
   value: FilterValue;
   onChange: (v: FilterValue) => void;
-  counts: Record<FilterValue, number>;
 }
 
 const options: { value: FilterValue; id: string; en: string }[] = [
@@ -19,7 +18,7 @@ const options: { value: FilterValue; id: string; en: string }[] = [
   { value: "extension", id: "Ekstensi", en: "Extension" },
 ];
 
-export function CategoryFilter({ value, onChange, counts }: CategoryFilterProps) {
+export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
   const { language } = useLanguage();
   return (
     <PillTabs
@@ -29,7 +28,6 @@ export function CategoryFilter({ value, onChange, counts }: CategoryFilterProps)
       options={options.map((opt) => ({
         value: opt.value,
         label: tr(opt.id, opt.en, language),
-        count: counts[opt.value],
       }))}
     />
   );

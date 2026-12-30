@@ -88,15 +88,6 @@ function AchievementsPage() {
     return [...new Set(loadedItems.map((i) => i.issuer).filter(Boolean) as string[])].sort();
   }, [loadedItems]);
 
-  const counts = useMemo<Record<TabValue, number>>(
-    () => ({
-      all: loadedItems.length,
-      publication: loadedItems.filter((i) => i.category === "publication").length,
-      award: loadedItems.filter((i) => i.category === "award").length,
-    }),
-    [loadedItems],
-  );
-
   const current = useMemo(() => {
     let list = tab === "all" ? [...loadedItems] : loadedItems.filter((i) => i.category === tab);
     if (search.trim()) list = list.filter((i) => matchesSearch(i, search.trim()));
@@ -143,7 +134,7 @@ function AchievementsPage() {
       </header>
 
       {/* Stat cards */}
-      <AchievementStats items={loadedItems} />
+      <AchievementStats items={loadedItems} activeTab={tab} onSelectTab={setTab} />
 
       {/* Pill tabs */}
       <div className="mt-6 sm:mt-8 mb-4">
@@ -154,7 +145,6 @@ function AchievementsPage() {
           options={tabOptions.map((opt) => ({
             value: opt.value,
             label: tr(opt.id, opt.en, language),
-            count: counts[opt.value],
           }))}
         />
       </div>

@@ -14,25 +14,40 @@ const items: { cat: AiCategory; icon: Icon }[] = [
   { cat: "tool", icon: Wrench },
 ];
 
-export function AiStats({ items: aiItems = staticAiItems }: { items?: AiItem[] }) {
+export function AiStats({
+  items: aiItems = staticAiItems,
+  activeCategory,
+  onSelectCategory,
+}: {
+  items?: AiItem[];
+  activeCategory?: AiCategory;
+  onSelectCategory?: (category: AiCategory) => void;
+}) {
   const { language } = useLanguage();
   return (
     <div className="grid grid-cols-1 gap-2.5 min-[440px]:grid-cols-3 sm:gap-3 md:gap-4">
       {items.map(({ cat, icon: Icon }) => {
         const count = aiItems.filter((i) => i.category === cat).length;
         const meta = categoryMeta[cat];
+        const active = activeCategory === cat;
         return (
-          <div
+          <button
             key={cat}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onSelectCategory?.(cat)}
             className={cn(
-              "glass-card-interactive group relative overflow-hidden rounded-2xl border p-3.5 sm:p-4",
-              "transition-[transform,background-color,box-shadow,border-color] duration-200 hover:-translate-y-0.5",
+              "glass-card-interactive group relative w-full cursor-pointer overflow-hidden rounded-2xl border p-3.5 text-left sm:p-4",
+              "transition-[transform,background-color,box-shadow,border-color] duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              active && "border-accent ring-2 ring-accent/30",
             )}
           >
             <div
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl bg-gradient-to-br",
+                "pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full blur-2xl bg-gradient-to-br transition-opacity duration-200",
+                active ? "opacity-35" : "opacity-20 group-hover:opacity-30",
                 meta.gradient,
               )}
             />
@@ -58,7 +73,7 @@ export function AiStats({ items: aiItems = staticAiItems }: { items?: AiItem[] }
                 <Icon className="h-5 w-5" weight="duotone" />
               </div>
             </div>
-          </div>
+          </button>
         );
       })}
     </div>

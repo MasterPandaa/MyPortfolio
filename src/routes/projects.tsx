@@ -103,18 +103,6 @@ function ProjectsPage() {
 
   const activeFilterCount = typeFilter.length + techFilter.length + (sort !== "newest" ? 1 : 0);
 
-  const counts = useMemo<Record<FilterValue, number>>(
-    () => ({
-      all: loadedProjects.length,
-      web: loadedProjects.filter((p) => p.category === "web").length,
-      mobile: loadedProjects.filter((p) => p.category === "mobile").length,
-      uiux: loadedProjects.filter((p) => p.category === "uiux").length,
-      app: loadedProjects.filter((p) => p.category === "app").length,
-      extension: loadedProjects.filter((p) => p.category === "extension").length,
-    }),
-    [loadedProjects],
-  );
-
   const filtered = useMemo(() => {
     let list =
       filter === "all" ? [...loadedProjects] : loadedProjects.filter((p) => p.category === filter);
@@ -165,11 +153,15 @@ function ProjectsPage() {
       </header>
 
       {/* Stat cards */}
-      <ProjectStats projects={loadedProjects} />
+      <ProjectStats
+        projects={loadedProjects}
+        activeCategory={filter}
+        onSelectCategory={setFilter}
+      />
 
       {/* Category tabs */}
       <div className="mt-6 sm:mt-8 mb-4">
-        <CategoryFilter value={filter} onChange={setFilter} counts={counts} />
+        <CategoryFilter value={filter} onChange={setFilter} />
       </div>
 
       {/* Search + Filter toolbar */}

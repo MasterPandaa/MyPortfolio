@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import {
   Code,
   DeviceMobile,
@@ -47,8 +46,8 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
       {/* Visual thumbnail: compact left media on mobile list, wide 16:10 header on desktop grid */}
       <div
         className={cn(
-          "relative w-28 min-h-[116px] shrink-0 overflow-hidden bg-gradient-to-br sm:w-full sm:min-h-0 sm:aspect-[16/10]",
-          meta.gradient,
+          "relative w-28 min-h-[116px] shrink-0 overflow-hidden sm:w-full sm:min-h-0 sm:aspect-[16/10]",
+          !project.image && ["bg-gradient-to-br", meta.gradient],
         )}
       >
         {project.image ? (
@@ -71,15 +70,6 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             )}
-            <div
-              aria-hidden="true"
-              className="card-image-scrim pointer-events-none absolute inset-x-0 bottom-0 h-[32%]"
-              style={
-                project.scrimColor
-                  ? ({ "--scrim-color": project.scrimColor } as CSSProperties)
-                  : undefined
-              }
-            />
             <div className="hidden sm:flex absolute right-3 top-3 h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-black/50 backdrop-blur-sm">
               <Icon className="h-[18px] w-[18px] text-white" weight="duotone" aria-hidden="true" />
             </div>

@@ -1,6 +1,7 @@
 import { BookOpen, UsersThree, Trophy, type Icon } from "@phosphor-icons/react";
 import {
   achievementItems as staticAchievementItems,
+  type AchievementCategory,
   type AchievementItem,
 } from "@/data/achievements";
 import { useLanguage, t as tr } from "@/contexts/language-context";
@@ -8,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 interface StatDef {
   key: string;
+  tab: AchievementCategory;
   id: string;
   en: string;
   icon: Icon;
@@ -18,6 +20,7 @@ interface StatDef {
 const statDefs: StatDef[] = [
   {
     key: "research",
+    tab: "publication",
     id: "Publikasi Riset",
     en: "Research Papers",
     icon: BookOpen,
@@ -27,6 +30,7 @@ const statDefs: StatDef[] = [
   },
   {
     key: "community",
+    tab: "publication",
     id: "Publikasi Pengabdian",
     en: "Community Service",
     icon: UsersThree,
@@ -36,6 +40,7 @@ const statDefs: StatDef[] = [
   },
   {
     key: "award",
+    tab: "award",
     id: "Penghargaan",
     en: "Awards",
     icon: Trophy,
@@ -46,8 +51,12 @@ const statDefs: StatDef[] = [
 
 export function AchievementStats({
   items: achievementItems = staticAchievementItems,
+  activeTab,
+  onSelectTab,
 }: {
   items?: AchievementItem[];
+  activeTab?: "all" | AchievementCategory;
+  onSelectTab?: (tab: "all" | AchievementCategory) => void;
 }) {
   const { language } = useLanguage();
   return (
@@ -55,18 +64,25 @@ export function AchievementStats({
       {statDefs.map((stat) => {
         const Icon = stat.icon;
         const count = stat.count(achievementItems);
+        const active = activeTab === stat.tab;
         return (
-          <div
+          <button
             key={stat.key}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onSelectTab?.(active ? "all" : stat.tab)}
             className={cn(
-              "glass-card-interactive group relative overflow-hidden rounded-2xl border p-3.5 sm:p-4",
-              "transition-[transform,background-color,box-shadow,border-color] duration-200 hover:-translate-y-0.5",
+              "glass-card-interactive group relative w-full cursor-pointer overflow-hidden rounded-2xl border p-3.5 text-left sm:p-4",
+              "transition-[transform,background-color,box-shadow,border-color] duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              active && "border-accent ring-2 ring-accent/30",
             )}
           >
             <div
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl bg-gradient-to-br",
+                "pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full blur-2xl bg-gradient-to-br transition-opacity duration-200",
+                active ? "opacity-35" : "opacity-20 group-hover:opacity-30",
                 stat.gradient,
               )}
             />
@@ -92,7 +108,7 @@ export function AchievementStats({
                 <Icon className="h-5 w-5" weight="duotone" />
               </div>
             </div>
-          </div>
+          </button>
         );
       })}
     </div>
